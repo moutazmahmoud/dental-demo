@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم مركز لُجين</title>
+<meta name="claude:search" content="لوحة تحكم تجريبية لموقع عيادة أسنان باللغة العربية: نظرة عامة على الزيارات وطلبات الحجز ومصادرها، وقائمة بطلبات الحجز وحالتها، وتعديل الأسعار والخدمات والصور وتقييمات جوجل وبيانات التواصل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f3,#0a171b);--paper:light-dark(#ffffff,#10232a);--ink:light-dark(#0d2e36,#e4efee);--soft:light-dark(#5d777e,#9db6b9);
+--line:light-dark(#e1eaea,#22404a);--deep:#0b3138;--deep2:#114650;--mint:light-dark(#e2f4ee,#163a35);--blue:light-dark(#2342c9,#8399ff);--blueink:light-dark(#fff,#0a1540);
+--blue2:light-dark(#e8ecfb,#1c2a5a);--gold:#d2ab6c;--green:light-dark(#18805a,#6fd3a2);--greenbg:light-dark(#e3f5ec,#123a2c);
+--amber:light-dark(#a2620b,#f2c26b);--amberbg:light-dark(#fdf1dc,#3a2c12);--red:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:Alexandria,sans-serif;margin:0;line-height:1.3;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:var(--blueink);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- الهيكل ---------- */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.side{background:var(--deep);color:#cfe0df;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
+.side .logo{display:flex;align-items:center;gap:11px;padding:0 8px 22px;border-bottom:1px solid #ffffff17;text-decoration:none;color:#fff}
+.side .logo svg{width:40px;height:40px;flex:none}
+.side .logo b{display:block;font:700 17px Alexandria,sans-serif}
+.side .logo small{font-size:12px;color:#8fb0b0}
+.tabs{display:grid;gap:3px;margin-top:18px}
+.tabs button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#a9c4c4;font-size:15px;font-weight:500;cursor:pointer;text-align:start}
+.tabs button svg{width:20px;height:20px;flex:none}
+.tabs button:hover{background:#ffffff0d;color:#fff}
+.tabs button[aria-selected=true]{background:#ffffff17;color:#fff}
+.tabs button[aria-selected=true] svg{color:var(--gold)}
+.tabs .n{margin-inline-start:auto;background:var(--gold);color:var(--deep);font:700 12px Alexandria,sans-serif;border-radius:999px;padding:1px 8px}
+.side .foot{margin-top:auto;display:grid;gap:12px}
+.side .site{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#ffffff0d;text-decoration:none;color:#fff;font-weight:600;font-size:14px}
+.side .site svg{width:18px;height:18px;color:var(--gold)}
+.who{display:flex;align-items:center;gap:10px;padding:0 6px}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--deep2);display:grid;place-items:center;font:700 15px Alexandria,sans-serif;color:var(--gold);flex:none}
+.who b{display:block;font-size:14px;color:#fff;font-weight:600}
+.who small{font-size:12px;color:#8fb0b0}
+
+.main{padding:22px 30px 60px;max-width:1320px;width:100%}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:26px}
+.top .sub{color:var(--soft);font-size:14px;margin-top:2px}
+.top .sp{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500}
+.pill svg{width:16px;height:16px;color:var(--soft)}
+.pill[hidden]{display:none}
+.demo{font-size:12px;font-weight:600;color:var(--amber);background:var(--amberbg);padding:4px 10px;border-radius:999px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font-size:16px}
+.card .sub{font-size:13px;color:var(--soft);margin-top:2px}
+.panel[hidden]{display:none}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+#saveAll[hidden]{display:none}
+
+@media(max-width:960px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+  .side .logo{padding:0;border:0}.side .logo span,.side .foot{display:none}
+  .tabs{margin:0;display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+  .tabs button{flex:none;min-height:40px;padding:0 12px;font-size:14px}
+  .main{padding:18px 14px 60px}
+  .top h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <a class="logo" href="index.html" aria-label="مركز لجين">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ffffff14"/><path d="M15 14c3-2 6 0 9 0s6-2 9 0 3 8 1 13c-1.4 3.6-1.6 8-3.6 8-2.4 0-2-6.5-6.4-6.5S20 35 17.6 35c-2 0-2.2-4.4-3.6-8-2-5-2-11 1-13Z" fill="#fff"/></svg>
+    <span><b>مركز لُجين</b><small>لوحة التحكم</small></span>
+  </a>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="أقسام اللوحة"></nav>
+  <div class="foot">
+    <a class="site" href="index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>فتح الموقع</a>
+    <div class="who"><span class="av">ي</span><span><b>د. ياسمين الشافعي</b><small>مديرة المركز</small></span></div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="top">
+    <div><h1 id="title">نظرة عامة</h1><p class="sub" id="subtitle"></p></div>
+    <div class="sp">
+      <span class="demo">نسخة عرض</span>
+      <span class="pill" id="range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>آخر ٣٠ يومًا</span>
+      <button class="btn" id="saveAll" type="button" hidden>حفظ التعديلات</button>
+    </div>
+  </div>
+
+<!-- ================= نظرة عامة ================= -->
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{position:relative;overflow:hidden}
+.kpi .h{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);font-weight:500}
+.kpi .h i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--blue2);color:var(--blue)}
+.kpi .h i svg{width:18px;height:18px}
+.kpi b{display:block;font:800 30px/1.2 Alexandria,sans-serif;margin-top:14px}
+.kpi .d{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap}
+.up{font-size:13px;font-weight:600;color:var(--green);background:var(--greenbg);padding:2px 9px;border-radius:999px}
+.kpi .d small{font-size:12px;color:var(--soft)}
+.spark{position:absolute;top:74px;left:20px;width:96px;height:34px}
+.row2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.row3{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--soft)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:10px;height:10px;border-radius:3px}
+.area{position:relative;margin-top:14px;direction:ltr}
+.area svg{width:100%;height:250px;display:block;overflow:visible}
+.area .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.area .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .12s;direction:rtl;transform:translateX(-50%)}
+.area .tip b{display:block;font-family:Alexandria,sans-serif}
+.donut{display:flex;align-items:center;gap:18px;margin-top:14px}
+.donut svg{width:136px;height:136px;flex:none}
+.donut ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1}
+.donut li{display:flex;align-items:center;gap:8px;font-size:14px}
+.donut li i{width:10px;height:10px;border-radius:3px;flex:none}
+.donut li b{margin-inline-start:auto;font-family:Alexandria,sans-serif}
+.srcs{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.srcs h4{margin:0;font:600 14px Alexandria,sans-serif}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:13px}
+.bar span.t{height:8px;border-radius:6px;background:var(--bg);overflow:hidden}
+.bar span.t i{display:block;height:100%;border-radius:6px;background:var(--deep2)}
+.bar b{font-family:Alexandria,sans-serif;text-align:left;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.tbl th{font-weight:500;color:var(--soft);font-size:13px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .nm{display:flex;align-items:center;gap:10px;font-weight:600}
+.tbl .nm .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--deep2);font:700 13px Alexandria,sans-serif;flex:none}
+.tbl .ms{display:none;font-style:normal;font-weight:400;font-size:12px;color:var(--soft)}
+.tbl .nm small{display:block;font-weight:400;color:var(--soft);font-size:12px;direction:ltr;text-align:right}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.src svg{width:16px;height:16px}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.new{color:var(--blue);background:var(--blue2)}
+.st.called{color:var(--amber);background:var(--amberbg)}
+.st.booked{color:var(--green);background:var(--greenbg)}
+.today{display:grid;gap:10px;margin-top:12px}
+.today div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.today time{font:700 14px Alexandria,sans-serif;color:var(--deep2)}
+.today b{display:block;font-size:14px}
+.today small{color:var(--soft);font-size:12px}
+.live{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.live h3{display:flex;align-items:center;gap:8px}
+.live h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--greenbg)}
+.live .v{display:flex;gap:22px;flex-wrap:wrap}
+.live .v b{font:700 20px Alexandria,sans-serif;display:block}
+.live .v span{font-size:12px;color:var(--soft)}
+.live .note{flex-basis:100%}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2,.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kpi b{font-size:24px}.spark{display:none}.tbl .hm,.tbl .sv{display:none}.tbl .ms{display:block}.tbl .nm small{display:none}.donut svg{width:110px;height:110px}}
+</style>
+<section class="panel" id="p-stats" role="tabpanel">
+  <div class="kpis" id="kpis"></div>
+  <div class="row2">
+    <div class="card">
+      <div class="ch-head"><div><h3>الزيارات وطلبات الحجز</h3><p class="sub">طلب الحجز: ضغطة على واتساب أو اتصال أو إرسال النموذج</p></div>
+        <div class="lg"><span><i style="background:var(--blue)"></i>الزيارات</span><span><i style="background:var(--gold)"></i>طلبات الحجز</span></div></div>
+      <div class="area" id="area"></div>
+    </div>
+    <div class="card">
+      <h3>كيف يطلب المرضى الحجز؟</h3><p class="sub">من إجمالي طلبات الشهر</p>
+      <div class="donut" id="donut"></div>
+      <div class="srcs" id="srcs"></div>
+    </div>
+  </div>
+  <div class="row3">
+    <div class="card">
+      <div class="ch-head"><div><h3>أحدث طلبات الحجز</h3><p class="sub">تصلك على واتساب، وتظهر هنا لمتابعتها</p></div><button class="btn line" type="button" data-go="bookings">عرض الكل</button></div>
+      <table class="tbl"><thead><tr><th>المريض</th><th class="sv">الخدمة</th><th class="hm">المصدر</th><th>الحالة</th></tr></thead><tbody id="recent"></tbody></table>
+    </div>
+    <div class="card">
+      <h3>مواعيد اليوم</h3><p class="sub" id="todayDate"></p>
+      <div class="today" id="today"></div>
+    </div>
+  </div>
+  <div class="card live"><h3>نشاط حقيقي من هذا الجهاز</h3><div class="v" id="local"></div><p class="note">هذه الأرقام فعلية: تزيد كلما فتحت الموقع أو ضغطت زر الاتصال أو واتساب من هذا المتصفح.</p></div>
+</section>
+
+<!-- ================= طلبات الحجز ================= -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tbl select{min-height:36px;padding:2px 10px;font-size:13px;width:auto;border-radius:999px}
+</style>
+<section class="panel" id="p-bookings" role="tabpanel" hidden>
+  <div class="filters" id="filters"></div>
+  <div class="card" style="padding-top:8px"><table class="tbl"><thead><tr><th>المريض</th><th class="sv">الخدمة</th><th class="hm">المصدر</th><th class="hm">الوقت</th><th>الحالة</th></tr></thead><tbody id="allReq"></tbody></table></div>
+</section>
+
+<!-- ================= الأسعار والخدمات ================= -->
+<style>
+.grp{margin-bottom:14px}
+.grp h3{font-size:17px;margin-bottom:6px}
+.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:10px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.svc:first-of-type{border-top:0}
+.svc .desc{grid-column:1/-2}
+.del{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--red);cursor:pointer;font-size:20px;line-height:1}
+.price-in input{direction:ltr;text-align:right}
+.add{margin-top:8px}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svc .name,.svc .desc{grid-column:1/-1}.svc .del{grid-column:2;justify-self:end}}
+</style>
+<section class="panel" id="p-services" role="tabpanel" hidden>
+  <div id="svcList"></div>
+</section>
+
+<!-- ================= الصور ================= -->
+<style>
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gi{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--mint)}
+.gi div{padding:10px;display:flex;gap:8px}
+.drop{display:grid;place-items:center;gap:6px;border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--soft);cursor:pointer;margin-bottom:14px;background:var(--paper)}
+.drop b{color:var(--ink)}
+@media(max-width:760px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px 120px 44px;gap:12px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}
+.cs:first-child{border-top:0}
+.cs .pic{display:grid;gap:5px;font-size:14px;font-weight:500;cursor:pointer}
+.cs .pic span.box{aspect-ratio:4/3;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--soft);background:var(--bg)}
+.cs .pic img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.cs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cs label:not(.pic){grid-column:1/-1}.cs .del{grid-column:2;justify-self:end}}
+
+</style>
+<section class="panel" id="p-gallery" role="tabpanel" hidden>
+  <label class="drop" for="gFile"><b>ارفع صورًا من جهازك أو موبايلك</b><span>الاستقبال، غرف الكشف، الأجهزة، التعقيم. حتى ٦ صور، وأول صورة تظهر كبيرة.</span><input id="gFile" type="file" accept="image/*" multiple hidden></label>
+  <div class="gl" id="gList"></div>
+  <div class="card" style="margin-top:22px">
+    <h3>حالات قبل وبعد</h3><p class="sub">ارفع صورة قبل العلاج وصورة بعده لكل حالة، بعد موافقة المريض. الحالة التي بلا صور يظهر لها رسم توضيحي.</p>
+    <div id="caseList"></div>
+    <button class="btn line add" type="button" id="addCase">إضافة حالة</button>
+  </div>
+</section>
+
+<!-- ================= التقييمات ================= -->
+<style>
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form2 .full{grid-column:1/-1}
+.rvrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px 44px;gap:10px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.rvrow:first-child{border-top:0}
+.rvrow .txt{grid-column:1/-2}
+@media(max-width:760px){.form2{grid-template-columns:minmax(0,1fr)}.rvrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rvrow .txt{grid-column:1/-1}}
+</style>
+<section class="panel" id="p-reviews" role="tabpanel" hidden>
+  <div class="card form2" id="ratingForm"></div>
+  <div class="card" style="margin-top:14px"><div id="rvList"></div><button class="btn line add" type="button" id="addRv">إضافة تقييم</button></div>
+</section>
+
+<!-- ================= التواصل ================= -->
+<section class="panel" id="p-contact" role="tabpanel" hidden>
+  <div class="card form2" id="contactForm"></div>
+  <div class="card" style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div><h3>الرجوع للبيانات الأصلية</h3><p class="note">يحذف كل التعديلات المحفوظة على هذا الجهاز.</p></div>
+    <button class="btn danger" type="button" id="resetAll">رجوع للأصل</button>
+  </div>
+</section>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ar = n => Number(n).toLocaleString("ar-EG");
+const data = JSON.parse(JSON.stringify(SITE));
+let dirty = false;
+const mark = () => { dirty = true; };
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); };
+const svgI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  stats: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  bookings: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
+  services: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  gallery: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/>',
+  reviews: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+  contact: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  wa: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+  form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  conv: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'
+};
+
+/* ---------- بيانات تجريبية ---------- */
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const now = new Date(), days = [];
+for (let i = 29; i >= 0; i--) {
+  const d = new Date(now); d.setDate(now.getDate() - i);
+  const wk = d.getDay() === 5 ? 0.5 : 1;
+  const v = Math.round((62 + (29 - i) * 1.5 + rnd() * 30) * wk + 14);
+  days.push({ d, v, r: Math.max(1, Math.round(v * (0.075 + rnd() * 0.04))) });
+}
+const sum = k => days.reduce((a, x) => a + x[k], 0);
+const visits = sum("v"), reqs = sum("r");
+const waN = Math.round(reqs * 0.61), callN = Math.round(reqs * 0.28), formN = reqs - waN - callN;
+
+const names = [["محمد عبد الرحمن", "0101"], ["هبة السيد", "0122"], ["أحمد فتحي", "0111"], ["مريم خالد", "0106"], ["كريم الدسوقي", "0128"], ["سارة النجار", "0100"], ["يوسف حسن", "0155"], ["آية مصطفى", "0109"], ["عمرو شلبي", "0112"], ["نور إبراهيم", "0127"], ["إسلام عادل", "0150"], ["دينا رضا", "0103"]];
+const svcN = ["كشف شامل وأشعة", "ألم في ضرس", "تنظيف وإزالة الجير", "تبييض الأسنان", "تقويم شفاف", "زراعة سن", "حشو تجميلي", "كشف أطفال", "علاج عصب", "قشور الابتسامة", "خلع ضرس العقل", "كشف شامل وأشعة"];
+const srcs = ["wa", "wa", "call", "wa", "form", "wa", "call", "wa", "wa", "call", "form", "wa"];
+const when = ["منذ ١٢ دقيقة", "منذ ٤٠ دقيقة", "منذ ساعة", "منذ ٣ ساعات", "منذ ٥ ساعات", "أمس ٩:١٠ م", "أمس ٦:٤٥ م", "أمس ٢:٣٠ م", "منذ يومين", "منذ يومين", "منذ ٣ أيام", "منذ ٣ أيام"];
+const status = ["new", "new", "new", "called", "new", "called", "booked", "booked", "booked", "called", "booked", "booked"];
+const stName = { new: "جديد", called: "تم التواصل", booked: "تم الحجز" };
+const srcName = { wa: ["واتساب", IC.wa], call: ["اتصال", IC.contact], form: ["نموذج الحجز", IC.form] };
+const reqList = names.map(([n, p], i) => ({ n, p: p + " ••• " + String(100 + ((i * 337) % 899)), s: svcN[i], src: srcs[i], when: when[i], st: status[i] }));
+
+/* ---------- التبويبات ---------- */
+const tabs = [
+  ["stats", "نظرة عامة", "مرحبًا د. ياسمين، هذا ملخص أداء الموقع خلال الشهر."],
+  ["bookings", "طلبات الحجز", "كل من طلب موعدًا من الموقع، وحالة التواصل معه."],
+  ["services", "الأسعار والخدمات", "عدّل أي سعر أو خدمة ثم اضغط «حفظ التعديلات» ليظهر في الموقع فورًا. اترك السعر فارغًا ليظهر «بعد الكشف»."],
+  ["gallery", "الصور والحالات", "صور قسم «جولة داخل المركز»، وصور حالات قبل وبعد."],
+  ["reviews", "التقييمات", "تقييم العيادة على جوجل وفيزيتا، ونصوص التقييمات كما هي على جوجل."],
+  ["contact", "بيانات العيادة", "الأرقام والعنوان ومواعيد العمل والفيديو والتقسيط."]
+];
+const editable = ["services", "gallery", "reviews", "contact"];
+const newCount = () => reqList.filter(r => r.st === "new").length;
+function drawTabs(sel) {
+  $("tabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === sel}">${svgI(IC[k])}${n}${k === "bookings" && newCount() ? `<span class="n">${ar(newCount())}</span>` : ""}</button>`).join("");
+}
+let curTab = "stats";
+const show = k => {
+  curTab = k; drawTabs(k);
+  tabs.forEach(([t, n, s]) => { $("p-" + t).hidden = t !== k; if (t === k) { $("title").textContent = n; $("subtitle").textContent = s; } });
+  $("saveAll").hidden = !editable.includes(k);
+  $("range").hidden = !["stats", "bookings"].includes(k);
+  try { localStorage.setItem("lujain-admin-tab", k); } catch (e) {}
+  scrollTo({ top: 0 });
+};
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.id.slice(2)); });
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
+
+/* ---------- البطاقات ---------- */
+function spark(vals, color) {
+  const mx = Math.max(...vals), mn = Math.min(...vals), w = 96, h = 34;
+  const pts = vals.map((v, i) => [i / (vals.length - 1) * w, h - 3 - (v - mn) / (mx - mn || 1) * (h - 6)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}L${w} ${h}L0 ${h}Z" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const wk = k => { const out = []; for (let i = 0; i < 30; i += 3) out.push(days.slice(i, i + 3).reduce((a, x) => a + x[k], 0)); return out; };
+$("kpis").innerHTML = [
+  ["الزيارات", ar(visits), "+١٨٪", IC.eye, wk("v")],
+  ["طلبات الحجز", ar(reqs), "+٢٤٪", IC.bookings, wk("r")],
+  ["مكالمات من الموقع", ar(callN), "+١١٪", IC.contact, wk("r").map((x, i) => x * (0.25 + (i % 3) * 0.03))],
+  ["نسبة الحجز", ar(Math.round(reqs / visits * 1000) / 10) + "٪", "+١٫٢", IC.conv, wk("r").map((x, i) => x / wk("v")[i])]
+].map(([a, b, c, ic, s]) => `<div class="card kpi"><div class="h"><i>${svgI(ic)}</i>${a}</div><b>${b}</b><div class="d"><span class="up">${c}</span><small>عن الشهر الماضي</small></div>${spark(s, "#2342c9")}</div>`).join("");
+
+/* ---------- الرسم الرئيسي ---------- */
+(() => {
+  const W = 720, H = 250, P = 8, mx = Math.max(...days.map(x => x.v)) * 1.12, mxR = Math.max(...days.map(x => x.r)) * 1.6;
+  const X = i => P + i / (days.length - 1) * (W - 2 * P), Y = (v, m) => H - 6 - v / m * (H - 20);
+  const curve = pts => pts.reduce((d, p, i, a) => {
+    if (!i) return `M${p[0]} ${p[1]}`;
+    const p0 = a[i - 2] || a[i - 1], p1 = a[i - 1], p3 = a[i + 1] || p;
+    const c1 = [p1[0] + (p[0] - p0[0]) / 6, p1[1] + (p[1] - p0[1]) / 6], c2 = [p[0] - (p3[0] - p1[0]) / 6, p[1] - (p3[1] - p1[1]) / 6];
+    return d + `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)},${c2[0].toFixed(1)} ${c2[1].toFixed(1)},${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  }, "");
+  const pv = days.map((x, i) => [X(i), Y(x.v, mx)]), pr = days.map((x, i) => [X(i), Y(x.r, mxR)]);
+  const grid = [0.25, 0.5, 0.75, 1].map(f => `<line x1="0" x2="${W}" y1="${Y(mx * f, mx)}" y2="${Y(mx * f, mx)}" stroke="currentColor" stroke-opacity=".08"/>`).join("");
+  const dl = d => d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
+  $("area").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="رسم الزيارات وطلبات الحجز خلال ٣٠ يومًا">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2342c9" stop-opacity=".28"/><stop offset="1" stop-color="#2342c9" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${curve(pv)}L${X(29)} ${H}L${X(0)} ${H}Z" fill="url(#ga)"/>
+    <path d="${curve(pv)}" fill="none" stroke="#2342c9" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <path d="${curve(pr)}" fill="none" stroke="#d2ab6c" stroke-width="2.5" stroke-dasharray="0" vector-effect="non-scaling-stroke"/>
+    <line id="hl" y1="0" y2="${H}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" opacity="0"/>
+    <rect width="${W}" height="${H}" fill="transparent" id="hit"/></svg>
+    <div class="tip" id="tip"></div>
+    <div class="ax"><span>${dl(days[0].d)}</span><span>${dl(days[10].d)}</span><span>${dl(days[20].d)}</span><span>اليوم</span></div>`;
+  const svg = $("area").querySelector("svg"), tip = $("tip"), hl = $("hl");
+  const move = e => {
+    const r = svg.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const i = Math.max(0, Math.min(29, Math.round((x / r.width * W - P) / (W - 2 * P) * 29))), d = days[i];
+    hl.setAttribute("x1", X(i)); hl.setAttribute("x2", X(i)); hl.setAttribute("opacity", 1);
+    tip.innerHTML = `<b>${d.d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })}</b>${ar(d.v)} زيارة، ${ar(d.r)} طلب حجز`;
+    tip.style.left = Math.max(80, Math.min(r.width - 80, X(i) / W * r.width)) + "px"; tip.style.opacity = 1;
+  };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => { tip.style.opacity = 0; hl.setAttribute("opacity", 0); });
+})();
+
+/* ---------- المصادر ---------- */
+(() => {
+  const parts = [["واتساب", waN, "#1fa855"], ["اتصال مباشر", callN, "#2342c9"], ["نموذج الحجز", formN, "#d2ab6c"]];
+  const C = 2 * Math.PI * 52; let off = 0;
+  const arcs = parts.map(([, v, c]) => { const len = v / reqs * C; const s = `<circle cx="70" cy="70" r="52" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${(len - 3).toFixed(1)} ${C}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`; off += len; return s; }).join("");
+  $("donut").innerHTML = `<svg viewBox="0 0 140 140" role="img" aria-label="توزيع طلبات الحجز"><circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-opacity=".06" stroke-width="18"/>${arcs}<text x="70" y="68" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="24" fill="currentColor">${ar(reqs)}</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">طلب حجز</text></svg>
+    <ul>${parts.map(([n, v, c]) => `<li><i style="background:${c}"></i>${n}<b>${ar(Math.round(v / reqs * 100))}٪</b></li>`).join("")}</ul>`;
+  const from = [["خرائط جوجل", 46], ["بحث جوجل", 27], ["فيسبوك", 18], ["زيارة مباشرة", 9]];
+  $("srcs").innerHTML = `<h4>من أين جاء الزوار؟</h4>` + from.map(([n, p]) => `<div class="bar"><span>${n}</span><span class="t"><i style="width:${p / 46 * 100}%"></i></span><b>${ar(p)}٪</b></div>`).join("");
+})();
+
+/* ---------- الطلبات ---------- */
+const srcCell = k => `<span class="src">${svgI(srcName[k][1])}${srcName[k][0]}</span>`;
+const who = r => `<span class="nm"><span class="av">${esc(r.n[0])}</span><span>${esc(r.n)}<small>${esc(r.p)}</small><em class="ms">${esc(r.s)}</em></span></span>`;
+const drawRecent = () => { $("recent").innerHTML = reqList.slice(0, 5).map(r => `<tr><td>${who(r)}</td><td class="sv">${esc(r.s)}</td><td class="hm">${srcCell(r.src)}</td><td><span class="st ${r.st}">${stName[r.st]}</span></td></tr>`).join(""); };
+let filter = "all";
+function drawAll() {
+  const f = [["all", "الكل"], ["new", "جديد"], ["called", "تم التواصل"], ["booked", "تم الحجز"]];
+  $("filters").innerHTML = f.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n} (${ar(k === "all" ? reqList.length : reqList.filter(r => r.st === k).length)})</button>`).join("");
+  $("allReq").innerHTML = reqList.map((r, i) => [r, i]).filter(([r]) => filter === "all" || r.st === filter).map(([r, i]) => `<tr><td>${who(r)}</td><td class="sv">${esc(r.s)}</td><td class="hm">${srcCell(r.src)}</td><td class="hm" style="color:var(--soft);font-size:13px">${r.when}</td><td><select data-i="${i}" aria-label="حالة طلب ${esc(r.n)}" class="st ${r.st}">${Object.entries(stName).map(([k, n]) => `<option value="${k}"${k === r.st ? " selected" : ""}>${n}</option>`).join("")}</select></td></tr>`).join("");
+}
+$("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; drawAll(); } });
+$("allReq").addEventListener("change", e => { const s = e.target.closest("select"); if (s) { reqList[s.dataset.i].st = s.value; drawAll(); drawRecent(); drawTabs(curTab); toast("تم تحديث حالة الطلب"); } });
+drawRecent(); drawAll();
+
+$("todayDate").textContent = now.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
+$("today").innerHTML = [["١:٠٠", "سارة النجار", "متابعة تقويم، د. نورهان سعيد"], ["٢:٣٠", "يوسف حسن", "حشو تجميلي، د. عمر حمدي"], ["٤:٠٠", "آية مصطفى", "كشف أطفال، د. ياسمين الشافعي"], ["٦:١٥", "عمرو شلبي", "علاج عصب (الجلسة الثانية)، د. عمر حمدي"]]
+  .map(([t, n, s]) => `<div><time>${t}</time><span><b>${n}</b><small>${s}</small></span></div>`).join("");
+
+const st = readStats(); const tot = k => Object.values(st).reduce((a, x) => a + (x[k] || 0), 0);
+$("local").innerHTML = [["view", "فتح الموقع"], ["wa", "ضغط واتساب"], ["call", "ضغط اتصال"], ["form", "إرسال نموذج"]].map(([k, n]) => `<div><b>${ar(tot(k))}</b><span>${n}</span></div>`).join("");
+
+/* ---------- الأسعار والخدمات ---------- */
+function drawServices() {
+  $("svcList").innerHTML = data.services.map((g, gi) => `<div class="card grp"><h3>${esc(g.group)}</h3>${g.items.map((s, si) => `
+    <div class="svc" data-g="${gi}" data-s="${si}">
+      <label class="name">اسم الخدمة<input data-k="name" value="${esc(s.name)}"></label>
+      <label class="price-in">السعر بالجنيه<input data-k="price" inputmode="numeric" value="${s.price ?? ""}" placeholder="بعد الكشف"></label>
+      <label>ملاحظة السعر<input data-k="unit" value="${esc(s.unit)}" placeholder="مثال: للسن الواحد"></label>
+      <label>المدة<input data-k="sessions" value="${esc(s.sessions)}"></label>
+      <button class="del" type="button" data-del aria-label="حذف ${esc(s.name)}">×</button>
+      <label class="desc">الوصف<input data-k="desc" value="${esc(s.desc)}"></label>
+    </div>`).join("")}<button class="btn line add" type="button" data-add="${gi}">إضافة خدمة</button></div>`).join("");
+}
+$("svcList").addEventListener("input", e => {
+  const row = e.target.closest(".svc"), k = e.target.dataset.k; if (!row || !k) return;
+  const s = data.services[row.dataset.g].items[row.dataset.s];
+  if (k === "price") { const n = parseInt(e.target.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d]/g, ""), 10); s.price = isNaN(n) ? null : n; }
+  else s[k] = e.target.value;
+  mark();
+});
+$("svcList").addEventListener("click", e => {
+  const del = e.target.closest("[data-del]"), add = e.target.closest("[data-add]");
+  if (del) { const row = del.closest(".svc"); data.services[row.dataset.g].items.splice(row.dataset.s, 1); drawServices(); mark(); }
+  if (add) { const g = data.services[add.dataset.add]; g.items.push({ id: "svc" + Date.now(), icon: "fill", name: "خدمة جديدة", desc: "", sessions: "", price: null, unit: "" }); drawServices(); mark(); }
+});
+drawServices();
+
+/* ---------- التواصل ---------- */
+const cf = [["phone", "رقم الاتصال", "tel"], ["whatsapp", "رقم واتساب (بالصيغة الدولية، مثال: 2010...)", "tel"], ["address", "العنوان المختصر"], ["hours", "مواعيد العمل"], ["addressNote", "وصف المكان (علامة مميزة)", "", 1], ["mapQuery", "اسم العيادة على خرائط جوجل", "", 1], ["googleReviewsUrl", "رابط صفحة التقييمات على جوجل", "url", 1], ["videoUrl", "رابط الفيديو التعريفي على يوتيوب", "url", 1], ["installments", "نص التقسيط (يظهر في قسم طرق الدفع)", "", 1]];
+$("contactForm").innerHTML = cf.map(([k, n, t, full]) => `<label class="${full ? "full" : ""}">${n}<input data-k="${k}" type="${t || "text"}" value="${esc(data[k])}" ${t === "tel" || t === "url" ? 'dir="ltr"' : ""}></label>`).join("");
+$("contactForm").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { data[k] = e.target.value.trim(); mark(); } });
+
+/* ---------- التقييمات ---------- */
+$("ratingForm").innerHTML = `<label>متوسط التقييم على جوجل<input data-k="rating" inputmode="decimal" dir="ltr" value="${data.rating ?? ""}" placeholder="4.9"></label><label>عدد التقييمات على جوجل<input data-k="reviewCount" inputmode="numeric" dir="ltr" value="${data.reviewCount ?? ""}" placeholder="120"></label><label>متوسط التقييم على فيزيتا<input data-k="vezeetaRating" inputmode="decimal" dir="ltr" value="${data.vezeetaRating ?? ""}" placeholder="4.8"></label><label>عدد التقييمات على فيزيتا<input data-k="vezeetaCount" inputmode="numeric" dir="ltr" value="${data.vezeetaCount ?? ""}" placeholder="350"></label><label class="full">رابط صفحة العيادة على فيزيتا<input data-t="url" data-k="vezeetaUrl" dir="ltr" value="${esc(data.vezeetaUrl || "")}"></label>`;
+$("ratingForm").addEventListener("input", e => { const k = e.target.dataset.k; if (e.target.dataset.t === "url") data[k] = e.target.value.trim(); else { const n = parseFloat(e.target.value); data[k] = isNaN(n) ? null : n; } mark(); });
+function drawReviews() {
+  $("rvList").innerHTML = data.reviews.length ? data.reviews.map((r, i) => `
+    <div class="rvrow" data-i="${i}">
+      <label>اسم صاحب التقييم<input data-k="name" value="${esc(r.name)}"></label>
+      <label>التاريخ كما يظهر على جوجل<input data-k="when" value="${esc(r.when)}" placeholder="منذ شهر"></label>
+      <label>النجوم<select data-k="stars">${[5, 4, 3, 2, 1].map(n => `<option value="${n}"${r.stars == n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      <button class="del" type="button" data-del aria-label="حذف التقييم">×</button>
+      <label class="txt">نص التقييم<textarea data-k="text">${esc(r.text)}</textarea></label>
+    </div>`).join("") : `<p class="note">لم تُضف تقييمات بعد. يظهر في الموقع مكان مخصص لها حتى تضيفها.</p>`;
+}
+$("rvList").addEventListener("input", e => { const row = e.target.closest(".rvrow"), k = e.target.dataset.k; if (row && k) { data.reviews[row.dataset.i][k] = k === "stars" ? +e.target.value : e.target.value; mark(); } });
+$("rvList").addEventListener("click", e => { const d = e.target.closest("[data-del]"); if (d) { data.reviews.splice(d.closest(".rvrow").dataset.i, 1); drawReviews(); mark(); } });
+$("addRv").addEventListener("click", () => { data.reviews.push({ name: "", when: "", stars: 5, text: "" }); drawReviews(); mark(); });
+drawReviews();
+
+/* ---------- الصور ---------- */
+function drawGallery() {
+  $("gList").innerHTML = data.gallery.map((g, i) => `<div class="gi" data-i="${i}"><img src="${esc(g.src)}" alt="" onerror="this.removeAttribute('src')"><div><input data-k="caption" value="${esc(g.caption)}" placeholder="وصف الصورة"><button class="del" type="button" data-del aria-label="حذف الصورة">×</button></div></div>`).join("");
+}
+const shrink = file => new Promise((ok, no) => {
+  const r = new FileReader(); r.onerror = no;
+  r.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => {
+    const s = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", 0.78));
+  }; im.src = r.result; };
+  r.readAsDataURL(file);
+});
+$("gFile").addEventListener("change", async e => {
+  const files = [...e.target.files].slice(0, 6 - data.gallery.length);
+  if (!files.length) { toast("الحد الأقصى ٦ صور، احذف صورة أولًا"); return; }
+  for (const f of files) { try { data.gallery.push({ src: await shrink(f), caption: f.name.replace(/\.[^.]+$/, "") }); } catch (err) { toast("تعذّر فتح إحدى الصور"); } }
+  e.target.value = ""; drawGallery(); mark();
+});
+$("gList").addEventListener("input", e => { const it = e.target.closest(".gi"); if (it) { data.gallery[it.dataset.i].caption = e.target.value; mark(); } });
+$("gList").addEventListener("click", e => { const d = e.target.closest("[data-del]"); if (d) { data.gallery.splice(d.closest(".gi").dataset.i, 1); drawGallery(); mark(); } });
+drawGallery();
+
+
+/* ---------- حالات قبل وبعد ---------- */
+data.cases = data.cases || [];
+function drawCases() {
+  $("caseList").innerHTML = data.cases.length ? data.cases.map((c, i) => `
+    <div class="cs" data-i="${i}">
+      <label>اسم الحالة<input data-k="title" value="${esc(c.title)}" placeholder="تبييض الأسنان"></label>
+      <label>تفاصيل قصيرة<input data-k="note" value="${esc(c.note)}" placeholder="جلسة واحدة"></label>
+      <label class="pic">قبل<span class="box">${c.before ? `<img src="${esc(c.before)}" alt="">` : "اختر صورة"}</span><input type="file" accept="image/*" data-pic="before" hidden></label>
+      <label class="pic">بعد<span class="box">${c.after ? `<img src="${esc(c.after)}" alt="">` : "اختر صورة"}</span><input type="file" accept="image/*" data-pic="after" hidden></label>
+      <button class="del" type="button" data-del aria-label="حذف الحالة">×</button>
+    </div>`).join("") : `<p class="note">لا توجد حالات. أضف حالة لتظهر في قسم «حالات قبل وبعد».</p>`;
+}
+$("caseList").addEventListener("input", e => { const row = e.target.closest(".cs"), k = e.target.dataset.k; if (row && k) { data.cases[row.dataset.i][k] = e.target.value; mark(); } });
+$("caseList").addEventListener("change", async e => { const f = e.target.files && e.target.files[0], row = e.target.closest(".cs"); if (!f || !row) return; try { data.cases[row.dataset.i][e.target.dataset.pic] = await shrink(f); drawCases(); mark(); } catch (err) { toast("تعذّر فتح الصورة"); } });
+$("caseList").addEventListener("click", e => { const d = e.target.closest("[data-del]"); if (d) { data.cases.splice(d.closest(".cs").dataset.i, 1); drawCases(); mark(); } });
+$("addCase").addEventListener("click", () => { data.cases.push({ title: "", note: "", art: "whiten", before: "", after: "" }); drawCases(); mark(); });
+drawCases();
+
+/* ---------- الحفظ ---------- */
+$("saveAll").addEventListener("click", () => {
+  if (saveSite(data)) { dirty = false; toast("تم الحفظ، وظهرت التعديلات في الموقع"); }
+  else toast("تعذّر الحفظ: مساحة التخزين ممتلئة، احذف بعض الصور");
+});
+$("resetAll").addEventListener("click", () => {
+  const b = $("resetAll");
+  if (b.dataset.sure) { resetSite(); location.reload(); return; }
+  b.dataset.sure = "1"; b.textContent = "اضغط مرة أخرى للتأكيد"; setTimeout(() => { delete b.dataset.sure; b.textContent = "رجوع للأصل"; }, 4000);
+});
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+let start = "stats"; try { start = localStorage.getItem("lujain-admin-tab") || "stats"; } catch (e) {}
+show(tabs.some(t => t[0] === start) ? start : "stats");
+}
+</script>
+</body>
+</html>
