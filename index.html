@@ -229,16 +229,10 @@ html.real .facts .sh{margin-bottom:14px}html.real .facts h2{font-size:17px;color
 .s-luxe .abt{grid-template-columns:minmax(0,1fr)}
 .s-luxe .abl{text-align:center;max-width:780px;margin-inline:auto}.s-luxe .abx{margin-inline:auto}
 html.s-luxe.real .facts .sh{text-align:center;justify-content:center}
-.s-luxe .abp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border:0;margin-top:12px}
+.s-luxe .abp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border:0;margin-top:12px}
 .s-luxe .abp li{border:0;border-top:2px solid var(--gold);padding:16px 0 0}
-@media(max-width:1000px){.s-luxe .abp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.abt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.s-light .abp,.s-luxe .abp{grid-template-columns:minmax(0,1fr);gap:10px}.s-luxe .abp{gap:18px}.s-light .abp li{padding:16px 18px}.abp li{padding:14px 0}.abx{font-size:16.5px}.s-deep .abl{padding:24px 20px;border-radius:20px}.abt{margin-bottom:24px}}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
-.fgrid:empty{display:none}
-.fgrid div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-radius:16px;padding:14px 20px;background:var(--mint)}
-.fgrid b{font:800 24px/1.4 Alexandria,sans-serif;color:var(--deep2)}
-.fgrid span{color:var(--ink);font-size:15px}
 .brs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .brs li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) auto;gap:4px 20px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:center}
 .brs b{font:600 17px Alexandria,sans-serif}.brs span{color:var(--soft);font-size:15px}
@@ -251,7 +245,7 @@ html.real .note:empty{display:none}
 html.real .foot ul{gap:0}html.real .foot li a{display:inline-flex;align-items:center;min-height:44px}
 html.real .docs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 html.real .doc p:empty{display:none}
-html.real :is(.fgrid b,.row .ic,.advice .fee,.doc .mono,.winfo .line2 svg){color:var(--blue)}
+html.real :is(.row .ic,.advice .fee,.doc .mono,.winfo .line2 svg){color:var(--blue)}
 @media(max-width:560px){html.real .util{display:none}}
 @media(max-width:640px){.brs li{grid-template-columns:minmax(0,1fr) auto}.brs span{grid-column:1/-1;grid-row:2}}
 /* الهيرو: صورة الفريق أو لوجو كبير، ثم زر واحد، ثم «بماذا نساعدك؟» */
@@ -274,19 +268,13 @@ html.real .hero h1{text-wrap:balance}
 .need a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--blue)}
 .need a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .need svg{width:28px;height:28px;color:var(--blue)}
-.pickt{background:var(--bg);padding:0 0 72px}
-.pickt summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font:600 17px Alexandria,sans-serif}
-.pickt summary::-webkit-details-marker{display:none}
-.pickt summary::after{content:"";width:10px;height:10px;flex:none;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
-.pickt[open] summary::after,.pickt details[open] summary::after{transform:rotate(225deg)}
-.pickt .chart{max-width:560px;margin:18px auto 0;order:0;box-shadow:0 0 0 1px var(--line)}
 @media(max-width:940px){html.real .hero .wrap{grid-template-areas:"pic" "txt" "need";gap:22px;padding-block:20px 32px}}
 @media(max-width:640px){
   .need div{grid-template-columns:repeat(3,minmax(0,1fr))}.need a{min-height:84px;font-size:15px}
   html.real .hero h1{font-size:30px}html.real .hero .lede{margin-top:10px;font-size:16.5px;line-height:1.7}
   html.real .hero .kick{margin-bottom:12px;padding-block:3px}html.real .hero .acts{margin-top:18px}
   html.real .top .btn.hcall{display:inline-flex}
-  html.real .sec{padding:60px 0}html.real .pickt{padding:0 0 60px}
+  html.real .sec{padding:60px 0}
   .hpic{border-radius:18px}html:not(.s-luxe) .hpic:not(.hlogo) img{max-height:232px;object-position:50% 12%}.hlogo{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:14px;gap:14px}.hlogo img{width:76px;height:76px}.hlogo ul{justify-content:flex-start}.hlogo li{font-size:14.5px;padding:4px 12px}
   html.real .float{transition:transform .25s}html.real.in-hero .float{transform:translateY(110%)}
 }
@@ -311,9 +299,7 @@ html.real .doc .mono:has(img){background:none}
 .s-luxe .hero .btn:not(.line){background:var(--gold);color:#1a1410}
 .s-luxe .hero .advice .btn{background:#1fa855;color:#fff}
 .s-luxe .proof b{color:#d6b47f}
-.s-luxe :is(.btn,.chart,.doc,.menu,.fgrid div,.cmp,.gal figure){border-radius:4px}
-.s-luxe .fgrid{border-top:1px solid var(--line)}
-.s-luxe .fgrid div{background:none;padding-inline:4px}
+.s-luxe :is(.btn,.chart,.doc,.menu,.row,.cmp,.gal figure){border-radius:4px}
 /* صورة بعرض الهيرو تذوب في الخلفية، والنص في المنتصف تحتها */
 html.s-luxe.real .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "txt" "need";gap:0;padding-top:0}
 html.s-luxe.real .hero .txt{text-align:center;position:relative;margin-top:-14px;padding-bottom:30px}
@@ -325,12 +311,82 @@ html.s-luxe.real .hero .lede{margin-inline:auto}html.s-luxe.real .hero .acts{jus
 .s-luxe .need a{border-radius:4px}
 @media(max-width:940px){html.s-luxe.real .hpic{width:calc(100% + 40px);max-width:none;margin-inline:-20px}html.s-luxe.real .hero .txt{margin-top:-8px;padding-bottom:22px}
 .s-luxe .hpic{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.s-luxe .hpic img{max-height:330px;width:100%}}
+html.real :is(.hero .chart,#where,.bookcall){display:none}
+html.real .abt{margin-bottom:12px}
+/* تقييم جوجل فوق العنوان */
+.hero a.kick{text-decoration:none;font-size:15px;gap:10px;min-height:44px;padding-inline:16px}
+.kick b{font:700 17px Alexandria,sans-serif}.kick .stars svg{width:17px;height:17px}
+/* المراجعات: الرقم هو الصورة */
+.reviews.band{background:var(--deep);color:#fff}
+.band :is(.sh,.rv){display:none}
+.band .bnd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px 88px;align-items:center}
+.band.solo .bnd{grid-template-columns:minmax(0,1fr);text-align:center}.band.solo .bn{justify-items:center}
+.bn{display:grid;gap:14px;justify-items:start}
+.bn>b{font:800 clamp(104px,15vw,196px)/.95 Alexandria,sans-serif;color:#fff}
+.bn .stars svg{width:30px;height:30px}
+.bn p{font-size:18px;color:#ffffffd9;max-width:16em}
+.bn .btn{background:#fff;color:#14242a;margin-top:6px}
+.bs h2{color:#fff;margin-bottom:10px}
+.bs dl{margin:0}.bs dl div{padding:18px 0;border-bottom:1px solid #ffffff2b}.bs dl div:last-child{border:0}
+.bs dt{font:600 21px/1.5 Alexandria,sans-serif}.bs dd{margin:4px 0 0;color:#ffffffcc}
+.bs small{color:#ffffffb3;font-size:14px}
+.s-luxe .bs dt{font-family:"El Messiri",Alexandria,sans-serif;font-size:24px}
+/* الخدمات: الأولى كبيرة، والباقي بجانبها، وكل بطاقة رسالة واتساب */
+html.real #tabs:not(:has(button+button)){display:none}
+html.real .menu{margin:0;padding:0;border:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+html.real .menu .row{grid-template-columns:56px minmax(0,1fr) 20px;gap:4px 18px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:inherit;text-decoration:none;align-content:center;transition:border-color .15s}
+html.real .menu .row:hover{border-color:var(--blue)}
+html.real .row .ic{width:56px;height:56px;grid-row:span 2}html.real .row .meta:empty{display:none}
+html.real .row .what{grid-column:2;grid-row:2}html.real .row .price{grid-column:2;text-align:start}
+html.real .row .go{grid-column:3;grid-row:1/3;width:10px;height:10px;border:solid var(--blue);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+html.real .menu .row:first-child{grid-row:1/span var(--n);background:var(--blue);border-color:var(--blue);color:var(--blueink);grid-template-columns:minmax(0,1fr) 20px;align-content:end;gap:12px 18px;padding:32px;min-height:300px}
+.row:first-child .go,html.real .menu .row:first-child .go{border-color:currentColor;grid-column:2;grid-row:3}
+html.real .menu .row:first-child .ic{width:84px;height:84px;border-radius:24px;background:#ffffff24;color:inherit;grid-row:1;grid-column:1/-1;margin-bottom:auto}
+html.real .menu .row:first-child .ic svg{width:48px;height:48px}
+html.real .menu .row:first-child h3{font-size:clamp(26px,3vw,36px)}
+html.real .menu .row:first-child .what{grid-column:1;grid-row:3;color:inherit;font-size:17px}
+html.real.s-luxe .menu .row{border-radius:4px}
+/* الأطباء */
+html.real .doc{grid-template-columns:minmax(0,1fr);padding:28px}
+html.real .doc:has(img){grid-template-columns:112px minmax(0,1fr);align-items:center}
+html.real .doc:has(img) .mono,html.real .doc .mono img{width:112px;height:112px;border-radius:24px}
+html.real .doc:not(:has(img)) .mono{display:none}
+html.real .doc h3{font-size:23px}html.real .doc .role{font-size:16px;align-self:start}
+/* الحجز ومعه العنوان والخريطة */
+.book .brs{border-color:#ffffff2b}.book .brs li{border-color:#ffffff2b;grid-template-columns:minmax(0,1fr) auto}
+.book .brs span{grid-column:1/-1;grid-row:2;color:#ffffffcc}.book .brs b,.book .brs a{color:#fff}
+.book .side .map{min-height:230px;margin-top:20px;border:0}
+.book .side #dirBtn{margin-top:14px;width:100%;background:#fff;color:#14242a}
+/* لصاحب المركز */
+.own{background:var(--bg)}
+.own h2{font-size:clamp(25px,3.2vw,36px);max-width:22em}.own .wrap>p{color:var(--soft);margin-top:10px}
+.own ul{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.own li{border-top:3px solid var(--blue);padding-top:16px}.own li b{display:block;font:600 19px/1.5 Alexandria,sans-serif}.own li span{color:var(--soft)}
+@media(max-width:820px){
+  .band .bnd,html.real .menu{grid-template-columns:minmax(0,1fr)}.own ul{grid-template-columns:minmax(0,1fr);gap:18px}
+  html.real .menu{gap:10px}html.real .menu .row{padding:16px 18px;gap:2px 14px}
+  html.real .menu .row:first-child{grid-row:auto;min-height:0;padding:24px 22px;gap:10px 14px}
+  html.real .menu .row:first-child .ic{width:64px;height:64px;border-radius:18px}html.real .menu .row:first-child .ic svg{width:36px;height:36px}
+}
+@media(max-width:640px){
+  html.real .sec{padding:46px 0}html.real .sh{margin-bottom:20px;gap:8px}
+  .hero a.kick{font-size:13.5px;gap:7px;padding-inline:12px;white-space:nowrap}.kick b{font-size:15px}.kick .stars{gap:1px}.kick .stars svg{width:15px;height:15px}
+  .bn{grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}.bn>b{font-size:100px;grid-row:1/3}.band.score .bn>b{font-size:72px}
+  .bn .stars{align-self:end}.bn .stars svg{width:24px;height:24px}.bn p{align-self:start;font-size:16px}.bn .btn{grid-column:1/-1;width:100%;margin-top:10px}
+  .band.solo .bn{text-align:start;justify-items:start}
+  .bs dl div{padding:12px 0}.bs dt{font-size:18px}
+  html.real .docs{gap:10px}html.real .doc,html.real .doc:has(img){padding:16px 18px;gap:2px 16px}
+  html.real .doc:has(img){grid-template-columns:76px minmax(0,1fr)}html.real .doc:has(img) .mono,html.real .doc .mono img{width:76px;height:76px;border-radius:18px}
+  html.real .doc h3{font-size:19px}html.real .doc p{border:0;padding:0;margin-top:4px}
+  .book .side .map{min-height:180px}html.real .book .wrap{gap:28px}
+  .own ul{margin:18px 0;gap:14px}.own li{border-top-width:2px;padding-top:10px}
+  html.real .foot{padding-top:36px}html.real .foot .cols>div:is(:nth-child(2),:nth-child(3)){display:none}html.real .foot .cols>div:last-child{grid-column:1/-1}html.real .foot .base{margin-top:24px}
+}
 </style>
 <section class="facts sec" id="facts" hidden>
   <div class="wrap">
     <div class="sh"><h2>عن المركز</h2></div>
     <div class="abt"></div>
-    <div class="fgrid"></div>
     <ul class="brs"></ul>
     <a class="fsrc" href="#" target="_blank" rel="noopener">المصدر: صفحة المركز على فيسبوك وخرائط جوجل، ديسمبر ٢٠٢٦</a>
   </div>
@@ -711,6 +767,19 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
   </div>
 </section>
 
+<section class="own sec ronly" id="own">
+  <div class="wrap">
+    <h2>لصاحب المركز: ماذا يضيف لك هذا الموقع؟</h2>
+    <p>هذا الجزء لك وحدك، ولا يظهر في الموقع النهائي.</p>
+    <ul>
+      <li><b>رابط واحد يجيب عن كل سؤال</b><span>العنوان والخدمات والأطباء والتقييم في صفحة ترسلها لأي مريض يسأل.</span></li>
+      <li><b>طلب حجز جاهز على واتساب</b><span>يصلك الاسم والخدمة واليوم في رسالة واحدة. جرّب النموذج بنفسك.</span></li>
+      <li><b>تعديل بيدك في أي وقت</b><span>الخدمات والأسعار والصور والتقييمات من لوحة تحكم بسيطة بالعربية.</span></li>
+    </ul>
+    <a class="btn" href="admin.html">جرّب لوحة التحكم</a>
+  </div>
+</section>
+
 <style>
 .foot{background:var(--footbg);color:#c9dcdb;padding:56px 0 28px;font-size:15px}
 .foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
@@ -794,13 +863,7 @@ const NEEDS = {
   other: ["scan", "كشف عام", "أرغب في حجز كشف أسنان"]
 };
 if (REAL) {
-  const hero = document.querySelector(".hero"), hw = hero.querySelector(".wrap"), chart = hero.querySelector(".chart");
-  // رسم الأسنان اختياري، ومكانه قبل نموذج الحجز
-  const box = document.createElement("section");
-  box.className = "pickt";
-  box.innerHTML = '<div class="wrap"><details><summary>تعرف السن الذي يؤلمك؟ حدده على الرسم</summary></details></div>';
-  box.querySelector("details").append(chart);
-  document.getElementById("book").before(box);
+  const hero = document.querySelector(".hero"), hw = hero.querySelector(".wrap");
   const names = CLINIC.doctors.map(d => `<li>${esc(d[0])}</li>`).join("");
   hw.insertAdjacentHTML("beforeend", (CLINIC.photo
     ? `<figure class="hpic"><img src="${esc(CLINIC.photo)}" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`
@@ -819,6 +882,11 @@ tabs.innerHTML = groups.map((g, i) => `<button role="tab" id="tab${i}" aria-sele
 const showGroup = i => {
   tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", i === j));
   menu.setAttribute("aria-labelledby", "tab" + i);
+  if (REAL) {
+    menu.style.setProperty("--n", Math.max(1, groups[i][1].length - 1));
+    menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<a class="row" href="${wa(`السلام عليكم، أرغب في الاستفسار عن ${n} في ${CLINIC.name}.`)}" target="_blank" rel="noopener"><span class="ic">${icon(k)}</span><h3>${n}</h3><p class="what">${w}</p>${p === "بعد الكشف" ? "" : `<div class="price"><b>${p} ج</b>${u ? `<small>${u}</small>` : ""}</div>`}<i class="go" aria-hidden="true"></i></a>`).join("");
+    return;
+  }
   menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<div class="row"><span class="ic">${icon(k)}</span><div><h3>${n}</h3><span class="meta">${s}</span></div><p class="what">${w}</p>${REAL && p === "بعد الكشف" ? "" : `<div class="price">${/[0-9٠-٩]/.test(p) ? `<span class="from">يبدأ من</span><b>${p} ج</b>` : `<b>${p}</b>`}${u ? `<small>${u}</small>` : ""}</div>`}</div>`).join("");
 };
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showGroup([...tabs.children].indexOf(b)); });
@@ -856,7 +924,7 @@ const today = new Date().getDay();
 document.getElementById("hours").innerHTML = days.map(([d, n]) => `<tr${n === today ? ' class="today"' : ""}><td>${d}${n === today ? " (اليوم)" : ""}</td><td>من ١٢ ظهرًا حتى ١٠ مساءً</td></tr>`).join("") +
   `<tr${today === 5 ? ' class="today"' : ""}><td>الجمعة${today === 5 ? " (اليوم)" : ""}</td><td>حالات الطوارئ بموعد مسبق</td></tr>`;
 const svcNames = groups.flatMap(g => g[1].map(s => s[1]));
-document.getElementById("fService").innerHTML = ["كشف شامل وأشعة رقمية", ...svcNames.filter(s => s !== "كشف شامل وأشعة رقمية"), "غير متأكد، أحتاج استشارة"].map(s => `<option>${s}</option>`).join("");
+document.getElementById("fService").innerHTML = [REAL ? "كشف" : "كشف شامل وأشعة رقمية", ...svcNames.filter(s => s !== "كشف شامل وأشعة رقمية"), "غير متأكد، أحتاج استشارة"].map(s => `<option>${s}</option>`).join("");
 document.getElementById("fDay").innerHTML = ["أقرب موعد متاح", ...days.map(d => d[0])].map(s => `<option>${s}</option>`).join("");
 const form = document.getElementById("bookForm"), err = document.getElementById("formErr");
 form.addEventListener("submit", e => {
@@ -905,6 +973,22 @@ if (SITE.reviews.length) {
   document.getElementById("rnote").textContent = "تظهر هنا تقييمات المرضى الحقيقية من صفحة العيادة على جوجل.";
 }
 
+if (REAL) {
+  const n = SITE.reviewCount, src = n ? `${fmt(n)} ${n % 100 > 2 && n % 100 < 11 ? "مراجعات" : "مراجعة"} على جوجل` : "";
+  if (SITE.rating && src) {
+    const k = document.createElement("a");
+    k.className = "kick"; k.href = rUrl; k.target = "_blank"; k.rel = "noopener";
+    k.innerHTML = `${stars(SITE.rating)}<b>${fmt(SITE.rating)} من ٥</b>${src}`;
+    document.querySelector(".hero .kick").replaceWith(k);
+  }
+  // من غير نصوص مراجعات أضافتها العيادة: الرقم كبير، ومعه ملخص بصياغتنا
+  if (!SITE.reviews.length && (CLINIC.score || SITE.rating)) {
+    const sec = document.getElementById("reviews"), said = CLINIC.said || [], [num, txt] = CLINIC.score || [fmt(SITE.rating), "من ٥، من " + src];
+    sec.classList.add("band"); sec.classList.toggle("solo", !said.length); sec.classList.toggle("score", !!CLINIC.score);
+    sec.querySelector(".rv").insertAdjacentHTML("afterend", `<div class="bnd"><div class="bn"><b>${num}</b>${CLINIC.score ? "" : stars(SITE.rating)}<p>${txt}</p><a class="btn" href="${esc(CLINIC.score ? CLINIC.fb : rUrl)}" target="_blank" rel="noopener">اقرأ المراجعات على ${CLINIC.score ? "فيسبوك" : "جوجل"}</a></div>${said.length ? `<div class="bs"><h2>ماذا يقول من زار المركز؟</h2><dl>${said.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl><small>ملخص بصياغتنا لمراجعات منشورة على جوجل.</small></div>` : ""}</div>`);
+  }
+  document.querySelector(".foot ul").innerHTML = SITE.services[0].items.map(s => `<li><a href="#services">${esc(s.name)}</a></li>`).join("");
+}
 
 /* ---------- حالات قبل وبعد ---------- */
 const smileArt = (kind, after) => {
@@ -979,6 +1063,7 @@ const mapBox = document.getElementById("map"), ifr = document.createElement("ifr
 ifr.src = "https://maps.google.com/maps?q=" + mq + (REAL ? "&z=16" : "&z=15") + "&output=embed&hl=ar";
 ifr.loading = "lazy"; ifr.title = "موقع المركز على خرائط جوجل"; ifr.referrerPolicy = "no-referrer-when-downgrade";
 if (window.self === window.top) mapBox.append(ifr);
+if (REAL) document.querySelector(".book .side").append(mapBox, document.getElementById("dirBtn"));
 
 /* ---------- الأسئلة الشائعة ---------- */
 const faq = [
@@ -988,9 +1073,8 @@ const faq = [
   ["من أي عمر تستقبلون الأطفال؟", "من ظهور أول سن لبني، أي في عمر سنة تقريبًا. وتكون الزيارة الأولى للتعارف دون أي علاج."],
   ["هل علاج العصب مؤلم؟", "يُجرى تحت التخدير الموضعي، فلا تشعر بألم أثناء الجلسة. قد تشعر بثقل خفيف ليومين بعدها، ويصف لك الطبيب مسكنًا مناسبًا."]
 ];
-if (REAL) faq.splice(0, 4,
-  ["كيف أحجز موعدًا؟", "املأ نموذج الحجز في هذه الصفحة أو اختر السن من الرسم، وستُفتح رسالة واتساب جاهزة إلى المركز."],
-  ["أين يقع المركز؟", esc(SITE.address) + ". " + esc(SITE.addressNote || "") + " تجد الاتجاهات على خرائط جوجل في قسم الموقع."],
+if (REAL) faq.splice(0, 5,
+  ["لديّ ألم الآن، ماذا أفعل؟", "اكتب على واتساب ما تشعر به، أو اتصل مباشرة واسأل عن أقرب موعد متاح."],
   ["كم تكلفة العلاج؟", "تختلف حسب الحالة، ويحددها الطبيب بعد الكشف. أرسل استفسارك على واتساب."]);
 document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 

@@ -85,8 +85,9 @@
   const REAL = !!(CLINIC && CLINIC.facts);
   if (REAL) {
     DEFAULTS.hours = ""; DEFAULTS.installments = "";
-    DEFAULTS.services.forEach(g => g.items.forEach(s => { s.price = null; s.unit = ""; }));
-    DEFAULTS.services.sort((a, b) => (b.group === CLINIC.focus) - (a.group === CLINIC.focus));
+    DEFAULTS.services = [{ group: "الخدمات", items: CLINIC.services.map(([icon, name, desc], i) => ({ id: "s" + i, icon, name, desc, sessions: "", price: null, unit: "" })) }];
+    if (CLINIC.rating) [DEFAULTS.rating, DEFAULTS.reviewCount] = CLINIC.rating;
+    if (CLINIC.shots) DEFAULTS.gallery = CLINIC.shots.map(([src, caption]) => ({ src, caption }));
     document.documentElement.classList.add("real", "s-" + (CLINIC.style || "deep"));
     const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m);
   }
@@ -156,35 +157,35 @@
       const real = {
         demo: "تصوّر مقترح، وليس الموقع الرسمي",
         kick: c.facts[0].join(" "), lede: c.intro,
-        services: "اختر القسم لتعرف تفاصيل كل خدمة. تتحدد التكلفة بعد الكشف.",
-        servicesTitle: "الخدمات", servicesNote: "قائمة خدمات مبدئية. تأكد من توفر الخدمة عند الحجز.",
-        gallery: "هنا تظهر صور المركز من الداخل. الصور الحالية توضيحية.",
+        services: "اضغط على الخدمة التي تحتاجها لتسأل عنها على واتساب. تتحدد التكلفة بعد الكشف.",
+        servicesTitle: "الخدمات", servicesNote: "",
+        gallery: "صور من صفحة المركز، لتعرف المكان قبل أن تزوره.",
         team: c.doctors.length > 1 ? "تعرّف على أطباء المركز قبل زيارتك الأولى." : c.doctors.length ? "تعرّف على طبيبك قبل زيارتك الأولى." : "مكان مخصص لكل طبيب في المركز: صورته وتخصصه وخبرته.",
         teamNote: c.doctors.length ? "" : "تُضاف أسماء أطباء المركز وصورهم وتخصصاتهم هنا.",
-        reviews: "هنا تظهر تقييمات المركز كما هي منشورة على جوجل.",
+        reviews: "",
         book: "ثلاث خانات فقط، ثم يفتح واتساب برسالة جاهزة إلى المركز. أو اتصل مباشرة.",
-        base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل، وقائمة الخدمات أمثلة."
+        base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل."
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real]; });
-      const cell = ([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`;
       const f = document.getElementById("facts");
       if (f) {
         f.hidden = false;
         const a = c.about;
         if (a) f.querySelector(".abt").innerHTML = `<div class="abl"><p class="abh">${a.lead}</p><p class="abx">${a.text}</p></div><ul class="abp">${a.points.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>`;
-        f.querySelector(".fgrid").innerHTML = c.facts.slice(1).map(cell).join("");
         const main = [c.city, c.address || "", c.phone];
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
+        document.querySelector(".book .side").append(f.querySelector(".brs"));
         f.querySelector(".fsrc").href = c.fb;
-        // ترتيب الأقسام يختلف حسب الشكل
-        const order = { deep: ["facts", "team", "services", "results", "gallery"], light: ["facts", "services", "team", "gallery", "results"], luxe: ["facts", "results", "gallery", "team", "services"] }[c.style || "deep"];
-        const end = document.getElementById("reviews");
-        order.forEach(id => end.before(document.getElementById(id)));
+        // ترتيب واحد لكل العيادات: المكان، ثم الدليل، ثم الخدمات والأطباء. العنوان والخريطة داخل قسم الحجز
+        const end = document.getElementById("book");
+        ["facts", "reviews", "services", "team", "gallery", "results"].forEach(id => end.before(document.getElementById(id)));
+        all('a[href="#where"]').forEach(a => { a.href = "#book"; });
         // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
         const real = {
           gallery: site.gallery.some(g => !g.sample),
           results: (site.cases || []).some(x => x.before && x.after),
-          reviews: site.reviews.length || site.rating
+          reviews: site.reviews.length || site.rating || c.score,
+          team: c.doctors.length > 1 || c.doctors.some(d => d[3])
         };
         for (const id in real) if (!real[id]) {
           document.getElementById(id).hidden = true;
