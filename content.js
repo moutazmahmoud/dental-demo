@@ -157,13 +157,13 @@
       const real = {
         demo: "تصوّر مقترح، وليس الموقع الرسمي",
         kick: c.facts[0].join(" "), lede: c.intro,
-        services: "اضغط على الخدمة التي تحتاجها لتسأل عنها على واتساب. تتحدد التكلفة بعد الكشف.",
-        servicesTitle: "الخدمات", servicesNote: "",
-        gallery: "صور من صفحة المركز، لتعرف المكان قبل أن تزوره.",
-        team: c.doctors.length > 1 ? "تعرّف على أطباء المركز قبل زيارتك الأولى." : c.doctors.length ? "تعرّف على طبيبك قبل زيارتك الأولى." : "مكان مخصص لكل طبيب في المركز: صورته وتخصصه وخبرته.",
+        services: "اختر ما يناسبك واسألنا عنه على واتساب. وإن لم تكن متأكدًا، فالكشف يحدد ما تحتاجه.",
+        servicesTitle: c.servicesTitle || "الخدمات", servicesNav: "الخدمات", servicesNote: "",
+        gallery: "تعرّف على المكان قبل أن تزورنا.",
+        team: c.doctors.length > 1 ? "تعرّف على من سيعتني بأسنانك قبل زيارتك الأولى." : c.doctors.length ? "تعرّف على طبيبك قبل زيارتك الأولى." : "مكان مخصص لكل طبيب في المركز: صورته وتخصصه وخبرته.",
         teamNote: c.doctors.length ? "" : "تُضاف أسماء أطباء المركز وصورهم وتخصصاتهم هنا.",
         reviews: "",
-        book: "ثلاث خانات فقط، ثم يفتح واتساب برسالة جاهزة إلى المركز. أو اتصل مباشرة.",
+        book: "اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة.",
         base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل."
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real]; });
@@ -176,9 +176,9 @@
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
         document.querySelector(".book .side").append(f.querySelector(".brs"));
         f.querySelector(".fsrc").href = c.fb;
-        // ترتيب واحد لكل العيادات: المكان، ثم الدليل، ثم الخدمات والأطباء. العنوان والخريطة داخل قسم الحجز
+        // المكان أولًا، ثم أقوى قسم عند العيادة (first)، ثم الباقي. العنوان والخريطة داخل قسم الحجز
         const end = document.getElementById("book");
-        ["facts", "reviews", "services", "team", "gallery", "results"].forEach(id => end.before(document.getElementById(id)));
+        ["facts", ...new Set([c.first || "reviews", "reviews", "services", "team"]), "gallery", "results"].forEach(id => end.before(document.getElementById(id)));
         all('a[href="#where"]').forEach(a => { a.href = "#book"; });
         // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
         const real = {
