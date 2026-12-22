@@ -18,15 +18,17 @@ export default async function middleware(request) {
     if (!page.ok) return;
     const admin = url.pathname === "/admin.html";
     const title = esc(admin ? "لوحة تحكم " + c.name : c.full);
-    const desc = esc(admin ? "نسخة عرض للوحة تحكم الموقع" : "علاج وتجميل الأسنان في " + c.city + ". الخدمات والأسعار والحجز عبر واتساب.");
+    const real = !!c.facts;
+    const desc = esc(real ? "تصوّر مقترح، وليس الموقع الرسمي. " + (admin ? "نسخة عرض للوحة التحكم" : c.intro) : admin ? "نسخة عرض للوحة تحكم الموقع" : "علاج وتجميل الأسنان في " + c.city + ". الخدمات والأسعار والحجز عبر واتساب.");
     const html = (await page.text()).replace(/<title([^>]*)>[^<]*<\/title>/, (_, attrs) =>
       `<title${attrs}>${title}</title>
 <meta name="description" content="${desc}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">`);
-    return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" } });
+<meta property="og:description" content="${desc}">${c.photo || c.logo ? `
+<meta property="og:image" content="${url.origin}/${esc(c.photo || c.logo)}">` : ""}`);
+    return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate", ...(real && { "x-robots-tag": "noindex" }) } });
   } catch (e) {
     console.error("middleware:", e);
   }

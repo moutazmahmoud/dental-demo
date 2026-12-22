@@ -70,7 +70,7 @@
   if (param && !CLINIC) console.warn("clinics.js: لا توجد عيادة بهذا الاسم: " + param);
   if (CLINIC) {
     const c = CLINIC, wa = String(c.whatsapp || c.phone).replace(/\D/g, "");
-    const address = c.address.includes(c.city) ? c.address : c.address + "، " + c.city;
+    const address = !c.address ? c.city : c.address.includes(c.city) ? c.address : c.address + "، " + c.city;
     const mapQuery = c.mapQuery || c.name + "، " + address;
     Object.assign(DEFAULTS, {
       phone: c.phone,
@@ -81,6 +81,16 @@
     });
   }
 
+  // عيادة حقيقية: لا أسعار ولا مواعيد ولا تقسيط إلا ما تضيفه العيادة بنفسها
+  const REAL = !!(CLINIC && CLINIC.facts);
+  if (REAL) {
+    DEFAULTS.hours = ""; DEFAULTS.installments = "";
+    DEFAULTS.services.forEach(g => g.items.forEach(s => { s.price = null; s.unit = ""; }));
+    DEFAULTS.services.sort((a, b) => (b.group === CLINIC.focus) - (a.group === CLINIC.focus));
+    document.documentElement.classList.add("real", "s-" + (CLINIC.style || "deep"));
+    const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m);
+  }
+
   // لكل عيادة مساحة حفظ منفصلة، فتعديلات عيادة لا تظهر عند غيرها
   const PREFIX = CLINIC ? "clinic-" + slug : "lujain";
   const KEY = PREFIX + "-content-v1", STATS = PREFIX + "-stats-v1";
@@ -89,6 +99,7 @@
   const site = Object.assign({}, DEFAULTS, saved || {});
 
   window.CLINIC = CLINIC;
+  window.REAL = REAL;
   window.SITE = site;
   window.SITE_DEFAULTS = DEFAULTS;
   window.SITE_KEY = KEY;
@@ -116,11 +127,11 @@
     const st = document.createElement("style");
     // الصفحة مخفية حتى تنتهي applyClinic، حتى لا يظهر اسم لُجين لحظة التحميل
     st.textContent = "html:not(.clinic-ready) body{visibility:hidden}" + (hex ? `:root{
---deep:light-dark(${tone(.32, .08)},${tone(.22, .05)});--deep2:light-dark(${tone(.4, .09)},${tone(.3, .07)});
+--deep:light-dark(${REAL && CLINIC.style === "luxe" ? tone(.23, .025) : tone(.32, .08)},${tone(.22, .05)});--deep2:light-dark(${tone(.4, .09)},${tone(.3, .07)});
 --mint:light-dark(${tone(.94, .03)},${tone(.31, .05)});--blue:light-dark(${tone(.47)},${tone(.76, .14)});--blueink:light-dark(#fff,${tone(.2, .05)});
 --blue2:light-dark(${tone(.94, .04)},${tone(.3, .07)});--chart:${tone(.52)};
 --glow:${tone(.48, .1)};--glow2:${tone(.38, .08)};--ph1:${tone(.49, .1)};--ph2:${tone(.32, .08)};--ph3:${tone(.25, .06)};
---bar:${tone(.22, .05)};--footbg:${tone(.24, .05)};--on1:${tone(.6)};--on2:${tone(.47)}}` : "");
+--bar:${tone(.22, .05)};--footbg:${tone(.24, .05)};--on1:${tone(.6)};--on2:${tone(.47)}${REAL ? `;--bg:light-dark(${tone(.975, .006)},${tone(.17, .018)});--paper:light-dark(#fff,${tone(.225, .022)});--ink:light-dark(${tone(.27, .035)},${tone(.94, .01)});--soft:light-dark(${tone(.5, .03)},${tone(.76, .025)});--line:light-dark(${tone(.91, .015)},${tone(.34, .03)})` : ""}}` : "");
     document.head.append(st);
   }
 
@@ -140,6 +151,46 @@
       copyright: "© ٢٠٢٦ " + c.full,
       pageTitle: c.full, adminTitle: "لوحة تحكم " + c.name, account: "حساب الإدارة"
     };
+    if (REAL) {
+      Object.assign(texts, { hero: c.hero || texts.hero, about: c.intro });
+      const real = {
+        demo: "تصوّر مقترح، وليس الموقع الرسمي",
+        kick: c.facts[0].join(" "), lede: c.intro,
+        services: "اختر القسم لتعرف تفاصيل كل خدمة. تتحدد التكلفة بعد الكشف.",
+        servicesTitle: "الخدمات", servicesNote: "قائمة خدمات مبدئية. تأكد من توفر الخدمة عند الحجز.",
+        gallery: "هنا تظهر صور المركز من الداخل. الصور الحالية توضيحية.",
+        team: c.doctors.length > 1 ? "تعرّف على أطباء المركز قبل زيارتك الأولى." : c.doctors.length ? "تعرّف على طبيبك قبل زيارتك الأولى." : "مكان مخصص لكل طبيب في المركز: صورته وتخصصه وخبرته.",
+        teamNote: c.doctors.length ? "" : "تُضاف أسماء أطباء المركز وصورهم وتخصصاتهم هنا.",
+        reviews: "هنا تظهر تقييمات المركز كما هي منشورة على جوجل.",
+        book: "ثلاث خانات فقط، ثم يفتح واتساب برسالة جاهزة إلى المركز. أو اتصل مباشرة.",
+        base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل، وقائمة الخدمات أمثلة."
+      };
+      all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real]; });
+      const cell = ([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`;
+      const f = document.getElementById("facts");
+      if (f) {
+        f.hidden = false;
+        f.querySelector(".fgrid").innerHTML = c.facts.slice(1).map(cell).join("");
+        const main = [c.city, c.address || "", c.phone];
+        f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
+        f.querySelector(".fsrc").href = c.fb;
+        // ترتيب الأقسام يختلف حسب الشكل
+        const order = { deep: ["facts", "team", "services", "results", "gallery"], light: ["facts", "services", "team", "gallery", "results"], luxe: ["facts", "results", "gallery", "team", "services"] }[c.style || "deep"];
+        const end = document.getElementById("reviews");
+        order.forEach(id => end.before(document.getElementById(id)));
+        // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
+        const real = {
+          gallery: site.gallery.some(g => !g.sample),
+          results: (site.cases || []).some(x => x.before && x.after),
+          reviews: site.reviews.length || site.rating
+        };
+        for (const id in real) if (!real[id]) {
+          document.getElementById(id).hidden = true;
+          all('a[href="#' + id + '"]').forEach(a => { (a.closest("li") || a).hidden = true; });
+        }
+      }
+    }
+    if (c.logo) all("a.brand svg,a.logo svg").forEach(s => { const i = new Image(); i.src = c.logo; i.alt = ""; i.className = "clogo"; s.replaceWith(i); });
     all("[data-clinic]").forEach(e => { const t = texts[e.dataset.clinic]; e.textContent = t; if (!t) e.style.display = "none"; });
     all("a.brand,a.logo").forEach(a => { a.setAttribute("aria-label", c.name); a.classList.toggle("long", c.name.length > 14); });
     all("[data-msg]").forEach(a => { a.dataset.msg = a.dataset.msg.replace("مركز لجين", c.name); });

@@ -36,6 +36,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:500}
 .side{background:var(--deep);color:#cfe0df;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
 .side .logo{display:flex;align-items:center;gap:11px;padding:0 8px 22px;border-bottom:1px solid #ffffff17;text-decoration:none;color:#fff}
 .side .logo svg{width:40px;height:40px;flex:none}
+.side .logo .clogo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .side .logo b{display:block;font:700 17px Alexandria,sans-serif}
 .side .logo small{font-size:12px;color:#8fb0b0}
 .tabs{display:grid;gap:3px;margin-top:18px}
@@ -428,6 +429,7 @@ drawRecent(); drawAll();
 
 $("todayDate").textContent = now.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
 $("today").innerHTML = [["١:٠٠", "سارة النجار", "متابعة تقويم، د. نورهان سعيد"], ["٢:٣٠", "يوسف حسن", "حشو تجميلي، د. عمر حمدي"], ["٤:٠٠", "آية مصطفى", "كشف أطفال، د. ياسمين الشافعي"], ["٦:١٥", "عمرو شلبي", "علاج عصب (الجلسة الثانية)، د. عمر حمدي"]]
+  .map(([t, n, s], i) => [t, n, REAL ? s.replace(/، د\..*/, "") + (CLINIC.doctors.length ? "، " + CLINIC.doctors[i % CLINIC.doctors.length][0] : "") : s])
   .map(([t, n, s]) => `<div><time>${t}</time><span><b>${n}</b><small>${s}</small></span></div>`).join("");
 
 const st = readStats(); const tot = k => Object.values(st).reduce((a, x) => a + (x[k] || 0), 0);

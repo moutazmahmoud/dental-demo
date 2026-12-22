@@ -7,7 +7,7 @@
 <meta name="claude:search" content="صفحة نموذج لموقع مركز طب أسنان باللغة العربية. تضم أزرار اتصال وواتساب، ورسمًا تفاعليًا للأسنان، وقائمة الخدمات والأسعار، ونموذجًا ثلاثي الأبعاد لضرس، ومعرض صور للعيادة، وتقييمات جوجل، وخريطة الموقع، ونموذج حجز. ومعها لوحة تحكم لتعديل الأسعار ومتابعة الزيارات وطلبات الحجز.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=El+Messiri:wght@600;700&family=Readex+Pro:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* الهوية: بترولي غامق للعمق والثقة، أبيض البورسلين، أزرق ملكي للأفعال، ذهبي خافت للتفاصيل، وردي اللثة داخل الرسم فقط */
 :root{color-scheme:light dark;
@@ -68,9 +68,9 @@ p{margin:0}a{color:inherit}
 .demobar svg{width:16px;height:16px}
 @media(max-width:600px){.demobar .wrap{gap:10px;padding-block:6px;font-size:13px}.demobar .long{display:none}}
 </style>
-<div class="demobar"><div class="wrap"><span>نسخة عرض<span class="long"> لموقع عيادة أسنان، ومعها لوحة تحكم لصاحب العيادة</span></span><a href="admin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>شاهد لوحة التحكم</a></div></div>
+<div class="demobar"><div class="wrap"><span data-real="demo">نسخة عرض<span class="long"> لموقع عيادة أسنان، ومعها لوحة تحكم لصاحب العيادة</span></span><a href="admin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>شاهد لوحة التحكم</a></div></div>
 <div class="util"><div class="wrap">
-  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>من السبت إلى الخميس، <span data-site="hours"></span></span>
+  <span class="hrs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>من السبت إلى الخميس، <span data-site="hours"></span></span>
   <span class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-site="address"></span></span>
   <a class="call ucall" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span data-site="phone"></span></a>
 </div></div>
@@ -81,7 +81,8 @@ p{margin:0}a{color:inherit}
       <span><b data-clinic="name">مركز لُجين</b><small data-clinic="tagline">لطب وتجميل الأسنان</small></span>
     </a>
     <nav aria-label="أقسام الصفحة">
-      <a href="#services">الخدمات والأسعار</a>
+      <a class="ronly" href="#facts">عن المركز</a>
+      <a href="#services" data-real="servicesTitle">الخدمات والأسعار</a>
       <a href="#why" data-clinic="why">لماذا لُجين</a>
       <a href="#team">الأطباء</a>
       <a href="#reviews">التقييمات</a>
@@ -158,10 +159,10 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="hero">
   <div class="wrap">
-    <div>
-      <span class="kick"><i></i>نستقبل الحالات العاجلة في نفس اليوم</span>
+    <div class="txt">
+      <span class="kick"><i></i><span data-real="kick">نستقبل الحالات العاجلة في نفس اليوم</span></span>
       <h1 data-clinic="hero">علاج وتجميل الأسنان في دمياط الجديدة</h1>
-      <p class="lede">علاج متقن على يد أطباء متخصصين وبأقل ألم ممكن، وتعرف التكلفة قبل أن نبدأ. إن كان لديك ألم الآن، حدد السن من الرسم وسنرد عليك خلال ربع ساعة.</p>
+      <p class="lede" data-real="lede">علاج متقن على يد أطباء متخصصين وبأقل ألم ممكن، وتعرف التكلفة قبل أن نبدأ. إن كان لديك ألم الآن، حدد السن من الرسم وسنرد عليك خلال ربع ساعة.</p>
       <div class="acts">
         <a class="btn wa" href="#" data-msg="السلام عليكم، أرغب في حجز موعد كشف في مركز لجين."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>احجز موعد كشف</a>
         <a class="btn line call" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>اتصل بنا</a>
@@ -202,6 +203,114 @@ p{margin:0}a{color:inherit}
 </section>
 
 <style>
+/* ---------- وضع العيادة الحقيقية (clinics.js: facts) ---------- */
+html:not(.real) .ronly{display:none}
+html.real :is(.proof,.kick i,.trust,.pay,.why,.visit,.vid,.vz,#hours,.hrs,a[href="#why"],a[href="#visit"]){display:none}
+.clogo{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
+.facts{background:var(--paper)}
+.facts[hidden]{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.fgrid:empty{display:none}
+.fgrid div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-radius:16px;padding:14px 20px;background:var(--mint)}
+.fgrid b{font:800 24px/1.4 Alexandria,sans-serif;color:var(--deep2)}
+.fgrid span{color:var(--ink);font-size:15px}
+.brs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.brs li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) auto;gap:4px 20px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:center}
+.brs b{font:600 17px Alexandria,sans-serif}.brs span{color:var(--soft);font-size:15px}
+.brs a{font-weight:600;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fsrc{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:13px;color:var(--soft)}
+html.real .lonly{display:none}html.real label:has(#fName){grid-column:1/-1}html.real .bookcall{margin-top:14px}
+html.real .row:not(:has(.price)){grid-template-columns:52px minmax(0,1fr) minmax(0,1.5fr)}
+@media(max-width:760px){html.real .row:not(:has(.price)){grid-template-columns:44px minmax(0,1fr);padding:16px 0}}
+html.real .note:empty{display:none}
+html.real .foot ul{gap:0}html.real .foot li a{display:inline-flex;align-items:center;min-height:44px}
+html.real .docs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+html.real .doc p:empty{display:none}
+html.real :is(.fgrid b,.row .ic,.advice .fee,.doc .mono,.winfo .line2 svg){color:var(--blue)}
+@media(max-width:560px){html.real .util{display:none}}
+@media(max-width:640px){.brs li{grid-template-columns:minmax(0,1fr) auto}.brs span{grid-column:1/-1;grid-row:2}}
+/* الهيرو: صورة الفريق أو لوجو كبير، ثم زر واحد، ثم «بماذا نساعدك؟» */
+html.real :is(section,li,a)[hidden]{display:none}
+html.real .hero .acts .call,html.real .top .btn.call{display:none}
+html.real .demobar .wrap{flex-wrap:nowrap}
+html.real .hero .wrap{gap:28px 56px;padding-block:44px 48px;grid-template-areas:"txt pic" "need need"}
+html.real .hero .txt{grid-area:txt}
+html.real .hero h1{text-wrap:balance}
+.hpic{grid-area:pic;margin:0;border-radius:26px;overflow:hidden}
+.hpic img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 22%}
+.hlogo{display:grid;justify-items:center;gap:20px;padding:34px 24px;background:var(--paper);color:var(--ink);text-align:center}
+.hlogo img{width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.hlogo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hlogo li{padding:7px 16px;border-radius:999px;background:var(--mint);font-weight:600;font-size:16px}
+.need{grid-area:need}
+.need h2{font-size:19px;color:inherit;margin-bottom:12px}
+.need div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.need a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;padding:10px 6px;border-radius:16px;text-decoration:none;text-align:center;font-weight:600;font-size:16px;line-height:1.4;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
+.need a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--blue)}
+.need a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.need svg{width:28px;height:28px;color:var(--blue)}
+.pickt{background:var(--bg);padding:0 0 72px}
+.pickt summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font:600 17px Alexandria,sans-serif}
+.pickt summary::-webkit-details-marker{display:none}
+.pickt summary::after{content:"";width:10px;height:10px;flex:none;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.pickt[open] summary::after,.pickt details[open] summary::after{transform:rotate(225deg)}
+.pickt .chart{max-width:560px;margin:18px auto 0;order:0;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:940px){html.real .hero .wrap{grid-template-areas:"pic" "txt" "need";gap:22px;padding-block:20px 32px}}
+@media(max-width:640px){
+  .need div{grid-template-columns:repeat(3,minmax(0,1fr))}.need a{min-height:84px;font-size:15px}
+  html.real .hero h1{font-size:30px}html.real .hero .lede{margin-top:10px;font-size:16.5px;line-height:1.7}
+  html.real .hero .kick{margin-bottom:12px;padding-block:3px}html.real .hero .acts{margin-top:18px}
+  html.real .top .btn.hcall{display:inline-flex}
+  html.real .sec{padding:60px 0}html.real .pickt{padding:0 0 60px}
+  .hpic{border-radius:18px}html:not(.s-luxe) .hpic:not(.hlogo) img{max-height:232px;object-position:50% 12%}.hlogo{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:14px;gap:14px}.hlogo img{width:76px;height:76px}.hlogo ul{justify-content:flex-start}.hlogo li{font-size:14.5px;padding:4px 12px}
+  html.real .float{transition:transform .25s}html.real.in-hero .float{transform:translateY(110%)}
+}
+html.real .doc .mono img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+html.real .doc .mono:has(img){background:none}
+/* الشكل الفاتح */
+@media(max-width:940px){html.s-light.real .hero .wrap{grid-template-areas:"txt" "pic" "need"}}
+.s-light .hero{background:var(--mint);color:var(--ink)}
+.s-light .hero::before,.s-light .hero::after{display:none}
+.s-light .hero h1,.s-light .proof b{color:var(--ink)}
+.s-light .hero .lede,.s-light .proof span{color:var(--soft)}
+.s-light .hero .kick{color:var(--ink);background:var(--paper);border-color:var(--line)}
+.s-light .hero .btn{background:var(--blue);color:var(--blueink)}
+.s-light .hero .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.s-light .hero .advice .btn{background:#1fa855;color:#fff}
+.s-light .proof,.s-light .proof div+div{border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.s-light .chart{box-shadow:0 30px 60px -40px #0006,0 0 0 1px var(--line);border-radius:34px}
+.s-light :is(h1,h2,h3){font-family:"Readex Pro",Alexandria,sans-serif}
+/* الشكل الفخم */
+.s-luxe :is(h1,h2,h3){font-family:"El Messiri",Alexandria,sans-serif}
+.s-luxe .hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.3}
+.s-luxe .hero .btn:not(.line){background:var(--gold);color:#1a1410}
+.s-luxe .hero .advice .btn{background:#1fa855;color:#fff}
+.s-luxe .proof b{color:#d6b47f}
+.s-luxe :is(.btn,.chart,.doc,.menu,.fgrid div,.cmp,.gal figure){border-radius:4px}
+.s-luxe .fgrid{border-top:1px solid var(--line)}
+.s-luxe .fgrid div{background:none;padding-inline:4px}
+/* صورة بعرض الهيرو تذوب في الخلفية، والنص في المنتصف تحتها */
+html.s-luxe.real .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "txt" "need";gap:0;padding-top:0}
+html.s-luxe.real .hero .txt{text-align:center;position:relative;margin-top:-14px;padding-bottom:30px}
+html.s-luxe.real .hero .lede{margin-inline:auto}html.s-luxe.real .hero .acts{justify-content:center}
+.s-luxe .hpic{border-radius:0;width:fit-content;max-width:100%;margin-inline:auto;-webkit-mask:linear-gradient(#000 62%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 62%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+.s-luxe .hpic img{width:auto;max-width:100%}
+@media(min-width:941px){.s-luxe .hpic img{max-height:clamp(240px,36vh,440px)}}
+.s-luxe .hero .kick{background:#0009}
+.s-luxe .need a{border-radius:4px}
+@media(max-width:940px){html.s-luxe.real .hpic{width:calc(100% + 40px);max-width:none;margin-inline:-20px}html.s-luxe.real .hero .txt{margin-top:-8px;padding-bottom:22px}
+.s-luxe .hpic{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.s-luxe .hpic img{max-height:330px;width:100%}}
+</style>
+<section class="facts sec" id="facts" hidden>
+  <div class="wrap">
+    <div class="sh"><h2>عن المركز</h2></div>
+    <div class="fgrid"></div>
+    <ul class="brs"></ul>
+    <a class="fsrc" href="#" target="_blank" rel="noopener">المصدر: صفحة المركز على فيسبوك وخرائط جوجل، ديسمبر ٢٠٢٦</a>
+  </div>
+</section>
+
+<style>
 .services{background:var(--bg)}
 .tabs{display:flex;gap:4px;padding:5px;border-radius:14px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
 .tabs button{flex:none;min-height:46px;padding:0 22px;border-radius:10px;border:0;background:transparent;color:var(--soft);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
@@ -224,12 +333,12 @@ p{margin:0}a{color:inherit}
 <section class="services sec" id="services">
   <div class="wrap">
     <div class="sh">
-      <h2>الخدمات والأسعار</h2>
-      <p>الأسعار المعروضة هي الحد الأدنى لكل خدمة. تتحدد التكلفة النهائية بعد الكشف والأشعة، وتحصل عليها مكتوبة قبل بدء العلاج.</p>
+      <h2 data-real="servicesTitle">الخدمات والأسعار</h2>
+      <p data-real="services">الأسعار المعروضة هي الحد الأدنى لكل خدمة. تتحدد التكلفة النهائية بعد الكشف والأشعة، وتحصل عليها مكتوبة قبل بدء العلاج.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="menu" id="menu" role="tabpanel"></div>
-    <p class="note">الأسماء والأسعار الواردة في هذه الصفحة أمثلة للعرض.</p>
+    <p class="note" data-real="servicesNote">الأسماء والأسعار الواردة في هذه الصفحة أمثلة للعرض.</p>
   </div>
 </section>
 
@@ -364,7 +473,7 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="gallery sec" id="gallery">
   <div class="wrap">
-    <div class="sh"><h2>جولة داخل المركز</h2><p>عيادات مجهزة بالكامل، وأشعة رقمية، وغرفة تعقيم منفصلة، وركن خاص للأطفال.</p></div>
+    <div class="sh"><h2>جولة داخل المركز</h2><p data-real="gallery">عيادات مجهزة بالكامل، وأشعة رقمية، وغرفة تعقيم منفصلة، وركن خاص للأطفال.</p></div>
     <div class="gal" id="gal"></div>
     <p class="note" id="galNote" style="margin-top:12px;font-size:13px;color:var(--soft)"></p>
   </div>
@@ -419,7 +528,7 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="team sec" id="team">
   <div class="wrap">
-    <div class="sh"><h2>فريق الأطباء</h2><p>أطباء متخصصون في فروع طب الأسنان المختلفة، ويتابع حالتك الطبيب نفسه حتى نهاية العلاج.</p></div>
+    <div class="sh"><h2>فريق الأطباء</h2><p data-real="team">أطباء متخصصون في فروع طب الأسنان المختلفة، ويتابع حالتك الطبيب نفسه حتى نهاية العلاج.</p></div>
     <div class="vid">
       <div class="frame" id="vframe">
         <button class="play" type="button" id="vplay" aria-label="تشغيل الفيديو التعريفي"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
@@ -432,7 +541,7 @@ p{margin:0}a{color:inherit}
       </div>
     </div>
     <div class="docs" id="docs"></div>
-    <p class="note">أسماء الأطباء أمثلة، ويُوضع مكانها صورهم وبياناتهم الحقيقية.</p>
+    <p class="note" data-real="teamNote">أسماء الأطباء أمثلة، ويُوضع مكانها صورهم وبياناتهم الحقيقية.</p>
   </div>
 </section>
 
@@ -468,7 +577,7 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="reviews sec" id="reviews">
   <div class="wrap">
-    <div class="sh"><h2>آراء المرضى</h2><p>تقييمات حقيقية من مرضى زاروا المركز، كما هي منشورة على جوجل وفيزيتا.</p></div>
+    <div class="sh"><h2>آراء المرضى</h2><p data-real="reviews">تقييمات حقيقية من مرضى زاروا المركز، كما هي منشورة على جوجل وفيزيتا.</p></div>
     <div class="rv">
       <div class="rside"><div class="rsum" id="rsum"></div><div class="vz" id="vz"></div></div>
       <div><div class="rcards" id="rcards"></div><p class="rnote" id="rnote"></p></div>
@@ -503,17 +612,17 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
   <div class="wrap">
     <div class="side">
       <h2>احجز موعدك</h2>
-      <p>املأ البيانات وسيفتح واتساب برسالة جاهزة، أو اتصل بنا مباشرة. نؤكد الموعد خلال ربع ساعة في أوقات العمل.</p>
+      <p data-real="book">املأ البيانات وسيفتح واتساب برسالة جاهزة، أو اتصل بنا مباشرة. نؤكد الموعد خلال ربع ساعة في أوقات العمل.</p>
       <a class="btn line call bookcall" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span data-site="phone"></span></a>
       <table class="hours" id="hours" aria-label="مواعيد العمل"></table>
     </div>
     <form id="bookForm" novalidate>
       <h3>طلب موعد</h3>
       <label>الاسم<input id="fName" autocomplete="name" placeholder="مثال: أحمد محمد"></label>
-      <label>رقم الهاتف<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <label class="lonly">رقم الهاتف<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
       <label>الخدمة<select id="fService"></select></label>
       <label>اليوم المناسب<select id="fDay"></select></label>
-      <label class="full">ملاحظات (اختياري)<textarea id="fNote" placeholder="مثال: ألم في ضرس العقل منذ يومين"></textarea></label>
+      <label class="full lonly">ملاحظات (اختياري)<textarea id="fNote" placeholder="مثال: ألم في ضرس العقل منذ يومين"></textarea></label>
       <p id="formErr" role="alert"></p>
       <button class="btn" type="submit">أرسل الطلب عبر واتساب</button>
       <small>لا نشارك بياناتك مع أي جهة.</small>
@@ -547,7 +656,7 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
       <div class="winfo">
         <h3 data-clinic="full">مركز لُجين لطب وتجميل الأسنان</h3>
         <p class="line2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><span data-site="address"></span><br><span data-site="addressNote"></span></span></p>
-        <p class="line2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>من السبت إلى الخميس، <span data-site="hours"></span><br>الجمعة لحالات الطوارئ بموعد مسبق</span></p>
+        <p class="line2 hrs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>من السبت إلى الخميس، <span data-site="hours"></span><br>الجمعة لحالات الطوارئ بموعد مسبق</span></p>
         <div class="acts">
           <a class="btn" id="dirBtn" href="#" target="_blank" rel="noopener">الاتجاهات على خرائط جوجل</a>
           <a class="btn line call" href="#">اتصل: <span data-site="phone"></span></a>
@@ -602,7 +711,7 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
       <div><h3>المركز</h3><ul><li><a href="#why" data-clinic="why">لماذا لُجين</a></li><li><a href="#team">الأطباء</a></li><li><a href="#visit">مراحل الزيارة</a></li><li><a href="#book">احجز موعدك</a></li></ul></div>
       <div><h3>التواصل</h3><ul><li data-site="address"></li><li><a class="call" href="#"><span data-site="phone"></span></a></li><li><a class="wa" href="#" data-msg="السلام عليكم، لدي استفسار.">واتساب المركز</a></li><li><a data-map href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%85%D9%8A%D8%A7%D8%B7+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a></li></ul></div>
     </div>
-    <div class="base"><span data-clinic="copyright">© ٢٠٢٦ مركز لُجين لطب وتجميل الأسنان</span><span>صفحة نموذجية للعرض، والأسماء والأسعار فيها أمثلة.</span></div>
+    <div class="base"><span data-clinic="copyright">© ٢٠٢٦ مركز لُجين لطب وتجميل الأسنان</span><span data-real="base">صفحة نموذجية للعرض، والأسماء والأسعار فيها أمثلة.</span></div>
   </div>
 </footer>
 <div class="float"><a class="btn line call" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>اتصال</a><a class="btn wa" href="#" data-msg="السلام عليكم، أرغب في حجز موعد كشف في مركز لجين.">واتساب</a></div>
@@ -612,7 +721,7 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
 applyClinic();
 // رقم واتساب المركز بالصيغة الدولية بدون علامة +
 const WA = SITE.whatsapp;
-const P = id => fmt(priceOf(id) || 0);
+const P = id => priceOf(id) == null && REAL ? "؟" : fmt(priceOf(id) || 0); // ؟ = سعر لم تضفه العيادة بعد، ويُخفى السطر
 document.querySelectorAll("[data-site]").forEach(e => { e.textContent = SITE[e.dataset.site] || ""; });
 const planTotal = (priceOf("exam") || 0) + (priceOf("root") || 0) + (priceOf("crown") || 0);
 document.querySelectorAll("[data-p]").forEach(e => { e.textContent = e.dataset.p === "planTotal" ? fmt(planTotal) : P(e.dataset.p); });
@@ -626,6 +735,7 @@ document.addEventListener("click", e => {
 const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
 document.querySelectorAll("a.wa").forEach(a => { a.href = wa(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
 const ar = n => n.toLocaleString("ar-EG");
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------- أيقونات ---------- */
 const I = {
@@ -646,6 +756,36 @@ const I = {
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
+/* ---------- هيرو العيادة الحقيقية ---------- */
+const NEEDS = {
+  pain: ["root", "ألم", "أعاني من ألم في الأسنان وأرغب في حجز موعد"],
+  broken: ["fill", "كسر أو تسوس", "لدي سن مكسور أو به تسوس وأرغب في حجز موعد"],
+  ortho: ["brace", "تقويم", "أرغب في حجز كشف تقويم"],
+  follow: ["aligner", "متابعة تقويم", "لدي تقويم وأرغب في حجز موعد متابعة"],
+  implant: ["implant", "زراعة", "أرغب في حجز كشف زراعة أسنان"],
+  cosmetic: ["shine", "تجميل", "أرغب في حجز كشف تجميل أسنان"],
+  kids: ["kid", "أسنان طفلي", "أرغب في حجز كشف أسنان لطفلي"],
+  other: ["scan", "كشف عام", "أرغب في حجز كشف أسنان"]
+};
+if (REAL) {
+  const hero = document.querySelector(".hero"), hw = hero.querySelector(".wrap"), chart = hero.querySelector(".chart");
+  // رسم الأسنان اختياري، ومكانه قبل نموذج الحجز
+  const box = document.createElement("section");
+  box.className = "pickt";
+  box.innerHTML = '<div class="wrap"><details><summary>تعرف السن الذي يؤلمك؟ حدده على الرسم</summary></details></div>';
+  box.querySelector("details").append(chart);
+  document.getElementById("book").before(box);
+  const names = CLINIC.doctors.map(d => `<li>${esc(d[0])}</li>`).join("");
+  hw.insertAdjacentHTML("beforeend", (CLINIC.photo
+    ? `<figure class="hpic"><img src="${esc(CLINIC.photo)}" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`
+    : `<figure class="hpic hlogo"><img src="${esc(CLINIC.logo)}" alt="شعار ${esc(CLINIC.name)}"><ul>${names}</ul></figure>`)
+    + `<div class="need"><h2>بماذا نساعدك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
+  // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
+  const root = document.documentElement.classList;
+  root.add("in-hero");
+  new IntersectionObserver(([e]) => root.toggle("in-hero", e.isIntersecting), { rootMargin: "-120px 0px 0px" }).observe(hero);
+}
+
 /* ---------- الخدمات ---------- */
 const groups = SITE.services.map(g => [g.group, g.items.map(it => [it.icon, it.name, it.desc, it.sessions, it.price ? fmt(it.price) : "بعد الكشف", it.unit])]);
 const tabs = document.getElementById("tabs"), menu = document.getElementById("menu");
@@ -653,7 +793,7 @@ tabs.innerHTML = groups.map((g, i) => `<button role="tab" id="tab${i}" aria-sele
 const showGroup = i => {
   tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", i === j));
   menu.setAttribute("aria-labelledby", "tab" + i);
-  menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<div class="row"><span class="ic">${icon(k)}</span><div><h3>${n}</h3><span class="meta">${s}</span></div><p class="what">${w}</p><div class="price">${/[0-9٠-٩]/.test(p) ? `<span class="from">يبدأ من</span><b>${p} ج</b>` : `<b>${p}</b>`}${u ? `<small>${u}</small>` : ""}</div></div>`).join("");
+  menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<div class="row"><span class="ic">${icon(k)}</span><div><h3>${n}</h3><span class="meta">${s}</span></div><p class="what">${w}</p>${REAL && p === "بعد الكشف" ? "" : `<div class="price">${/[0-9٠-٩]/.test(p) ? `<span class="from">يبدأ من</span><b>${p} ج</b>` : `<b>${p}</b>`}${u ? `<small>${u}</small>` : ""}</div>`}</div>`).join("");
 };
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showGroup([...tabs.children].indexOf(b)); });
 tabs.addEventListener("keydown", e => {
@@ -680,6 +820,8 @@ const docs = [
   ["ع", "د. عمر حمدي", "علاج الجذور والجراحة", "يتولى علاج العصب وخلع ضرس العقل، وهو من يتابع المريض في اليوم التالي للخلع."],
   ["ن", "د. نورهان سعيد", "طب الأطفال والتقويم", "تستقبل الأطفال في زيارتهم الأولى وتتابع حالات التقويم، وتبدأ بتعريف الطفل بالأدوات قبل أي علاج."]
 ];
+if (REAL) docs.splice(0, docs.length, ...(CLINIC.doctors.length ? CLINIC.doctors : [0, 1, 2].map(() => ["اسم الطبيب", "التخصص", "صورة الطبيب وخبرته ومواعيده."]))
+  .map(([n, r, p, img]) => [img ? `<img src="${esc(img)}" alt="" loading="lazy">` : n.replace(/^(أ\.د\.|د\.)\s*/, "")[0], n, r || "", p || ""]));
 document.getElementById("docs").innerHTML = docs.map(([m, n, r, p]) => `<article class="doc"><div class="mono" aria-hidden="true">${m}</div><h3>${n}</h3><span class="role">${r}</span><p>${p}</p></article>`).join("");
 
 /* ---------- المواعيد ونموذج الحجز ---------- */
@@ -696,11 +838,11 @@ form.addEventListener("submit", e => {
   const v = id => document.getElementById(id).value.trim();
   const name = v("fName"), phone = v("fPhone").replace(/[^\d٠-٩+]/g, "");
   if (!name) { err.textContent = "اكتب اسمك حتى نتمكن من تأكيد الموعد."; document.getElementById("fName").focus(); return; }
-  if (phone.length < 10) { err.textContent = "اكتب رقم هاتف صحيحًا من ١١ رقمًا."; document.getElementById("fPhone").focus(); return; }
+  if (!REAL && phone.length < 10) { err.textContent = "اكتب رقم هاتف صحيحًا من ١١ رقمًا."; document.getElementById("fPhone").focus(); return; }
   err.textContent = "";
   track("form");
   const note = v("fNote");
-  const msg = `السلام عليكم، أرغب في حجز موعد.\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${v("fService")}\nاليوم المناسب: ${v("fDay")}` + (note ? `\nملاحظات: ${note}` : "");
+  const msg = `السلام عليكم، أرغب في حجز موعد.\nالاسم: ${name}${REAL ? "" : `\nالهاتف: ${phone}`}\nالخدمة: ${v("fService")}\nاليوم المناسب: ${v("fDay")}` + (note ? `\nملاحظات: ${note}` : "");
   const a = document.createElement("a"); a.href = wa(msg); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
 });
 
@@ -714,7 +856,6 @@ const galPh = [
   ["غرفة التعقيم", '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/>'],
   ["ركن الأطفال", '<circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/><path d="M10.5 8h.01M13.5 8h.01"/>']
 ];
-const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const phTile = (c, i) => `<div class="ph"><small>مكان صورة حقيقية</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${galPh[i % galPh.length][1]}</svg></div>`;
 const galEl = document.getElementById("gal");
 galEl.innerHTML = SITE.gallery.length
@@ -809,7 +950,7 @@ const mq = encodeURIComponent(SITE.mapQuery);
 document.getElementById("mapFb").href = "https://www.google.com/maps/search/?api=1&query=" + mq;
 document.getElementById("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + mq;
 const mapBox = document.getElementById("map"), ifr = document.createElement("iframe");
-ifr.src = "https://maps.google.com/maps?q=" + mq + "&z=15&output=embed&hl=ar";
+ifr.src = "https://maps.google.com/maps?q=" + mq + (REAL ? "&z=16" : "&z=15") + "&output=embed&hl=ar";
 ifr.loading = "lazy"; ifr.title = "موقع المركز على خرائط جوجل"; ifr.referrerPolicy = "no-referrer-when-downgrade";
 if (window.self === window.top) mapBox.append(ifr);
 
@@ -821,6 +962,10 @@ const faq = [
   ["من أي عمر تستقبلون الأطفال؟", "من ظهور أول سن لبني، أي في عمر سنة تقريبًا. وتكون الزيارة الأولى للتعارف دون أي علاج."],
   ["هل علاج العصب مؤلم؟", "يُجرى تحت التخدير الموضعي، فلا تشعر بألم أثناء الجلسة. قد تشعر بثقل خفيف ليومين بعدها، ويصف لك الطبيب مسكنًا مناسبًا."]
 ];
+if (REAL) faq.splice(0, 4,
+  ["كيف أحجز موعدًا؟", "املأ نموذج الحجز في هذه الصفحة أو اختر السن من الرسم، وستُفتح رسالة واتساب جاهزة إلى المركز."],
+  ["أين يقع المركز؟", esc(SITE.address) + ". " + esc(SITE.addressNote || "") + " تجد الاتجاهات على خرائط جوجل في قسم الموقع."],
+  ["كم تكلفة العلاج؟", "تختلف حسب الحالة، ويحددها الطبيب بعد الكشف. أرسل استفسارك على واتساب."]);
 document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
 /* ---------- رسم الأسنان ---------- */
@@ -887,6 +1032,7 @@ function render() {
     if (prob === "تغيّر في اللون") [txt, fee] = front
       ? ["لأسنان الابتسامة خياران: التبييض إذا تغيّر لون كل الأسنان، أو القشور إذا اختلف سن واحد في لونه أو شكله.", `التبييض من ${P("whiten")} ج، والقشور من ${P("veneer")} ج للسن`]
       : ["اللون الداكن في الضروس غالبًا تسوس أو حشو قديم، ويحدد الكشف إن كان يحتاج إلى حشو جديد.", `الحشو يبدأ من ${P("fill")} ج`];
+    if (fee.includes("؟")) fee = "";
     const msg = `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف.`;
     out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
