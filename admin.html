@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة تحكم مركز لُجين</title>
+<title data-clinic="adminTitle">لوحة تحكم مركز لُجين</title>
 <meta name="claude:search" content="لوحة تحكم تجريبية لموقع عيادة أسنان باللغة العربية: نظرة عامة على الزيارات وطلبات الحجز ومصادرها، وقائمة بطلبات الحجز وحالتها، وتعديل الأسعار والخدمات والصور وتقييمات جوجل وبيانات التواصل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 --bg:light-dark(#eef3f3,#0a171b);--paper:light-dark(#ffffff,#10232a);--ink:light-dark(#0d2e36,#e4efee);--soft:light-dark(#5d777e,#9db6b9);
 --line:light-dark(#e1eaea,#22404a);--deep:#0b3138;--deep2:#114650;--mint:light-dark(#e2f4ee,#163a35);--blue:light-dark(#2342c9,#8399ff);--blueink:light-dark(#fff,#0a1540);
 --blue2:light-dark(#e8ecfb,#1c2a5a);--gold:#d2ab6c;--green:light-dark(#18805a,#6fd3a2);--greenbg:light-dark(#e3f5ec,#123a2c);
---amber:light-dark(#a2620b,#f2c26b);--amberbg:light-dark(#fdf1dc,#3a2c12);--red:light-dark(#c0392b,#ff8a7a)}
+--amber:light-dark(#a2620b,#f2c26b);--amberbg:light-dark(#fdf1dc,#3a2c12);--red:light-dark(#c0392b,#ff8a7a);--chart:#2342c9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -81,18 +81,20 @@ label{display:grid;gap:5px;font-size:14px;font-weight:500}
   .top h1{font-size:22px}
 }
 </style>
+<script src="clinics.js"></script>
+<script src="content.js"></script>
 </head>
 <body>
 <div class="app">
 <aside class="side">
   <a class="logo" href="index.html" aria-label="مركز لجين">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ffffff14"/><path d="M15 14c3-2 6 0 9 0s6-2 9 0 3 8 1 13c-1.4 3.6-1.6 8-3.6 8-2.4 0-2-6.5-6.4-6.5S20 35 17.6 35c-2 0-2.2-4.4-3.6-8-2-5-2-11 1-13Z" fill="#fff"/></svg>
-    <span><b>مركز لُجين</b><small>لوحة التحكم</small></span>
+    <span><b data-clinic="name">مركز لُجين</b><small>لوحة التحكم</small></span>
   </a>
   <nav class="tabs" role="tablist" id="tabs" aria-label="أقسام اللوحة"></nav>
   <div class="foot">
     <a class="site" href="index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>فتح الموقع</a>
-    <div class="who"><span class="av">ي</span><span><b>د. ياسمين الشافعي</b><small>مديرة المركز</small></span></div>
+    <div class="who"><span class="av" data-clinic="initial">ي</span><span><b data-clinic="name">د. ياسمين الشافعي</b><small data-clinic="account">مديرة المركز</small></span></div>
   </div>
 </aside>
 
@@ -278,9 +280,9 @@ label{display:grid;gap:5px;font-size:14px;font-weight:500}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="content.js"></script>
 <script>
 {
+applyClinic();
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ar = n => Number(n).toLocaleString("ar-EG");
@@ -326,7 +328,7 @@ const reqList = names.map(([n, p], i) => ({ n, p: p + " ••• " + String(100
 
 /* ---------- التبويبات ---------- */
 const tabs = [
-  ["stats", "نظرة عامة", "مرحبًا د. ياسمين، هذا ملخص أداء الموقع خلال الشهر."],
+  ["stats", "نظرة عامة", (CLINIC ? "مرحبًا" : "مرحبًا د. ياسمين") + "، هذا ملخص أداء الموقع خلال الشهر."],
   ["bookings", "طلبات الحجز", "كل من طلب موعدًا من الموقع، وحالة التواصل معه."],
   ["services", "الأسعار والخدمات", "عدّل أي سعر أو خدمة ثم اضغط «حفظ التعديلات» ليظهر في الموقع فورًا. اترك السعر فارغًا ليظهر «بعد الكشف»."],
   ["gallery", "الصور والحالات", "صور قسم «جولة داخل المركز»، وصور حالات قبل وبعد."],
@@ -363,7 +365,7 @@ $("kpis").innerHTML = [
   ["طلبات الحجز", ar(reqs), "+٢٤٪", IC.bookings, wk("r")],
   ["مكالمات من الموقع", ar(callN), "+١١٪", IC.contact, wk("r").map((x, i) => x * (0.25 + (i % 3) * 0.03))],
   ["نسبة الحجز", ar(Math.round(reqs / visits * 1000) / 10) + "٪", "+١٫٢", IC.conv, wk("r").map((x, i) => x / wk("v")[i])]
-].map(([a, b, c, ic, s]) => `<div class="card kpi"><div class="h"><i>${svgI(ic)}</i>${a}</div><b>${b}</b><div class="d"><span class="up">${c}</span><small>عن الشهر الماضي</small></div>${spark(s, "#2342c9")}</div>`).join("");
+].map(([a, b, c, ic, s]) => `<div class="card kpi"><div class="h"><i>${svgI(ic)}</i>${a}</div><b>${b}</b><div class="d"><span class="up">${c}</span><small>عن الشهر الماضي</small></div>${spark(s, "var(--chart)")}</div>`).join("");
 
 /* ---------- الرسم الرئيسي ---------- */
 (() => {
@@ -379,9 +381,9 @@ $("kpis").innerHTML = [
   const grid = [0.25, 0.5, 0.75, 1].map(f => `<line x1="0" x2="${W}" y1="${Y(mx * f, mx)}" y2="${Y(mx * f, mx)}" stroke="currentColor" stroke-opacity=".08"/>`).join("");
   const dl = d => d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
   $("area").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="رسم الزيارات وطلبات الحجز خلال ٣٠ يومًا">
-    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2342c9" stop-opacity=".28"/><stop offset="1" stop-color="#2342c9" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart)" stop-opacity=".28"/><stop offset="1" stop-color="var(--chart)" stop-opacity="0"/></linearGradient></defs>
     ${grid}<path d="${curve(pv)}L${X(29)} ${H}L${X(0)} ${H}Z" fill="url(#ga)"/>
-    <path d="${curve(pv)}" fill="none" stroke="#2342c9" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <path d="${curve(pv)}" fill="none" stroke="var(--chart)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
     <path d="${curve(pr)}" fill="none" stroke="#d2ab6c" stroke-width="2.5" stroke-dasharray="0" vector-effect="non-scaling-stroke"/>
     <line id="hl" y1="0" y2="${H}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" opacity="0"/>
     <rect width="${W}" height="${H}" fill="transparent" id="hit"/></svg>
@@ -401,7 +403,7 @@ $("kpis").innerHTML = [
 
 /* ---------- المصادر ---------- */
 (() => {
-  const parts = [["واتساب", waN, "#1fa855"], ["اتصال مباشر", callN, "#2342c9"], ["نموذج الحجز", formN, "#d2ab6c"]];
+  const parts = [["واتساب", waN, "#1fa855"], ["اتصال مباشر", callN, "var(--chart)"], ["نموذج الحجز", formN, "#d2ab6c"]];
   const C = 2 * Math.PI * 52; let off = 0;
   const arcs = parts.map(([, v, c]) => { const len = v / reqs * C; const s = `<circle cx="70" cy="70" r="52" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${(len - 3).toFixed(1)} ${C}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`; off += len; return s; }).join("");
   $("donut").innerHTML = `<svg viewBox="0 0 140 140" role="img" aria-label="توزيع طلبات الحجز"><circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-opacity=".06" stroke-width="18"/>${arcs}<text x="70" y="68" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="24" fill="currentColor">${ar(reqs)}</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">طلب حجز</text></svg>

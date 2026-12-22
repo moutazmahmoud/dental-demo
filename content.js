@@ -63,11 +63,32 @@
     ]
   };
 
-  const KEY = "lujain-content-v1", STATS = "lujain-stats-v1";
+  /* ---------- العيادة المختارة من اللينك (‎?c=slug، والبيانات في clinics.js) ----------
+     بدون ‎?c، أو لو الـ slug غير موجود، CLINIC = null ويبقى كل شيء باسم لُجين */
+  const param = new URLSearchParams(location.search).get("c");
+  const CLINIC = findClinic(param), slug = CLINIC && CLINIC.slug;
+  if (param && !CLINIC) console.warn("clinics.js: لا توجد عيادة بهذا الاسم: " + param);
+  if (CLINIC) {
+    const c = CLINIC, wa = String(c.whatsapp || c.phone).replace(/\D/g, "");
+    const address = c.address.includes(c.city) ? c.address : c.address + "، " + c.city;
+    const mapQuery = c.mapQuery || c.name + "، " + address;
+    Object.assign(DEFAULTS, {
+      phone: c.phone,
+      whatsapp: wa[0] === "0" ? "2" + wa : wa,
+      address, mapQuery,
+      addressNote: c.addressNote || "",
+      googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery)
+    });
+  }
+
+  // لكل عيادة مساحة حفظ منفصلة، فتعديلات عيادة لا تظهر عند غيرها
+  const PREFIX = CLINIC ? "clinic-" + slug : "lujain";
+  const KEY = PREFIX + "-content-v1", STATS = PREFIX + "-stats-v1";
   const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   const saved = read(KEY);
   const site = Object.assign({}, DEFAULTS, saved || {});
 
+  window.CLINIC = CLINIC;
   window.SITE = site;
   window.SITE_DEFAULTS = DEFAULTS;
   window.SITE_KEY = KEY;
@@ -86,4 +107,44 @@
     } catch (e) {}
   };
   window.readStats = () => read(STATS) || {};
+
+  /* ---------- لون العيادة ونصوصها ---------- */
+  if (CLINIC) {
+    // درجة الإضاءة ثابتة لكل متغير، فيبقى النص مقروءًا مهما كان اللون
+    const hex = /^#[0-9a-f]{6}$/i.test(CLINIC.color || "") ? CLINIC.color : null;
+    const tone = (l, max) => `oklch(from ${hex} ${l} ${max ? `min(c, ${max})` : "c"} h)`;
+    const st = document.createElement("style");
+    // الصفحة مخفية حتى تنتهي applyClinic، حتى لا يظهر اسم لُجين لحظة التحميل
+    st.textContent = "html:not(.clinic-ready) body{visibility:hidden}" + (hex ? `:root{
+--deep:light-dark(${tone(.32, .08)},${tone(.22, .05)});--deep2:light-dark(${tone(.4, .09)},${tone(.3, .07)});
+--mint:light-dark(${tone(.94, .03)},${tone(.31, .05)});--blue:light-dark(${tone(.47)},${tone(.76, .14)});--blueink:light-dark(#fff,${tone(.2, .05)});
+--blue2:light-dark(${tone(.94, .04)},${tone(.3, .07)});--chart:${tone(.52)};
+--glow:${tone(.48, .1)};--glow2:${tone(.38, .08)};--ph1:${tone(.49, .1)};--ph2:${tone(.32, .08)};--ph3:${tone(.25, .06)};
+--bar:${tone(.22, .05)};--footbg:${tone(.24, .05)};--on1:${tone(.6)};--on2:${tone(.47)}}` : "");
+    document.head.append(st);
+  }
+
+  // تُستدعى أول سكربت كل صفحة. النص الأصلي في الـ HTML هو نص لُجين، ولا يُلمس بدون عيادة
+  window.applyClinic = () => {
+    if (!CLINIC) return;
+    const c = CLINIC, all = s => document.querySelectorAll(s);
+    const texts = {
+      name: c.name, tagline: c.tagline, full: c.full,
+      initial: c.name.replace(/^(عيادات|عيادة|مركز|مجمع)\s+/, "").replace(/^(د\.|دكتورة?)\s*/, "")[0] || c.name[0],
+      why: "لماذا نحن",
+      hero: "علاج وتجميل الأسنان في " + c.city,
+      videoTitle: "تعرّف على المكان قبل زيارتك الأولى",
+      videoText: "دقيقتان ونصف نشرح فيها كيف نستقبل المريض، وكيف نخطط للعلاج معه.",
+      where: "تجدنا في " + c.city + "، والاتجاهات على خرائط جوجل بضغطة واحدة.",
+      about: "رعاية متكاملة للأسنان في " + c.city + ": العلاج والتجميل والتقويم والزراعة وطب أسنان الأطفال.",
+      copyright: "© ٢٠٢٦ " + c.full,
+      pageTitle: c.full, adminTitle: "لوحة تحكم " + c.name, account: "حساب الإدارة"
+    };
+    all("[data-clinic]").forEach(e => { const t = texts[e.dataset.clinic]; e.textContent = t; if (!t) e.style.display = "none"; });
+    all("a.brand,a.logo").forEach(a => { a.setAttribute("aria-label", c.name); a.classList.toggle("long", c.name.length > 14); });
+    all("[data-msg]").forEach(a => { a.dataset.msg = a.dataset.msg.replace("مركز لجين", c.name); });
+    all("a[data-map]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(site.mapQuery); });
+    all('a[href="index.html"],a[href="admin.html"]').forEach(a => { a.href = a.getAttribute("href") + "?c=" + encodeURIComponent(slug); });
+    document.documentElement.classList.add("clinic-ready");
+  };
 })();

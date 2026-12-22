@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مركز لُجين لطب وتجميل الأسنان</title>
+<title data-clinic="pageTitle">مركز لُجين لطب وتجميل الأسنان</title>
 <meta name="claude:search" content="صفحة نموذج لموقع مركز طب أسنان باللغة العربية. تضم أزرار اتصال وواتساب، ورسمًا تفاعليًا للأسنان، وقائمة الخدمات والأسعار، ونموذجًا ثلاثي الأبعاد لضرس، ومعرض صور للعيادة، وتقييمات جوجل، وخريطة الموقع، ونموذج حجز. ومعها لوحة تحكم لتعديل الأسعار ومتابعة الزيارات وطلبات الحجز.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,9 @@
 --bg:light-dark(#f4f7f7,#0a171b);--paper:light-dark(#ffffff,#10232a);--ink:light-dark(#0d2e36,#e4efee);--soft:light-dark(#526d73,#9db6b9);
 --line:light-dark(#dde7e7,#22404a);--deep:light-dark(#0d3a42,#081e24);--deep2:light-dark(#11505a,#0f343c);--mint:light-dark(#dff2eb,#163a35);
 --blue:light-dark(#2342c9,#8399ff);--blueink:light-dark(#ffffff,#0a1540);--gold:light-dark(#b8925a,#d6b47f);
---gum:light-dark(#f2c7c1,#5a2f35);--tooth:light-dark(#ffffff,#eef4f3);--toothedge:light-dark(#b6cacb,#7f979b)}
+--gum:light-dark(#f2c7c1,#5a2f35);--tooth:light-dark(#ffffff,#eef4f3);--toothedge:light-dark(#b6cacb,#7f979b);
+/* درجات ثابتة للخلفيات والرسم، يغيّرها لون العيادة (content.js) */
+--glow:#1a6a76;--glow2:#0f4a54;--ph1:#1d6c78;--ph2:#0d3a42;--ph3:#08262c;--bar:#081f24;--footbg:#08242a;--on1:#4865e6;--on2:#2342c9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -32,6 +34,7 @@ p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script src="clinics.js"></script>
 <script src="content.js"></script>
 </head>
 <body>
@@ -46,6 +49,7 @@ p{margin:0}a{color:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand svg{width:44px;height:44px;flex:none}
 .brand b{display:block;font:800 22px/1.1 Alexandria,sans-serif}
+.brand.long b{font-size:18px;line-height:1.3}
 .brand small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .top nav{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;font-weight:500}
 .top nav a{text-decoration:none;color:var(--soft)}
@@ -55,10 +59,10 @@ p{margin:0}a{color:inherit}
 .util .ucall{display:inline-flex;gap:8px;align-items:center;color:#fff;text-decoration:none;font-weight:600;direction:ltr}
 .util .ucall svg{width:15px;height:15px;color:var(--gold)}
 @media(max-width:940px){.top nav{display:none}.top .hcall{margin-inline-start:auto}}
-@media(max-width:560px){.util .hide{display:none}.brand small{display:none}.top .btn{padding:0 14px;font-size:14px}.top .hcall span{display:none}.top .hcall{width:46px;padding:0}.top .btn.wa{display:none}.brand b{white-space:nowrap}.util .ucall{display:none}}
+@media(max-width:560px){.util .hide{display:none}.brand small{display:none}.top .btn{padding:0 14px;font-size:14px}.top .hcall span{display:none}.top .hcall{width:46px;padding:0}.top .btn.wa{display:none}.brand b{white-space:nowrap}.brand.long b{font-size:16px;white-space:normal}.util .ucall{display:none}}
 </style>
 <style>
-.demobar{background:#081f24;color:#cfe0df;font-size:14px}
+.demobar{background:var(--bar);color:#cfe0df;font-size:14px}
 .demobar .wrap{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding-block:8px;text-align:center}
 .demobar a{display:inline-flex;align-items:center;gap:6px;color:#081f24;background:#d2ab6c;font-weight:600;padding:4px 14px;border-radius:999px;text-decoration:none}
 .demobar svg{width:16px;height:16px}
@@ -74,11 +78,11 @@ p{margin:0}a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#" aria-label="مركز لجين، الصفحة الرئيسية">
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="var(--deep)"/><path d="M15 14c3-2 6 0 9 0s6-2 9 0 3 8 1 13c-1.4 3.6-1.6 8-3.6 8-2.4 0-2-6.5-6.4-6.5S20 35 17.6 35c-2 0-2.2-4.4-3.6-8-2-5-2-11 1-13Z" fill="#fff"/><path d="M19 19c2 1.2 8 1.2 10 0" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      <span><b>مركز لُجين</b><small>لطب وتجميل الأسنان</small></span>
+      <span><b data-clinic="name">مركز لُجين</b><small data-clinic="tagline">لطب وتجميل الأسنان</small></span>
     </a>
     <nav aria-label="أقسام الصفحة">
       <a href="#services">الخدمات والأسعار</a>
-      <a href="#why">لماذا لُجين</a>
+      <a href="#why" data-clinic="why">لماذا لُجين</a>
       <a href="#team">الأطباء</a>
       <a href="#reviews">التقييمات</a>
       <a href="#where">الموقع</a>
@@ -90,7 +94,7 @@ p{margin:0}a{color:inherit}
 
 <style>
 .hero{background:var(--deep);color:#eaf3f2;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 30%,#1a6a76 0,transparent 60%),radial-gradient(40% 50% at 100% 100%,#0f4a54 0,transparent 70%);opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 30%,var(--glow) 0,transparent 60%),radial-gradient(40% 50% at 100% 100%,var(--glow2) 0,transparent 70%);opacity:.9}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 55%);-webkit-mask-image:linear-gradient(90deg,#000,transparent 55%)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:56px 64px}
 .hero .kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#cfe3e1;background:#ffffff12;border:1px solid #ffffff1f;padding:5px 14px;border-radius:999px;margin-bottom:22px}
@@ -156,7 +160,7 @@ p{margin:0}a{color:inherit}
   <div class="wrap">
     <div>
       <span class="kick"><i></i>نستقبل الحالات العاجلة في نفس اليوم</span>
-      <h1>علاج وتجميل الأسنان في دمياط الجديدة</h1>
+      <h1 data-clinic="hero">علاج وتجميل الأسنان في دمياط الجديدة</h1>
       <p class="lede">علاج متقن على يد أطباء متخصصين وبأقل ألم ممكن، وتعرف التكلفة قبل أن نبدأ. إن كان لديك ألم الآن، حدد السن من الرسم وسنرد عليك خلال ربع ساعة.</p>
       <div class="acts">
         <a class="btn wa" href="#" data-msg="السلام عليكم، أرغب في حجز موعد كشف في مركز لجين."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>احجز موعد كشف</a>
@@ -353,7 +357,7 @@ p{margin:0}a{color:inherit}
 .gal figure:first-child{grid-column:span 2;grid-row:span 2}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .gal figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(transparent,#0009)}
-.gal .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1d6c78,#0d3a42 75%)}
+.gal .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,var(--ph1),var(--ph2) 75%)}
 .gal .ph svg{width:30%;max-width:120px;color:#ffffff40}
 .gal .ph small{position:absolute;top:12px;inset-inline-start:12px;font-size:12px;color:#d8e7e6;background:#ffffff1a;padding:3px 10px;border-radius:999px}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
@@ -396,7 +400,7 @@ p{margin:0}a{color:inherit}
 .doc .role{color:var(--blue);font-weight:500;font-size:14px}
 .doc p{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.75}
 .vid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--deep);color:#d6e6e5;border-radius:24px;padding:22px;margin-bottom:24px}
-.vid .frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#1d6c78,#08262c 75%)}
+.vid .frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 30% 30%,var(--ph1),var(--ph3) 75%)}
 .vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:#fff}
 .vid .play span{width:76px;height:76px;border-radius:50%;background:#ffffff;color:var(--deep);display:grid;place-items:center;box-shadow:0 0 0 12px #ffffff22}
@@ -419,11 +423,11 @@ p{margin:0}a{color:inherit}
     <div class="vid">
       <div class="frame" id="vframe">
         <button class="play" type="button" id="vplay" aria-label="تشغيل الفيديو التعريفي"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
-        <span class="mono"><i>ي</i>د. ياسمين الشافعي</span><span class="dur">٢:٣٠</span>
+        <span class="mono"><i data-clinic="initial">ي</i><span data-clinic="name">د. ياسمين الشافعي</span></span><span class="dur">٢:٣٠</span>
       </div>
       <div>
-        <h3>تعرّف على المركز من مديرته قبل زيارتك الأولى</h3>
-        <p>دقيقتان ونصف تشرح فيهما د. ياسمين كيف نستقبل المريض، وكيف نخطط للعلاج معه.</p>
+        <h3 data-clinic="videoTitle">تعرّف على المركز من مديرته قبل زيارتك الأولى</h3>
+        <p data-clinic="videoText">دقيقتان ونصف تشرح فيهما د. ياسمين كيف نستقبل المريض، وكيف نخطط للعلاج معه.</p>
         <ul><li>ماذا يحدث في الكشف الأول</li><li>كيف نخفف الألم أثناء العلاج</li><li>متى تحتاج لزيارة عاجلة</li></ul>
       </div>
     </div>
@@ -535,13 +539,13 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
 </style>
 <section class="where sec" id="where">
   <div class="wrap">
-    <div class="sh"><h2>كيف تصل إلينا</h2><p>في قلب المنطقة المركزية بدمياط الجديدة، وقريب من مواقف السيارات.</p></div>
+    <div class="sh"><h2>كيف تصل إلينا</h2><p data-clinic="where">في قلب المنطقة المركزية بدمياط الجديدة، وقريب من مواقف السيارات.</p></div>
     <div class="wgrid">
       <div class="map" id="map">
         <a class="fb" id="mapFb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><b data-site="address"></b><span>افتح الموقع على خرائط جوجل</span></a>
       </div>
       <div class="winfo">
-        <h3>مركز لُجين لطب وتجميل الأسنان</h3>
+        <h3 data-clinic="full">مركز لُجين لطب وتجميل الأسنان</h3>
         <p class="line2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><span data-site="address"></span><br><span data-site="addressNote"></span></span></p>
         <p class="line2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>من السبت إلى الخميس، <span data-site="hours"></span><br>الجمعة لحالات الطوارئ بموعد مسبق</span></p>
         <div class="acts">
@@ -573,7 +577,7 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
 </section>
 
 <style>
-.foot{background:#08242a;color:#c9dcdb;padding:56px 0 28px;font-size:15px}
+.foot{background:var(--footbg);color:#c9dcdb;padding:56px 0 28px;font-size:15px}
 .foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 .foot .brand b{color:#fff}
 .foot .brand small{color:#9fb8b7}
@@ -591,20 +595,21 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ffffff14"/><path d="M15 14c3-2 6 0 9 0s6-2 9 0 3 8 1 13c-1.4 3.6-1.6 8-3.6 8-2.4 0-2-6.5-6.4-6.5S20 35 17.6 35c-2 0-2.2-4.4-3.6-8-2-5-2-11 1-13Z" fill="#fff"/><path d="M19 19c2 1.2 8 1.2 10 0" stroke="#d6b47f" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><b>مركز لُجين</b><small>لطب وتجميل الأسنان</small></span></a>
-        <p class="about">مركز متكامل لطب الأسنان في دمياط الجديدة، يقدم العلاج والتجميل والتقويم والزراعة وطب أسنان الأطفال.</p>
+        <a class="brand" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ffffff14"/><path d="M15 14c3-2 6 0 9 0s6-2 9 0 3 8 1 13c-1.4 3.6-1.6 8-3.6 8-2.4 0-2-6.5-6.4-6.5S20 35 17.6 35c-2 0-2.2-4.4-3.6-8-2-5-2-11 1-13Z" fill="#fff"/><path d="M19 19c2 1.2 8 1.2 10 0" stroke="#d6b47f" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><b data-clinic="name">مركز لُجين</b><small data-clinic="tagline">لطب وتجميل الأسنان</small></span></a>
+        <p class="about" data-clinic="about">مركز متكامل لطب الأسنان في دمياط الجديدة، يقدم العلاج والتجميل والتقويم والزراعة وطب أسنان الأطفال.</p>
       </div>
       <div><h3>الخدمات</h3><ul><li><a href="#services">العلاج والحشو</a></li><li><a href="#services">تجميل الأسنان</a></li><li><a href="#services">التقويم والزراعة</a></li><li><a href="#services">أسنان الأطفال</a></li></ul></div>
-      <div><h3>المركز</h3><ul><li><a href="#why">لماذا لُجين</a></li><li><a href="#team">الأطباء</a></li><li><a href="#visit">مراحل الزيارة</a></li><li><a href="#book">احجز موعدك</a></li></ul></div>
-      <div><h3>التواصل</h3><ul><li data-site="address"></li><li><a class="call" href="#"><span data-site="phone"></span></a></li><li><a class="wa" href="#" data-msg="السلام عليكم، لدي استفسار.">واتساب المركز</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%85%D9%8A%D8%A7%D8%B7+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a></li></ul></div>
+      <div><h3>المركز</h3><ul><li><a href="#why" data-clinic="why">لماذا لُجين</a></li><li><a href="#team">الأطباء</a></li><li><a href="#visit">مراحل الزيارة</a></li><li><a href="#book">احجز موعدك</a></li></ul></div>
+      <div><h3>التواصل</h3><ul><li data-site="address"></li><li><a class="call" href="#"><span data-site="phone"></span></a></li><li><a class="wa" href="#" data-msg="السلام عليكم، لدي استفسار.">واتساب المركز</a></li><li><a data-map href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%85%D9%8A%D8%A7%D8%B7+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a></li></ul></div>
     </div>
-    <div class="base"><span>© ٢٠٢٦ مركز لُجين لطب وتجميل الأسنان</span><span>صفحة نموذجية للعرض، والأسماء والأسعار فيها أمثلة.</span></div>
+    <div class="base"><span data-clinic="copyright">© ٢٠٢٦ مركز لُجين لطب وتجميل الأسنان</span><span>صفحة نموذجية للعرض، والأسماء والأسعار فيها أمثلة.</span></div>
   </div>
 </footer>
 <div class="float"><a class="btn line call" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>اتصال</a><a class="btn wa" href="#" data-msg="السلام عليكم، أرغب في حجز موعد كشف في مركز لجين.">واتساب</a></div>
 
 <script>
 {
+applyClinic();
 // رقم واتساب المركز بالصيغة الدولية بدون علامة +
 const WA = SITE.whatsapp;
 const P = id => fmt(priceOf(id) || 0);
@@ -838,7 +843,7 @@ const toothShape = (i, w, d) => {
   return ring + body + g;
 };
 const jaws = [{ cy: 196, dir: 1, name: "العلوي", q: [1, 2] }, { cy: 236, dir: -1, name: "السفلي", q: [4, 3] }];
-let html = `<defs><radialGradient id="enG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9eb"/></radialGradient><linearGradient id="onG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4865e6"/><stop offset="1" stop-color="#2342c9"/></linearGradient><linearGradient id="gumG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d6d2"/><stop offset="1" stop-color="#f0c2bc"/></linearGradient></defs>`, delay = 0;
+let html = `<defs><radialGradient id="enG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9eb"/></radialGradient><linearGradient id="onG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--on1)"/><stop offset="1" stop-color="var(--on2)"/></linearGradient><linearGradient id="gumG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d6d2"/><stop offset="1" stop-color="#f0c2bc"/></linearGradient></defs>`, delay = 0;
 jaws.forEach(j => {
   const ts = arcPositions(j.cy, j.dir), tEnd = ts[7] + 0.06, pts = [];
   for (let t = -tEnd; t <= tEnd; t += 0.02) pts.push(pt(j.cy, j.dir, t).map(v => v.toFixed(1)).join(","));
