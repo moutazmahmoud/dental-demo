@@ -170,6 +170,8 @@
       const f = document.getElementById("facts");
       if (f) {
         f.hidden = false;
+        const a = c.about;
+        if (a) f.querySelector(".abt").innerHTML = `<div class="abl"><p class="abh">${a.lead}</p><p class="abx">${a.text}</p></div><ul class="abp">${a.points.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>`;
         f.querySelector(".fgrid").innerHTML = c.facts.slice(1).map(cell).join("");
         const main = [c.city, c.address || "", c.phone];
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");

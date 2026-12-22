@@ -209,6 +209,31 @@ html.real :is(.proof,.kick i,.trust,.pay,.why,.visit,.vid,.vz,#hours,.hrs,a[href
 .clogo{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
 .facts{background:var(--paper)}
 .facts[hidden]{display:none}
+/* المحتوى (about): جملة قوية وفقرة، ثم نقاط. الشكل يختلف حسب style */
+html.real .facts .sh{margin-bottom:14px}html.real .facts h2{font-size:17px;color:var(--blue)}
+.abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:start;margin-bottom:36px}
+.abt:empty{display:none}
+.abh{margin:0;font:700 clamp(27px,3.5vw,44px)/1.4 Alexandria,sans-serif;text-wrap:balance}
+.abx{margin:16px 0 0;font-size:18px;line-height:1.9;color:var(--soft);max-width:34em}
+.abp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.abp li{padding:18px 0;border-bottom:1px solid var(--line)}
+.abp h3{font-size:18.5px;line-height:1.5;margin:0}.abp p{margin:4px 0 0;color:var(--soft);line-height:1.8}
+.s-light .abh{font-family:"Readex Pro",Alexandria,sans-serif}
+.s-light .abt{grid-template-columns:minmax(0,1fr)}
+.s-light .abp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
+.s-light .abp li{border:0;border-radius:20px;padding:20px 24px;background:var(--bg)}
+.s-deep .abl{background:var(--deep);color:#fff;border-radius:26px;padding:34px 32px}
+.s-deep .abx{color:#ffffffd0}
+.s-deep .abh{font-size:clamp(26px,2.9vw,36px)}
+.s-luxe .abh{font-family:"El Messiri",Alexandria,sans-serif;font-size:clamp(30px,4.2vw,52px)}
+.s-luxe .abt{grid-template-columns:minmax(0,1fr)}
+.s-luxe .abl{text-align:center;max-width:780px;margin-inline:auto}.s-luxe .abx{margin-inline:auto}
+html.s-luxe.real .facts .sh{text-align:center;justify-content:center}
+.s-luxe .abp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border:0;margin-top:12px}
+.s-luxe .abp li{border:0;border-top:2px solid var(--gold);padding:16px 0 0}
+@media(max-width:1000px){.s-luxe .abp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.abt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.s-light .abp,.s-luxe .abp{grid-template-columns:minmax(0,1fr);gap:10px}.s-luxe .abp{gap:18px}.s-light .abp li{padding:16px 18px}.abp li{padding:14px 0}.abx{font-size:16.5px}.s-deep .abl{padding:24px 20px;border-radius:20px}.abt{margin-bottom:24px}}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
 .fgrid:empty{display:none}
 .fgrid div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-radius:16px;padding:14px 20px;background:var(--mint)}
@@ -304,6 +329,7 @@ html.s-luxe.real .hero .lede{margin-inline:auto}html.s-luxe.real .hero .acts{jus
 <section class="facts sec" id="facts" hidden>
   <div class="wrap">
     <div class="sh"><h2>عن المركز</h2></div>
+    <div class="abt"></div>
     <div class="fgrid"></div>
     <ul class="brs"></ul>
     <a class="fsrc" href="#" target="_blank" rel="noopener">المصدر: صفحة المركز على فيسبوك وخرائط جوجل، ديسمبر ٢٠٢٦</a>
