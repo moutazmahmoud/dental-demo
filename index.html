@@ -849,7 +849,7 @@ if (REAL) {
   hw.insertAdjacentHTML("beforeend", (CLINIC.photo
     ? `<figure class="hpic"><img src="${esc(CLINIC.photo)}" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`
     : `<figure class="hpic hlogo"><img src="${esc(CLINIC.logo)}" alt="شعار ${esc(CLINIC.name)}"><ul>${names}</ul></figure>`)
-    + `<div class="need"><h2>ما الذي يضايقك في أسنانك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
+    + `<div class="need"><h2>ما الذي تحتاجه أسنانك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
   // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
   const root = document.documentElement.classList;
   root.add("in-hero");
