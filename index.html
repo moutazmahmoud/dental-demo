@@ -883,7 +883,7 @@ const NEEDS = {
 if (REAL) {
   const hero = document.querySelector(".hero"), hw = hero.querySelector(".wrap");
   if (CLINIC.photo) document.querySelector("#facts .wrap").insertAdjacentHTML("afterbegin", `<figure class="hpic"><img src="${esc(CLINIC.photo)}" decoding="async" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`);
-  hw.insertAdjacentHTML("beforeend", `<div class="need"><h2>ما الذي يضايقك في أسنانك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
+  hw.insertAdjacentHTML("beforeend", `<div class="need"><h2>ما الذي تحتاجه أسنانك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
   // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
   const root = document.documentElement.classList;
   root.add("in-hero");
