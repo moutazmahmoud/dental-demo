@@ -26,7 +26,7 @@
      doctors      كل الأطباء: [["الاسم", "التخصص", "نبذة"], ...]. التخصص والنبذة وصورة الطبيب (رابع خانة) اختياريين. [] = أماكن فاضية واضحة
      branches     فروع أو أرقام تانية: [["الاسم", "العنوان", "الرقم"], ...]
      logo         مسار اللوجو، و fb لينك صفحة الفيسبوك (مصدر المعلومات)
-     photo        صورة الفريق أو الطبيب، بتظهر أول قسم «عن المركز» (اختياري)
+     photo        صورة الفريق أو الطبيب، بتظهر أول قسم «عن المركز» (اختياري)، ومعاها photoSize: [العرض، الارتفاع]. العريضة بتبقى فوق الكلام، والباقي جنبه. ومن غير photoSize بتظهر في معاينة واتساب بس (زي غلاف مكتوب عليه اللوجو)
      needs        أزرار «بماذا نساعدك؟» بالترتيب، من المفاتيح الموجودة في NEEDS في index.html (اختياري)
      hero, intro  العنوان الكبير والسطر اللي تحته
      first        القسم اللي ييجي بعد «عن المركز»: reviews أو services أو team، حسب أقوى حاجة عند العيادة
@@ -88,7 +88,7 @@ globalThis.CLINICS = {
     mapQuery: "Jolie Dental Care, New Damietta",
     color: "#6b4636",
     logo: "logos/jolie.jpg",
-    photo: "photos/jolie.jpg",
+    photo: "photos/jolie.jpg", photoSize: [1400, 912],
     style: "luxe",
     fb: "https://www.facebook.com/Jolie.Dental.Care",
     hero: "رعاية متخصصة لأسنانك وأسنان أطفالك",
@@ -211,7 +211,7 @@ globalThis.CLINICS = {
     mapQuery: "Master Dental Clinic & Academy, New Damietta",
     color: "#3431b5",
     logo: "logos/master.jpg",
-    photo: "photos/master.jpg",
+    photo: "photos/master.jpg", photoSize: [1400, 700],
     style: "light",
     fb: "https://www.facebook.com/MasterDentalCenter1",
     needs: ["ortho", "implant", "pain", "broken", "cosmetic", "kids"],
@@ -251,7 +251,7 @@ globalThis.CLINICS = {
     mapQuery: "Marhaba Dental Lounge, New Damietta",
     color: "#a67c2e",
     logo: "logos/marhaba.jpg",
-    photo: "photos/marhaba.jpg",
+    photo: "photos/marhaba.jpg", photoSize: [1400, 610],
     style: "luxe",
     fb: "https://www.facebook.com/marhaba.dental.lounge",
     needs: ["pain", "implant", "cosmetic", "kids", "ortho", "broken"],
@@ -339,7 +339,7 @@ globalThis.CLINICS = {
     mapQuery: "عيادة الدكتور حلمي حسن لزراعة الأسنان، دمياط الجديدة",
     color: "#0b3fae",
     logo: "logos/helmy.jpg",
-    photo: "photos/helmy.jpg",
+    photo: "photos/helmy.jpg", photoSize: [743, 762],
     style: "deep",
     fb: "https://www.facebook.com/Drhelmy.Dental",
     needs: ["implant", "ortho", "pain", "broken", "cosmetic", "kids"],
@@ -380,7 +380,7 @@ globalThis.CLINICS = {
     mapQuery: "VIP Dental Clinic, ابو الخير، دمياط الجديدة",
     color: "#1f5f86",
     logo: "logos/vip.jpg",
-    photo: "photos/vip.jpg",
+    photo: "photos/vip.jpg", photoSize: [555, 564],
     style: "luxe",
     fb: "https://www.facebook.com/DOC.MOHAMMEDWARDA",
     needs: ["cosmetic", "pain", "broken", "implant", "ortho", "kids"],

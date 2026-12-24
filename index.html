@@ -248,40 +248,30 @@ html.real .doc p:empty{display:none}
 html.real :is(.row .ic,.advice .fee,.doc .mono,.winfo .line2 svg){color:var(--blue)}
 @media(max-width:560px){html.real .util{display:none}}
 @media(max-width:640px){.brs li{grid-template-columns:minmax(0,1fr) auto}.brs span{grid-column:1/-1;grid-row:2}}
-/* الهيرو: صورة الفريق أو لوجو كبير، ثم زر واحد، ثم «بماذا نساعدك؟» */
+/* الهيرو: عنوان وزر واحد، وبجانبهما الفك. «ما الذي تحتاجه أسنانك؟» شريط مستقل بعده */
 html.real :is(section,li,a)[hidden]{display:none}
 html.real .hero .acts .call,html.real .top .btn.call{display:none}
-html.real .demobar .wrap{flex-wrap:nowrap}
-html.real .hero .wrap{gap:28px 56px;padding-block:24px 48px;grid-template-areas:"txt pic" "need need"}
-html.real .hero .txt{grid-area:txt}
+html.real .demobar .wrap{flex-wrap:nowrap}@media(max-width:380px){html.real .demobar .wrap{gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}html.real .demobar a{font-size:12px;padding-inline:10px}}
 html.real .hero h1{text-wrap:balance}html.s-deep.real .hero h1{line-height:1.36}
-.hpic{grid-area:pic;margin:0;border-radius:26px;overflow:hidden}
-.hpic img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 22%}
-.hlogo{display:grid;justify-items:center;gap:20px;padding:34px 24px;background:var(--paper);color:var(--ink);text-align:center}
-.hlogo img{width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-.hlogo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.hlogo li{padding:7px 16px;border-radius:999px;background:var(--mint);font-weight:600;font-size:16px}
-.need{grid-area:need}
-.need h2{font-size:19px;color:inherit;margin-bottom:12px}
-.need div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hpic{margin:0;border-radius:26px;overflow:hidden}
+.hpic img{display:block;width:100%;height:auto}
+.need{padding:26px 0 30px;background:var(--bg)}
+.need h2{font-size:20px;margin-bottom:14px}
+.need .ng{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .need a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;padding:10px 6px;border-radius:16px;text-decoration:none;text-align:center;font-weight:600;font-size:16px;line-height:1.4;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
 .need a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--blue)}
 .need a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .need svg{width:28px;height:28px;color:var(--blue)}
-@media(max-width:940px){html.real .hero .wrap{grid-template-areas:"pic" "txt" "need";gap:22px;padding-block:20px 32px}}
 @media(max-width:640px){
-  .need div{grid-template-columns:repeat(3,minmax(0,1fr))}.need a{min-height:84px;font-size:15px}
-  html.real .hero h1{font-size:30px}html.real .hero .lede{margin-top:10px;font-size:16.5px;line-height:1.7}
-  html.real .hero .kick{margin-bottom:12px;padding-block:3px}html.real .hero .acts{margin-top:18px}
+  .need{padding:24px 0 26px}.need .ng{grid-template-columns:repeat(3,minmax(0,1fr))}.need a{min-height:84px;font-size:15px}
   html.real .top .btn.hcall{display:inline-flex}
   html.real .sec{padding:60px 0}
-  .hpic{border-radius:18px}html:not(.s-luxe) .hpic:not(.hlogo) img{max-height:232px;object-position:50% 12%}.hlogo{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:14px;gap:14px}.hlogo img{width:76px;height:76px}.hlogo ul{justify-content:flex-start}.hlogo li{font-size:14.5px;padding:4px 12px}
+  .hpic{border-radius:18px}
   html.real .float{transition:transform .25s}html.real.in-hero .float{transform:translateY(110%)}
 }
 html.real .doc .mono img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 html.real .doc .mono:has(img){background:none}
 /* الشكل الفاتح */
-@media(max-width:940px){html.s-light.real .hero .wrap{grid-template-areas:"txt" "pic" "need"}}
 .s-light .hero{background:var(--mint);color:var(--ink)}
 .s-light .hero::before,.s-light .hero::after{display:none}
 .s-light .hero h1,.s-light .proof b{color:var(--ink)}
@@ -300,56 +290,72 @@ html.real .doc .mono:has(img){background:none}
 .s-luxe .hero .advice .btn{background:#1fa855;color:#fff}
 .s-luxe .proof b{color:#d6b47f}
 .s-luxe :is(.btn,.chart,.doc,.menu,.row,.cmp,.gal figure){border-radius:4px}
-/* صورة بعرض الهيرو تذوب في الخلفية، والنص في المنتصف تحتها */
-html.s-luxe.real .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "txt" "need";gap:0;padding-top:0}
-html.s-luxe.real .hero .txt{text-align:center;position:relative;margin-top:-14px;padding-bottom:30px}
-html.s-luxe.real .hero .lede{margin-inline:auto}html.s-luxe.real .hero .acts{justify-content:center}
-.s-luxe .hpic{border-radius:0;width:fit-content;max-width:100%;margin-inline:auto;-webkit-mask:linear-gradient(#000 62%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 62%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
-.s-luxe .hpic img{width:auto;max-width:100%}
-@media(min-width:941px){.s-luxe .hpic img{max-height:clamp(240px,36vh,440px)}}
 .s-luxe .hero .kick{background:#0009}
 .s-luxe .need a{border-radius:4px}
-@media(max-width:940px){html.s-luxe.real .hpic{width:calc(100% + 40px);max-width:none;margin-inline:-20px}html.s-luxe.real .hero .txt{margin-top:-8px;padding-bottom:22px}
-.s-luxe .hpic{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.s-luxe .hpic img{max-height:330px;width:100%}}
 html.real :is(#where,.bookcall){display:none}
 html.real .abt{margin-bottom:12px}
-/* الفك ثلاثي الأبعاد (jaw3d.js) في هيرو العيادة الحقيقية. لو الجهاز لا يدعمه يبقى الرسم المسطح #arch */
+/* هيرو العيادة الحقيقية: كله في أول شاشة. الفك ثلاثي الأبعاد (jaw3d.js)، ولو الجهاز لا يدعمه يبقى الرسم المسطح #arch */
+html.real .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px;padding-block:14px 26px}
+html.real .hero .kick{margin-bottom:20px}
+html.real .hero .lede{margin-top:20px;max-width:27em}
+html.s-luxe.real .hero h1{font-size:clamp(36px,4.4vw,56px)}
 html.real #arch .jaw{fill:currentColor}
-html.real .hero .chart{grid-area:pic;--ph:auto;padding:0;gap:0;background:none;box-shadow:none;border-radius:0;color:inherit}
+html.real .hero .chart{position:relative;display:block;padding:0;background:none;box-shadow:none;border-radius:0;color:inherit}
 html.real .chart :is(.cap,.psteps){display:none}
-html.real .stage{height:clamp(430px,62vh,580px);display:grid;border-radius:0;background:radial-gradient(48% 46% at 50% 50%,color-mix(in srgb,var(--glow) 55%,transparent),transparent)}
-html.s-light.real .stage{background:radial-gradient(50% 48% at 50% 50%,light-dark(#fff,color-mix(in srgb,var(--glow) 60%,transparent)),transparent)}
-html.real .stage canvas{position:absolute;inset:0 0 46px;width:100%;height:calc(100% - 46px);touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent);mask:linear-gradient(transparent,#000 7% 93%,transparent)}
+html.real .stage{height:clamp(440px,calc(100svh - 216px),620px);display:grid;border-radius:0;background:radial-gradient(48% 46% at 50% 46%,color-mix(in srgb,var(--glow) 55%,transparent),transparent)}
+html.s-light.real .stage{background:radial-gradient(50% 48% at 50% 46%,light-dark(#fff,color-mix(in srgb,var(--glow) 60%,transparent)),transparent)}
+html.real .stage canvas{position:absolute;inset:0 0 50px;width:100%;height:calc(100% - 50px);touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent);mask:linear-gradient(transparent,#000 7% 93%,transparent)}
 html.real .stage canvas:active{cursor:grabbing}
 html.real .stage.ready canvas{opacity:1}
-@media(min-width:941px){html.real .stage canvas{inset-inline:-56px;width:calc(100% + 112px);-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7% 93%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}}
 .stage.j3 #arch{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .stage.j3:not(.ready)::after{content:"";place-self:center;width:44px;height:44px;border-radius:50%;border:3px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;animation:jspin .9s linear infinite}
 @keyframes jspin{to{transform:rotate(1turn)}}
-.jview{position:absolute;inset-inline:0;bottom:6px;margin:auto;width:max-content;display:none;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-.stage.ready .jview{display:flex}
-.jview button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:inherit;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.jview button[aria-pressed=true]{background:var(--blue);color:var(--blueink)}
-html.real .panel{scroll-margin-bottom:12px;height:auto;min-height:124px;margin-top:12px;padding:18px 20px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+/* سطر واحد تحت الفك: ماذا تفعل، وزاوية العرض */
+.jbar{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px 22px;color:inherit}
+.tip{margin:0;font-weight:600;font-size:16px;line-height:1.5;white-space:nowrap}
+@media(min-width:941px) and (max-width:1180px){.tip span{display:none}}
+.tip span{font-weight:400;opacity:.8}.stage:not(.ready) .tip span{display:none}
+.jview{display:none;gap:2px}.stage.ready .jview{display:flex}
+.jview button{min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:inherit;font:500 15px "IBM Plex Sans Arabic",sans-serif;opacity:.75;cursor:pointer}
+.jview button:hover{opacity:1}
+.jview button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+/* الكارت يظهر فقط بعد اختيار سن */
+html.real .panel{scroll-margin-bottom:12px;height:auto;padding:16px 18px 18px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 24px 48px -24px #0008}
+html.real .panel:empty{display:none}
 html.real.s-luxe .panel{border-radius:4px}
 html.real .panel .v{position:static}
-html.real .panel .hint{margin-top:0;font-size:16px}
-html.real .panel .q{font-size:19px;line-height:1.5}
+html.real .panel .hint{margin-top:-8px;font-size:15.5px}
+html.real .panel .q{font-size:18px;line-height:1.5}
 html.real .panel :is(.back,.chips button){min-height:44px}
+html.real .panel .x{width:44px;padding:0;font-size:22px;line-height:1}
 html.real .advice .btn{width:100%}html.real .advice .fee:empty{display:none}
-html.real .facts .hpic{width:fit-content;max-width:100%;margin:0 auto 34px;-webkit-mask:none;mask:none}html.s-luxe.real .facts .hpic{border-radius:4px}html.real .facts .hpic img{width:auto;max-width:100%;height:auto;max-height:460px}
-html.s-luxe.real .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"txt pic" "need need";gap:28px 48px;padding-top:24px}
-html.s-luxe.real .hero .txt{text-align:start;margin:0;padding:0}html.s-luxe.real .hero .lede{margin-inline:0}html.s-luxe.real .hero .acts{justify-content:flex-start}
-html.s-luxe.real .hero h1{font-size:clamp(36px,4.4vw,56px)}
-@media(max-width:940px){
-  html.real .hero .wrap,html.s-luxe.real .hero .wrap,html.s-light.real .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:18px 32px}
-  html.real .hero .txt{display:contents}
-  html.real .hero :is(.kick,h1){order:1}html.real .hero .chart{order:2}html.real .hero .lede{order:3}html.real .hero .acts{order:4}html.real .hero .need{order:5;margin-top:26px}
-  html.real .hero .kick{align-self:flex-start}
-  html.real .hero .lede{margin-top:20px}
-  html.real .stage{height:clamp(340px,50svh,460px);margin-inline:-20px}
+@media(min-width:941px){
+  html.real .stage canvas{inset-inline:-56px;width:calc(100% + 112px);-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7% 93%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+  html.real .stage.j3+.panel{position:absolute;inset-inline:0;bottom:0;margin-inline:auto;width:min(100%,500px)}
+  html.real .picked .j3 .jbar{visibility:hidden}
 }
-@media(max-width:640px){html.real .hero h1,html.s-luxe.real .hero h1{font-size:28px}html.real .panel{min-height:128px;padding:16px}html.real .panel .q{font-size:17.5px}}
+@media(max-width:940px){
+  html.real .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:16px 26px}
+  html.real .hero .txt{display:contents}
+  html.real .hero .kick{order:1;align-self:flex-start;margin-bottom:12px;padding-block:3px}html.real .hero h1{order:2}html.real .hero .chart{order:3}html.real .hero .acts{order:4;margin-top:8px}html.real .hero .lede{order:5;margin-top:18px;max-width:none}
+  html.real .hero.picked .acts{display:none}
+  html.real .stage{height:clamp(320px,calc(100svh - 372px),460px);margin-inline:-20px}
+  html.real .stage canvas{inset:28px 0 40px;height:calc(100% - 68px)}
+  html.real .stage:not(.j3){padding-top:46px}
+  .jbar{position:static;display:block}.tip{position:absolute;inset-inline:20px;top:10px;font-size:clamp(13.5px,4vw,15.5px)}
+  .jview{position:absolute;inset-inline:0;bottom:0;justify-content:center}
+}
+@media(max-width:640px){html.real .hero h1,html.s-luxe.real .hero h1{font-size:28px}html.real .hero .lede{font-size:16.5px;line-height:1.75}html.real .panel{padding:14px 16px 16px}html.real .panel .q{font-size:17px}html.real .hero .acts .btn{width:100%}}
+/* «عن المركز»: الصورة بجانب الكلام، والصورة العريضة بعرض الصفحة فوقه */
+html.real .facts .hpic{margin-bottom:34px}html.real.s-luxe .facts .hpic{border-radius:4px}
+@media(min-width:941px){
+  html.real .facts .side{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:auto auto 1fr;column-gap:56px}
+  html.real .facts .side>.hpic{grid-column:2;grid-row:1/4;margin:0;align-self:start}
+  html.real .facts .side>:is(.sh,.abt,.fsrc){grid-column:1}html.real .facts .side>.brs{grid-column:1/-1;grid-row:4}
+  html.real .facts .side .sh{justify-content:flex-start}html.real .facts .side .fsrc{justify-self:start}
+  html.real .facts .side .abt{grid-template-columns:minmax(0,1fr)}html.real .facts .side .abp{grid-template-columns:minmax(0,1fr);gap:18px}html.real.s-deep .facts .side .abp{gap:0}
+  html.real .facts .side .abl{max-width:none;margin:0;text-align:start}html.real .facts .side .abx{margin-inline:0}
+}
 /* تقييم جوجل فوق العنوان */
 .hero a.kick{text-decoration:none;font-size:15px;gap:10px;min-height:44px;padding-inline:16px}
 .kick b{font:700 17px Alexandria,sans-serif}.kick .stars svg{width:17px;height:17px}
@@ -384,6 +390,7 @@ html.real .menu .row:first-child .what{grid-column:1;grid-row:3;color:inherit;fo
 html.real .row .ask{display:none}html.real .menu .row:first-child .ask{display:inline-flex;align-items:center;justify-self:start;grid-column:1/-1;min-height:46px;padding:0 22px;border-radius:999px;background:var(--blueink);color:var(--blue);font-weight:600;margin-top:6px}html.real .menu .row:first-child .go{display:none}
 html.real.s-luxe .menu .row{border-radius:4px}
 /* الأطباء */
+html.real .team .sh{flex-direction:column;align-items:flex-start;gap:6px}html.real .docs:not(:has(.doc+.doc)){max-width:620px}
 html.real .doc{grid-template-columns:minmax(0,1fr);padding:28px}
 html.real .doc:has(img){grid-template-columns:112px minmax(0,1fr);align-items:center}
 html.real .doc:has(img) .mono,html.real .doc .mono img{width:112px;height:112px;border-radius:24px}
@@ -881,9 +888,13 @@ const NEEDS = {
   other: ["scan", "كشف عام", "أرغب في حجز كشف أسنان"]
 };
 if (REAL) {
-  const hero = document.querySelector(".hero"), hw = hero.querySelector(".wrap");
-  if (CLINIC.photo) document.querySelector("#facts .wrap").insertAdjacentHTML("afterbegin", `<figure class="hpic"><img src="${esc(CLINIC.photo)}" decoding="async" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`);
-  hw.insertAdjacentHTML("beforeend", `<div class="need"><h2>ما الذي تحتاجه أسنانك؟</h2><div>${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div>`);
+  const hero = document.querySelector(".hero");
+  if (CLINIC.photo && CLINIC.photoSize) {
+    const fw = document.querySelector("#facts .wrap"), [w, h] = CLINIC.photoSize;
+    fw.classList.toggle("side", w / h < 1.7);
+    fw.insertAdjacentHTML("afterbegin", `<figure class="hpic"><img src="${esc(CLINIC.photo)}" width="${w}" height="${h}" decoding="async" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`);
+  }
+  hero.insertAdjacentHTML("afterend", `<section class="need" aria-labelledby="needH"><div class="wrap"><h2 id="needH">ما الذي تحتاجه أسنانك؟</h2><div class="ng">${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div></section>`);
   // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
   const root = document.documentElement.classList;
   root.add("in-hero");
@@ -1156,11 +1167,11 @@ function render() {
   let out;
   if (!cur) {
     setStep(0);
-    out = REAL ? `<p class="q">اضغط على السن الذي يضايقك</p><p class="hint">حدد السن وما تشعر به، وتصلنا حالتك على واتساب جاهزة. ${jaw ? "اسحب لتدوير الفك." : ""}</p>` : `<p class="q">اضغط على السن الذي يؤلمك</p><p class="hint">الصف العلوي أسنان الفك العلوي، والسفلي أسنان الفك السفلي.</p><div class="legend"><span><i></i>سن</span><span><i class="s"></i>السن المختار</span></div>`;
+    out = REAL ? "" : `<p class="q">اضغط على السن الذي يؤلمك</p><p class="hint">الصف العلوي أسنان الفك العلوي، والسفلي أسنان الفك السفلي.</p><div class="legend"><span><i></i>سن</span><span><i class="s"></i>السن المختار</span></div>`;
   } else if (!prob) {
     setStep(1);
     const list = cur.dataset.kind === "ضرس العقل" ? ["ألم", "ألم أثناء ظهوره", "كسر", "نزيف من اللثة"] : ["ألم", "حساسية من الساخن والبارد", "كسر", "تغيّر في اللون", "سقوط الحشو", "نزيف من اللثة"].concat(IMPLANT ? "سن مفقود" : []);
-    out = `<p class="q"><span>${cur.dataset.label}</span></p><p class="hint">ما الذي تشعر به في هذا السن؟</p><div class="chips">` + list.map(n => `<button type="button">${n}</button>`).join("") + `</div>`;
+    out = `<p class="q"><span>${cur.dataset.label}</span>${REAL ? `<button class="back x" type="button" data-close aria-label="إلغاء الاختيار">×</button>` : ""}</p><p class="hint">ما الذي تشعر به في هذا السن؟</p><div class="chips">` + list.map(n => `<button type="button">${n}</button>`).join("") + `</div>`;
   } else {
     setStep(2);
     const front = +cur.dataset.i < 3;
@@ -1172,20 +1183,23 @@ function render() {
     const msg = `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف${REAL ? " في " + CLINIC.name : ""}.`.replace('أعاني من "سن مفقود" في', "لدي سن مفقود، مكانه");
     out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
-  panel.innerHTML = `<div class="v">${out}</div>`;
+  panel.innerHTML = out && `<div class="v">${out}</div>`;
+  if (REAL) { document.querySelector(".hero").classList.toggle("picked", !!cur); jaw?.inset(cur && getComputedStyle(panel).position === "absolute" ? panel.offsetHeight : 0); }
 }
 function pick(g) {
   svg.querySelectorAll(".t.on").forEach(x => x.classList.remove("on"));
   g.classList.add("on"); cur = g; prob = null;
   jaw?.select(+g.dataset.num);
-  document.querySelectorAll(".jview button").forEach(b => b.setAttribute("aria-pressed", false));
+  press("");
   render();
   if (REAL && panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
+const press = v => document.querySelectorAll(".jview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforeend", `<div class="jbar"><p class="tip">اضغط على السن الذي يضايقك<span>، أو اسحب لتدوير الفك</span></p></div>`);
 render();
 svg.addEventListener("click", e => { const g = e.target.closest(".t"); if (g) pick(g); });
 svg.addEventListener("keydown", e => { const g = e.target.closest(".t"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); } });
-panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.textContent; jaw?.effect(prob); render(); panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } });
+panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.textContent; jaw?.effect(prob); render(); panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
 
 /* ---------- الفك ثلاثي الأبعاد: للعيادات الحقيقية، ويحمّل بعد ظهور الصفحة ---------- */
 if (REAL && window.WebGL2RenderingContext) {
@@ -1194,12 +1208,11 @@ if (REAL && window.WebGL2RenderingContext) {
   stage.classList.add("j3"); cv.setAttribute("aria-hidden", "true");
   bar.className = "jview"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "زاوية العرض");
   bar.innerHTML = [["all", "الفك كاملًا"], ["up", "العلوي"], ["low", "السفلي"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === "all"}">${t}</button>`).join("");
-  const press = v => bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
   bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !jaw) return; jaw.view(b.dataset.v); press(b.dataset.v); });
-  stage.append(cv, bar);
+  stage.prepend(cv); stage.querySelector(".jbar").append(bar);
   // لون العيادة بقيم خطية، وأفتح درجة منه حتى يظهر على السن
   const accent = () => {
-    const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); c.fillStyle = getComputedStyle(stage.querySelector(".jview button")).backgroundColor; c.fillRect(0, 0, 1, 1);
+    const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); const i = document.createElement("i"); i.style.color = "var(--blue)"; stage.append(i); c.fillStyle = getComputedStyle(i).color; i.remove(); c.fillRect(0, 0, 1, 1);
     const v = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => (x / 255) ** 2.2), m = Math.max(...v, .02), a = v.map(x => x / m);
     return a[0] === 1 && a[2] < .6 ? [.1, .8, .78] : a; // الذهبي والبني يجعلان السن يبدو مصفرًا
   };

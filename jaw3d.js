@@ -343,7 +343,7 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
 
   /* ---- الحالة: cur يلحق tgt بنعومة ---- */
   const OPEN = .5, HOME = { yaw: -.34, pitch: .17, open: OPEN, zoom: 1, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1 };
-  const cur = { yaw: calm ? HOME.yaw : -1.15, pitch: calm ? HOME.pitch : .05, open: calm ? OPEN : 0, zoom: calm ? 1 : .86, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1 }, tgt = { ...cur };
+  const cur = { yaw: calm ? HOME.yaw : -1.15, pitch: calm ? HOME.pitch : .05, open: calm ? OPEN : 0, zoom: calm ? 1 : .86, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1, oy: 0 }, tgt = { ...cur };
   let sel = null, hov = null, fx = 0, fxT = 0, fxK = 0, busy = false, t0 = 0, last = 0, clock = 0, idle = !calm, vyaw = 0, dirty = true, visible = true, raf = 0, dpr = min(devicePixelRatio || 1, 2), slow = 0, fast = 0, dead = false, W = 1, Hh = 1, tReady = 0, tFirst = 0;
   const KEY = norm([-.42, .78, .5]);
   const jawMat = (jaw, o, away = 0) => {
@@ -362,11 +362,11 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
   };
   const frame = () => {
     const J = { up: jawMat("up", cur.open, cur.au), low: jawMat("low", cur.open, cur.al) };
-    const fov = .46, asp = W / Hh, th = Math.tan(fov / 2), dist = max(45.5 / (th * asp), 40.5 / th) / cur.zoom;
+    const fov = .46, asp = W / Hh, th = Math.tan(fov / 2), dist = max(45.5 / (th * asp), 40.5 / th) / (cur.zoom * (1 - .3 * cur.oy));
     const sway = idle ? sin(clock * .55) * .16 : 0;
-    const rot = mul(rx(cur.pitch), mul(ry(cur.yaw + sway), mt(-cur.px, 4 * cur.open / OPEN - cur.py, 23 - cur.pz)));
+    const rot = mul(rx(cur.pitch), mul(ry(cur.yaw + sway), mt(-cur.px, 4 * cur.open / OPEN - cur.py * (1 + 1.1 * cur.oy), 23 - cur.pz)));
     const sy = sin(cur.yaw + sway), V = mul(mt(cur.cx * 7.5 * sy / sqrt(sy * sy + .04), 0, -dist), rot), n = max(5, dist - 90), f = dist + 100;
-    const P = [1 / (th * asp), 0, 0, 0, 0, 1 / th, 0, 0, 0, 0, (n + f) / (n - f), -1, 0, 0, 2 * n * f / (n - f), 0];
+    const P = [1 / (th * asp), 0, 0, 0, 0, 1 / th, 0, 0, 0, -cur.oy, (n + f) / (n - f), -1, 0, 0, 2 * n * f / (n - f), 0];
     // الضوء ثابت مع الكاميرا، فاللمعة تتحرك على الأسنان مع اللف
     const z = KEY, x = norm([z[2], 0, -z[0]]), y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], e = 1 / 58;
     const L = mul([x[0] * e, y[0] * e, -z[0] * e, 0, x[1] * e, y[1] * e, -z[1] * e, 0, x[2] * e, y[2] * e, -z[2] * e, 0, 0, 0, 0, 1], rot);
@@ -472,6 +472,7 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     select,
     effect(name) { fx = FX[name] || 0; fxK = 0; fxT = 0; kick(); },
     view(v) { stopIdle(); Object.assign(tgt, HOME, v === "up" ? { pitch: -.8, yaw: 0, zoom: 1.2, py: 21, al: 1 } : v === "low" ? { pitch: .92, yaw: 0, zoom: 1.16, py: -9, au: 1 } : {}); vyaw = 0; kick(); },
+    inset(px) { tgt.oy = px / Hh; kick(); }, // ارتفاع كارت فوق أسفل الفك: نرفع المشهد حتى تبقى السن ظاهرة
     hover(num) { hov = teeth.find(t => t.num === num) || null; kick(); },
     stats: () => ({ ready: tReady, first: tFirst, dpr, W, Hh, visible, clock }), cur, tgt,
     destroy() { dead = true; }
