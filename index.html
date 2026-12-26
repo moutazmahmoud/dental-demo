@@ -205,72 +205,55 @@ p{margin:0}a{color:inherit}
 <style>
 /* ---------- وضع العيادة الحقيقية (clinics.js: facts) ---------- */
 html:not(.real) .ronly{display:none}
-html.real :is(.proof,.kick i,.trust,.pay,.why,.visit,.vid,.vz,#hours,.hrs,a[href="#why"],a[href="#visit"]){display:none}
+html.real :is(.proof,.kick i,.trust,.pay,.why,.visit,.team,.faq,.vz,#hours,.hrs,a[href="#why"],a[href="#visit"],a[href="#team"]){display:none}
 .clogo{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
 .facts{background:var(--paper)}
 .facts[hidden]{display:none}
-/* المحتوى (about): جملة قوية وفقرة، ثم نقاط. الشكل يختلف حسب style */
-html.real .facts .sh{margin-bottom:14px}html.real .facts h2{font-size:17px;color:var(--blue)}
-.abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:start;margin-bottom:36px}
-.abt:empty{display:none}
-.abh{margin:0;font:700 clamp(27px,3.5vw,44px)/1.4 Alexandria,sans-serif;text-wrap:balance}
-.abx{margin:16px 0 0;font-size:18px;line-height:1.9;color:var(--soft);max-width:34em}
-.abp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.abp li{padding:18px 0;border-bottom:1px solid var(--line)}
-.abp h3{font-size:18.5px;line-height:1.5;margin:0}.abp p{margin:4px 0 0;color:var(--soft);line-height:1.8}
-.s-light .abh{font-family:"Readex Pro",Alexandria,sans-serif}
-.s-light .abt{grid-template-columns:minmax(0,1fr)}
-.s-light .abp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
-.s-light .abp li{border:0;border-radius:20px;padding:20px 24px;background:var(--bg)}
-.s-deep .abl{background:var(--deep);color:#fff;border-radius:26px;padding:34px 32px}
-.s-deep .abx{color:#ffffffd0}
-.s-deep .abh{font-size:clamp(26px,2.9vw,36px)}
-.s-luxe .abh{font-family:"El Messiri",Alexandria,sans-serif;font-size:clamp(30px,4.2vw,52px)}
-.s-luxe .abt{grid-template-columns:minmax(0,1fr)}
-.s-luxe .abl{text-align:center;max-width:780px;margin-inline:auto}.s-luxe .abx{margin-inline:auto}
-html.s-luxe.real .facts .sh{text-align:center;justify-content:center}
-.s-luxe .abp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border:0;margin-top:12px}
-.s-luxe .abp li{border:0;border-top:2px solid var(--gold);padding:16px 0 0}
-@media(max-width:820px){.abt{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.s-light .abp,.s-luxe .abp{grid-template-columns:minmax(0,1fr);gap:10px}.s-luxe .abp{gap:18px}.s-light .abp li{padding:16px 18px}.abp li{padding:14px 0}.abx{font-size:16.5px}.s-deep .abl{padding:24px 20px;border-radius:20px}.abt{margin-bottom:24px}}
+/* من نحن: الصورة والتعريف والأطباء في قسم واحد. شكل واحد لكل العيادات */
+.meet{display:grid;gap:34px 72px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.meet.pic{align-items:center}
+.meet h2{font-size:clamp(28px,3.5vw,46px);line-height:1.38;text-wrap:balance}
+.whx{margin:18px 0 0;font-size:18px;line-height:1.9;color:var(--soft);max-width:34em}
+.whp{list-style:none;margin:0;padding:0;display:grid}
+.pic .whp{margin-top:22px}
+.whp li{padding:18px 0;border-top:1px solid var(--line)}.meet:not(.pic) .whp li:first-child{border:0;padding-top:6px}
+.whp h3{font-size:18.5px;line-height:1.5}.whp p{margin-top:4px;color:var(--soft);line-height:1.8}
+.hpic{position:relative;margin:0;border-radius:26px;overflow:hidden}
+.hpic img{display:block;width:100%;height:auto}
+.hpic figcaption{position:absolute;inset:auto 0 0;padding:64px 26px 22px;color:#fff;background:linear-gradient(transparent,#000000b8)}
+.hpic b{display:block;font:700 22px/1.5 Alexandria,sans-serif}.hpic span{font-size:16px}
+.whd{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 34px}.whd b{display:block;font:600 18px/1.5 Alexandria,sans-serif}.whd span{color:var(--blue);font-weight:500;font-size:15.5px}
+.drs{grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px}
+.drs h3{font-size:20px;margin-bottom:18px}
+.drs ul{list-style:none;margin:0;padding:0;display:grid;gap:26px 20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.drs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;margin-bottom:14px}
+.drs b{display:block;font:600 18px/1.5 Alexandria,sans-serif}.drs span{color:var(--blue);font-weight:500}.drs p{margin-top:4px;color:var(--soft);font-size:15.5px;line-height:1.75}
+html.real.s-luxe :is(.hpic,.drs img){border-radius:4px}
+@media(max-width:940px){
+  .meet{grid-template-columns:minmax(0,1fr);gap:24px}.meet .hpic{order:-1;border-radius:18px}.whx{font-size:16.5px;margin-top:12px}.whp li{padding:14px 0}
+  .drs{padding-top:22px}.drs ul{grid-template-columns:minmax(0,1fr);gap:14px}
+  .drs li:has(img){display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-content:center}.drs img{grid-row:1/4;width:72px;margin:0;border-radius:16px}
+}
 .brs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .brs li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) auto;gap:4px 20px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:center}
 .brs b{font:600 17px Alexandria,sans-serif}.brs span{color:var(--soft);font-size:15px}
 .brs a{font-weight:600;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.fsrc{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:13px;color:var(--soft)}
+.fsrc{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:15px;color:var(--soft)}
 html.real .lonly{display:none}html.real label:has(#fName){grid-column:1/-1}html.real .bookcall{margin-top:14px}
-html.real .row:not(:has(.price)){grid-template-columns:52px minmax(0,1fr) minmax(0,1.5fr)}
-@media(max-width:760px){html.real .row:not(:has(.price)){grid-template-columns:44px minmax(0,1fr);padding:16px 0}}
 html.real .note:empty{display:none}
 html.real .foot ul{gap:0}html.real .foot li a{display:inline-flex;align-items:center;min-height:44px}
-html.real .docs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-html.real .doc p:empty{display:none}
-html.real :is(.row .ic,.advice .fee,.doc .mono,.winfo .line2 svg){color:var(--blue)}
 @media(max-width:560px){html.real .util{display:none}}
 @media(max-width:640px){.brs li{grid-template-columns:minmax(0,1fr) auto}.brs span{grid-column:1/-1;grid-row:2}}
-/* الهيرو: عنوان وزر واحد، وبجانبهما الفك. «ما الذي تحتاجه أسنانك؟» شريط مستقل بعده */
+/* الهيرو: عنوان وزر واحد، وبجانبهما الفك */
 html.real :is(section,li,a)[hidden]{display:none}
 html.real .hero .acts .call,html.real .top .btn.call{display:none}
 html.real .demobar .wrap{flex-wrap:nowrap}@media(max-width:380px){html.real .demobar .wrap{gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}html.real .demobar a{font-size:12px;padding-inline:10px}}
 html.real .hero h1{text-wrap:balance}html.s-deep.real .hero h1{line-height:1.36}
-.hpic{margin:0;border-radius:26px;overflow:hidden}
-.hpic img{display:block;width:100%;height:auto}
-.need{padding:26px 0 30px;background:var(--bg)}
-.need h2{font-size:20px;margin-bottom:14px}
-.need .ng{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.need a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;padding:10px 6px;border-radius:16px;text-decoration:none;text-align:center;font-weight:600;font-size:16px;line-height:1.4;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
-.need a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--blue)}
-.need a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.need svg{width:28px;height:28px;color:var(--blue)}
 @media(max-width:640px){
-  .need{padding:24px 0 26px}.need .ng{grid-template-columns:repeat(3,minmax(0,1fr))}.need a{min-height:84px;font-size:15px}
   html.real .top .btn.hcall{display:inline-flex}
   html.real .sec{padding:60px 0}
-  .hpic{border-radius:18px}
   html.real .float{transition:transform .25s}html.real.in-hero .float{transform:translateY(110%)}
 }
-html.real .doc .mono img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-html.real .doc .mono:has(img){background:none}
 /* الشكل الفاتح */
 .s-light .hero{background:var(--mint);color:var(--ink)}
 .s-light .hero::before,.s-light .hero::after{display:none}
@@ -289,11 +272,9 @@ html.real .doc .mono:has(img){background:none}
 .s-luxe .hero .btn:not(.line){background:var(--gold);color:#1a1410}
 .s-luxe .hero .advice .btn{background:#1fa855;color:#fff}
 .s-luxe .proof b{color:#d6b47f}
-.s-luxe :is(.btn,.chart,.doc,.menu,.row,.cmp,.gal figure){border-radius:4px}
+.s-luxe :is(.btn,.chart,.cmp,.gal figure){border-radius:4px}
 .s-luxe .hero .kick{background:#0009}
-.s-luxe .need a{border-radius:4px}
 html.real :is(#where,.bookcall){display:none}
-html.real .abt{margin-bottom:12px}
 /* هيرو العيادة الحقيقية: كله في أول شاشة. الفك ثلاثي الأبعاد (jaw3d.js)، ولو الجهاز لا يدعمه يبقى الرسم المسطح #arch */
 html.real .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px;padding-block:14px 26px}
 html.real .hero .kick{margin-bottom:20px}
@@ -346,66 +327,83 @@ html.real .advice .btn{width:100%}html.real .advice .fee:empty{display:none}
   .jview{position:absolute;inset-inline:0;bottom:0;justify-content:center}
 }
 @media(max-width:640px){html.real .hero h1,html.s-luxe.real .hero h1{font-size:28px}html.real .hero .lede{font-size:16.5px;line-height:1.75}html.real .panel{padding:14px 16px 16px}html.real .panel .q{font-size:17px}html.real .hero .acts .btn{width:100%}}
-/* «عن المركز»: الصورة بجانب الكلام، والصورة العريضة بعرض الصفحة فوقه */
-html.real .facts .hpic{margin-bottom:34px}html.real.s-luxe .facts .hpic{border-radius:4px}
-@media(min-width:941px){
-  html.real .facts .side{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:auto auto 1fr;column-gap:56px}
-  html.real .facts .side>.hpic{grid-column:2;grid-row:1/4;margin:0;align-self:start}
-  html.real .facts .side>:is(.sh,.abt,.fsrc){grid-column:1}html.real .facts .side>.brs{grid-column:1/-1;grid-row:4}
-  html.real .facts .side .sh{justify-content:flex-start}html.real .facts .side .fsrc{justify-self:start}
-  html.real .facts .side .abt{grid-template-columns:minmax(0,1fr)}html.real .facts .side .abp{grid-template-columns:minmax(0,1fr);gap:18px}html.real.s-deep .facts .side .abp{gap:0}
-  html.real .facts .side .abl{max-width:none;margin:0;text-align:start}html.real .facts .side .abx{margin-inline:0}
-}
 /* تقييم جوجل فوق العنوان */
 .hero a.kick{text-decoration:none;font-size:15px;gap:10px;min-height:44px;padding-inline:16px}
 .kick b{font:700 17px Alexandria,sans-serif}.kick .stars svg{width:17px;height:17px}
 /* المراجعات: الرقم هو الصورة */
-.reviews.band{background:var(--deep2);color:#fff}
+.reviews.band{background:var(--mint)}
 .band :is(.sh,.rv){display:none}
 .band .bnd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px 88px;align-items:center}
 .band.solo .bnd{grid-template-columns:minmax(0,1fr);text-align:center}.band.solo .bn{justify-items:center}
 .bn{display:grid;gap:14px;justify-items:start}
-.bn>b{font:800 clamp(104px,15vw,196px)/.95 Alexandria,sans-serif;color:#fff}
+.bn>b{font:800 clamp(104px,15vw,196px)/.95 Alexandria,sans-serif;color:var(--blue)}
 .bn .stars svg{width:30px;height:30px}
-.bn p{font-size:18px;color:#ffffffd9;max-width:16em}
-.bn .btn{background:#fff;color:#14242a;margin-top:6px}
-.bs h2{color:#fff;margin-bottom:10px}
-.bs dl{margin:0}.bs dl div{padding:18px 0;border-bottom:1px solid #ffffff2b}.bs dl div:last-child{border:0}
-.bs dt{font:600 21px/1.5 Alexandria,sans-serif}.bs dd{margin:4px 0 0;color:#ffffffcc}
+.bn p{font-size:18px;max-width:16em}
+.bn .btn{margin-top:6px}
+.bs h2{margin-bottom:10px}
+.bs dl{margin:0}.bs dl div{padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.bs dl div:last-child{border:0}
+.bs dt{font:600 21px/1.5 Alexandria,sans-serif}.bs dd{margin:4px 0 0;color:color-mix(in srgb,var(--ink) 80%,transparent)}
 .s-luxe .bs dt{font-family:"El Messiri",Alexandria,sans-serif;font-size:24px}
-/* الخدمات: الأولى كبيرة، والباقي بجانبها، وكل بطاقة رسالة واتساب */
-html.real #tabs:not(:has(button+button)){display:none}
-html.real .menu{margin:0;padding:0;border:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
-html.real .menu .row{grid-template-columns:56px minmax(0,1fr) 20px;gap:4px 18px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:inherit;text-decoration:none;align-content:center;transition:border-color .15s}
-html.real .menu .row:hover{border-color:var(--blue)}
-html.real .row .ic{width:56px;height:56px;grid-row:span 2}html.real .row .meta:empty{display:none}
-html.real .row .what{grid-column:2;grid-row:2}html.real .row .price{grid-column:2;text-align:start}
-html.real .row .go{grid-column:3;grid-row:1/3;width:10px;height:10px;border:solid var(--blue);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
-html.real .menu .row:first-child{grid-row:1/span var(--n);background:var(--blue);border-color:var(--blue);color:var(--blueink);grid-template-columns:minmax(0,1fr) 20px;align-content:end;gap:12px 18px;padding:32px;min-height:300px}
-.row:first-child .go,html.real .menu .row:first-child .go{border-color:currentColor;grid-column:2;grid-row:3}
-html.real .menu .row:first-child .ic{width:84px;height:84px;border-radius:24px;background:#ffffff24;color:inherit;grid-row:1;grid-column:1/-1;margin-bottom:auto}
-html.real .menu .row:first-child .ic svg{width:48px;height:48px}
-html.real .menu .row:first-child h3{font-size:clamp(26px,3vw,36px)}
-html.real .menu .row:first-child .what{grid-column:1;grid-row:3;color:inherit;font-size:17px}
-html.real .row .ask{display:none}html.real .menu .row:first-child .ask{display:inline-flex;align-items:center;justify-self:start;grid-column:1/-1;min-height:46px;padding:0 22px;border-radius:999px;background:var(--blueink);color:var(--blue);font-weight:600;margin-top:6px}html.real .menu .row:first-child .go{display:none}
-html.real.s-luxe .menu .row{border-radius:4px}
-/* الأطباء */
-html.real .team .sh{flex-direction:column;align-items:flex-start;gap:6px}html.real .docs:not(:has(.doc+.doc)){max-width:620px}
-html.real .doc{grid-template-columns:minmax(0,1fr);padding:28px}
-html.real .doc:has(img){grid-template-columns:112px minmax(0,1fr);align-items:center}
-html.real .doc:has(img) .mono,html.real .doc .mono img{width:112px;height:112px;border-radius:24px}
-html.real .doc:not(:has(img)) .mono{display:none}
-html.real .doc h3{font-size:23px}html.real .doc .role{font-size:16px;align-self:start}
+/* العلاجات: قائمة، وبجانبها الفك يعرض خطوات العلاج المختار (jaw3d-care.js) */
+html.real #tabs{display:none}
+html.real .services{position:relative;overflow:hidden;padding:58px 0;background:var(--deep);color:#fff}
+html.real .services::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 62% at 27% 56%,var(--glow),transparent 72%);opacity:.85}
+html.real .services .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto;align-content:center;column-gap:56px}
+html.real .services .sh{display:block;margin-bottom:22px}html.real .services .sh h2{font-size:clamp(26px,2.9vw,40px);line-height:1.45;text-wrap:balance}html.real .services .sh p{color:#ffffffd0;margin-top:8px;font-size:18px}
+html.real .services .note{grid-column:1;color:#ffffffc4;font-size:14.5px;margin-top:18px}
+html.real .menu{display:contents}.cl{grid-column:1}
+.ci{border-top:1px solid #ffffff2e}.ci:last-child{border-bottom:1px solid #ffffff2e}
+.ci h3{font-size:clamp(20px,2.1vw,27px);line-height:1.5}
+.ci button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:12px 0;border:0;background:none;color:color-mix(in srgb,#fff 74%,var(--deep));font:inherit;text-align:start;cursor:pointer;transition:color .2s}
+.ci button:hover,.ci.on button{color:#fff}
+.ci button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.ci button::after{content:"";flex:none;width:11px;height:11px;margin-inline-end:4px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);transition:transform .25s}
+.ci.on button::after{transform:rotate(-45deg) translate(2px,-2px)}
+.cb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility .3s}
+.ci.on .cb{grid-template-rows:1fr;visibility:visible}
+.cb>div{overflow:hidden}
+.cb p{font-size:17px;line-height:1.85;color:#ffffffde;max-width:30em}
+.cb .pr{margin-top:8px;font-weight:600;color:#fff}
+.cb .ac{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:16px 3px 22px}
+.cb .btn{background:#fff;color:#14242a}.cb .ac a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-underline-offset:6px}
+.cst{position:relative;grid-area:1/2/4/3;align-self:center}
+.cst canvas{display:block;width:100%;height:clamp(360px,calc(100svh - 270px),620px);touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(transparent,#000 8% 92%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 8% 92%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+.cst canvas:active{cursor:grabbing}.cst.ready canvas{opacity:1}
+.cst:not(.ready)::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:3px solid #ffffff38;border-top-color:#fff;animation:jspin .9s linear infinite}
+.ccap{min-height:1.6em;text-align:center;font:600 clamp(18px,1.7vw,22px)/1.6 Alexandria,sans-serif}
+.s-light .ccap{font-family:"Readex Pro",Alexandria,sans-serif}.s-luxe .ccap{font-family:"El Messiri",Alexandria,sans-serif}
+.cbar{display:flex;align-items:center;gap:14px;max-width:470px;margin:6px auto 0;font-size:15px;transition:opacity .3s}
+.cst:not(.ready) :is(.cbar,.ccap),.cst.none :is(.cbar,.ccap){visibility:hidden}
+.cbar input{flex:1;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;--t:linear-gradient(to left,#fff calc(var(--p,0)*100%),#ffffff40 0) center/100% 4px no-repeat}
+.cbar input::-webkit-slider-runnable-track{height:44px;background:var(--t)}.cbar input::-moz-range-track{height:44px;background:var(--t)}
+.cbar input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:10px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px #0006}.cbar input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px #0006}
+.cbar input:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
+.cbar button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff24;color:#fff;cursor:pointer}.cbar button:hover{background:#ffffff3d}.cbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}.cbar svg{width:20px;height:20px}
+html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,760px)}.menu.flat .cst,html.real .services:has(.flat) :is(.sh p,.note),html.real .services:has(.flat)::before{display:none}
+@media(max-width:940px){
+  html.real .services::before{background:radial-gradient(90% 34% at 50% 34%,var(--glow),transparent 74%)}
+  html.real .services .wrap,html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,1fr)}html.real .services .sh{margin-bottom:6px}html.real .services .sh p{font-size:16.5px}
+  .cst{grid-area:2/1/3/2;margin:0 -20px 10px}.cl,html.real .services .note{grid-row:auto}.cst canvas{height:clamp(270px,40svh,380px)}.cbar{padding-inline:20px}
+  .ci button{min-height:54px;padding:8px 0}.cb p{font-size:16.5px}.cb .ac{padding:12px 3px 18px}
+}
+/* طلب من الفك: الاسم واليوم داخل الكارت نفسه */
+.lead2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.lead2 :is(input,select){min-height:46px;padding:6px 12px}
+/* بعد إرسال طلب: شريط نسخة العرض يدل صاحب العيادة على اللوحة */
+.sent{position:fixed;z-index:60;top:12px;left:0;right:0;margin:auto;width:fit-content;animation:sent .35s ease-out;display:flex;align-items:center;gap:6px 14px;max-width:min(460px,calc(100% - 24px));padding:12px 16px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 20px 50px -14px #000c,0 0 0 1px #ffffff2e;font-size:16px;line-height:1.6}
+.sent small{display:block;font-size:13.5px;opacity:.85}
+.sent a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#14242a;font-weight:600;text-decoration:none}
+.sent button{flex:none;width:44px;height:44px;margin-inline-end:-8px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
+@keyframes sent{from{opacity:0;transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.sent{animation:none}.cb,.cst canvas,.ci button::after{transition:none}}
 /* الحجز ومعه العنوان والخريطة */
+.bq{margin:22px 0 0;display:grid;gap:12px}.bq dt{font-weight:600;color:#fff}.bq dd{margin:0;color:#ffffffcc}.bq a{color:#fff}
 .book .brs{border-color:#ffffff2b}.book .brs li{border-color:#ffffff2b;grid-template-columns:minmax(0,1fr) auto}
 .book .brs span{grid-column:1/-1;grid-row:2;color:#ffffffcc}.book .brs b,.book .brs a{color:#fff}
 .book .side .map{min-height:230px;margin-top:20px;border:0}
 .book .side #dirBtn{margin-top:14px;width:100%;background:#fff;color:#14242a}
 @media(max-width:820px){
-  .band .bnd,html.real .menu{grid-template-columns:minmax(0,1fr)}
-  html.real .menu{gap:10px}html.real .menu .row{padding:16px 18px;gap:2px 14px}
-  html.real .menu .row:first-child{grid-row:auto;min-height:0;padding:24px 22px;gap:10px 14px}
-  html.real .menu .row:first-child .ic{width:64px;height:64px;border-radius:18px}html.real .menu .row:first-child .ic svg{width:36px;height:36px}
+  .band .bnd{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   html.real .sec{padding:46px 0}html.real .sh{margin-bottom:20px;gap:8px}
@@ -414,19 +412,16 @@ html.real .doc h3{font-size:23px}html.real .doc .role{font-size:16px;align-self:
   .bn .stars{align-self:end}.bn .stars svg{width:24px;height:24px}.bn p{align-self:start;font-size:16px}.bn .btn{grid-column:1/-1;width:100%;margin-top:10px}
   .band.solo .bn{text-align:start;justify-items:start}
   .bs dl div{padding:12px 0}.bs dt{font-size:18px}
-  html.real .docs{gap:10px}html.real .doc,html.real .doc:has(img){padding:16px 18px;gap:2px 16px}
-  html.real .doc:has(img){grid-template-columns:76px minmax(0,1fr)}html.real .doc:has(img) .mono,html.real .doc .mono img{width:76px;height:76px;border-radius:18px}
-  html.real .doc h3{font-size:19px}html.real .doc p{border:0;padding:0;margin-top:4px}
-  .book .side .map{min-height:180px}html.real .book .wrap{gap:28px}
+  /* الموبايل: العنوان ثم النموذج، وبعدهما الأسئلة والعنوان والخريطة */
+  html.real .book .wrap{gap:0}html.real .book .side{display:contents}html.real .book .side>:not(h2,[data-real]){order:2}html.real .book form{order:1;margin-top:22px}.bq{margin-top:28px}
+  .book .side .map{min-height:200px}
   html.real .foot{padding-top:36px}html.real .foot .cols>div:is(:nth-child(2),:nth-child(3)){display:none}html.real .foot .cols>div:last-child{grid-column:1/-1}html.real .foot .base{margin-top:24px}
 }
 </style>
 <section class="facts sec" id="facts" hidden>
   <div class="wrap">
-    <div class="sh"><h2 data-real="welcome">عن المركز</h2></div>
-    <div class="abt"></div>
+    <div class="meet"></div>
     <ul class="brs"></ul>
-    <a class="fsrc" href="#" target="_blank" rel="noopener">تابعنا على فيسبوك</a>
   </div>
 </section>
 
@@ -876,31 +871,23 @@ const I = {
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
-/* ---------- هيرو العيادة الحقيقية ---------- */
-const NEEDS = {
-  pain: ["root", "ألم", "أعاني من ألم في الأسنان وأرغب في حجز موعد"],
-  broken: ["fill", "كسر أو تسوس", "لدي سن مكسور أو به تسوس وأرغب في حجز موعد"],
-  ortho: ["brace", "تقويم", "أرغب في حجز كشف تقويم"],
-  follow: ["aligner", "متابعة تقويم", "لدي تقويم وأرغب في حجز موعد متابعة"],
-  implant: ["implant", "زراعة", "أرغب في حجز كشف زراعة أسنان"],
-  cosmetic: ["shine", "تجميل", "أرغب في حجز كشف تجميل أسنان"],
-  kids: ["kid", "أسنان طفلي", "أرغب في حجز كشف أسنان لطفلي"],
-  other: ["scan", "كشف عام", "أرغب في حجز كشف أسنان"]
-};
+/* ---------- العيادة الحقيقية: من نحن، والشريط السفلي ---------- */
 if (REAL) {
-  const hero = document.querySelector(".hero");
-  if (CLINIC.photo && CLINIC.photoSize) {
-    const fw = document.querySelector("#facts .wrap"), [w, h] = CLINIC.photoSize;
-    fw.classList.toggle("side", w / h < 1.7);
-    fw.insertAdjacentHTML("afterbegin", `<figure class="hpic"><img src="${esc(CLINIC.photo)}" width="${w}" height="${h}" decoding="async" alt="${esc((CLINIC.doctors.length > 1 ? "فريق " : "") + CLINIC.name)}"></figure>`);
-  }
-  hero.insertAdjacentHTML("afterend", `<section class="need" aria-labelledby="needH"><div class="wrap"><h2 id="needH">ما الذي تحتاجه أسنانك؟</h2><div class="ng">${(CLINIC.needs || ["pain", "broken", "ortho", "implant", "cosmetic", "kids"]).map(k => `<a href="${wa(`السلام عليكم، ${NEEDS[k][2]} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">${icon(NEEDS[k][0])}${NEEDS[k][1]}</a>`).join("")}</div></div></section>`);
+  const c = CLINIC, a = c.about, pic = c.photo && c.photoSize, meet = document.querySelector("#facts .meet");
+  // photoOf: الصورة لطبيب واحد، فيُكتب اسمه عليها ولا يتكرر في قائمة الأطباء
+  const solo = pic && c.photoOf != null ? c.doctors[c.photoOf] : null, docs = c.doctors.filter(d => d !== solo);
+  const cards = docs.some(d => d[2] || d[3]); // أسماء فقط، من غير صورة أو نبذة: سطر مع التعريف بدل قسم كامل
+  const names = docs.length && !cards ? `<ul class="whd">${docs.map(([n, r]) => `<li><b>${esc(n)}</b>${r ? `<span>${esc(r)}</span>` : ""}</li>`).join("")}</ul>` : "";
+  meet.classList.toggle("pic", !!pic);
+  meet.innerHTML = `<div><h2>${esc(a ? a.lead : "أهلًا بك في " + c.name)}</h2>${a ? `<p class="whx">${esc(a.text)}</p>` : ""}${names}${pic && a ? points() : ""}<a class="fsrc" href="${esc(c.fb)}" target="_blank" rel="noopener">تابعنا على فيسبوك</a></div>`
+    + (pic ? `<figure class="hpic"><img src="${esc(c.photo)}" width="${c.photoSize[0]}" height="${c.photoSize[1]}" decoding="async" alt="${esc(solo ? solo[0] : (c.doctors.length > 1 ? "فريق " : "") + c.name)}">${solo ? `<figcaption><b>${esc(solo[0])}</b><span>${esc(solo[1] || "")}</span></figcaption>` : ""}</figure>` : a ? points() : "")
+    + (cards ? `<div class="drs"><h3>أطباؤنا</h3><ul>${docs.map(([n, r, p, img]) => `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}<b>${esc(n)}</b>${r ? `<span>${esc(r)}</span>` : ""}${p ? `<p>${esc(p)}</p>` : ""}</li>`).join("")}</ul></div>` : "");
+  function points() { return `<ul class="whp">${a.points.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ul>`; }
   // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
   const root = document.documentElement.classList;
   root.add("in-hero");
-  new IntersectionObserver(([e]) => root.toggle("in-hero", e.isIntersecting), { rootMargin: "-120px 0px 0px" }).observe(hero);
+  new IntersectionObserver(([e]) => root.toggle("in-hero", e.isIntersecting), { rootMargin: "-120px 0px 0px" }).observe(document.querySelector(".hero"));
 }
-
 /* ---------- الخدمات ---------- */
 const groups = SITE.services.map(g => [g.group, g.items.map(it => [it.icon, it.name, it.desc, it.sessions, it.price ? fmt(it.price) : "بعد الكشف", it.unit])]);
 const tabs = document.getElementById("tabs"), menu = document.getElementById("menu");
@@ -908,12 +895,7 @@ tabs.innerHTML = groups.map((g, i) => `<button role="tab" id="tab${i}" aria-sele
 const showGroup = i => {
   tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", i === j));
   menu.setAttribute("aria-labelledby", "tab" + i);
-  if (REAL) {
-    menu.style.setProperty("--n", Math.max(1, groups[i][1].length - 1));
-    menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<a class="row" href="${wa(`السلام عليكم، أرغب في الاستفسار عن ${n} في ${CLINIC.name}.`)}" target="_blank" rel="noopener"><span class="ic">${icon(k)}</span><h3>${n}</h3><p class="what">${w}</p>${p === "بعد الكشف" ? "" : `<div class="price"><b>${p} ج</b>${u ? `<small>${u}</small>` : ""}</div>`}<span class="ask">اسألنا على واتساب</span><i class="go" aria-hidden="true"></i></a>`).join("");
-    return;
-  }
-  menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<div class="row"><span class="ic">${icon(k)}</span><div><h3>${n}</h3><span class="meta">${s}</span></div><p class="what">${w}</p>${REAL && p === "بعد الكشف" ? "" : `<div class="price">${/[0-9٠-٩]/.test(p) ? `<span class="from">يبدأ من</span><b>${p} ج</b>` : `<b>${p}</b>`}${u ? `<small>${u}</small>` : ""}</div>`}</div>`).join("");
+  menu.innerHTML = groups[i][1].map(([k, n, w, s, p, u]) => `<div class="row"><span class="ic">${icon(k)}</span><div><h3>${n}</h3><span class="meta">${s}</span></div><p class="what">${w}</p><div class="price">${/[0-9٠-٩]/.test(p) ? `<span class="from">يبدأ من</span><b>${p} ج</b>` : `<b>${p}</b>`}${u ? `<small>${u}</small>` : ""}</div></div>`).join("");
 };
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showGroup([...tabs.children].indexOf(b)); });
 tabs.addEventListener("keydown", e => {
@@ -922,7 +904,43 @@ tabs.addEventListener("keydown", e => {
   const n = (i + (e.key === "ArrowLeft" ? 1 : -1) + all.length) % all.length;
   all[n].focus(); showGroup(n);
 });
-showGroup(0);
+if (!REAL) showGroup(0);
+else { // العلاجات: قائمة، والفك بجانبها يعرض خطوات العلاج المختار
+  const list = groups.flatMap(g => g[1]);
+  menu.removeAttribute("role");
+  menu.innerHTML = `<div class="cl">${list.map(([, n, w, , p, u], i) => `<div class="ci"><h3><button type="button" id="ci${i}" aria-expanded="false" aria-controls="cb${i}">${esc(n)}</button></h3><div class="cb" id="cb${i}" role="region" aria-labelledby="ci${i}"><div><p>${esc(w)}</p>${p === "بعد الكشف" ? "" : `<p class="pr">${p} جنيه${u ? "، " + esc(u) : ""}</p>`}<div class="ac"><a class="btn" href="#book" data-svc="${esc(n)}">احجز كشفًا</a><a href="${wa(`السلام عليكم، أرغب في الاستفسار عن ${n} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">اسألنا على واتساب</a></div></div></div></div>`).join("")}</div>
+    <div class="cst"><canvas aria-hidden="true"></canvas><p class="ccap" aria-live="polite"></p><div class="cbar"><button type="button" aria-label="إعادة العرض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button><span>قبل</span><input type="range" min="0" max="100" value="0" step="any" aria-label="خطوات العلاج، من قبل إلى بعد"><span>بعد</span></div></div>`;
+  const items = [...menu.querySelectorAll(".ci")], box = menu.querySelector(".cst"), cap = box.querySelector(".ccap"), range = box.querySelector("input");
+  let care = null, seen = false, now = 0;
+  const progress = p => {
+    range.value = p * 100; range.style.setProperty("--p", p);
+    const t = care?.scenes[list[now][0]]?.steps.filter(s => s[0] <= p + .001).pop()?.[1] || "";
+    if (cap.textContent !== t) { cap.textContent = t; range.setAttribute("aria-valuetext", t); }
+  };
+  const run = () => { if (care && seen) box.classList.toggle("none", !care.treat(list[now][0])); };
+  const open = i => {
+    now = i;
+    items.forEach((x, j) => { x.classList.toggle("on", j === i); x.querySelector("button").setAttribute("aria-expanded", j === i); });
+    run();
+  };
+  menu.addEventListener("click", e => {
+    const b = e.target.closest(".ci button"), go = e.target.closest("[data-svc]");
+    if (b) { open(items.indexOf(b.closest(".ci"))); if (box.getBoundingClientRect().top < 70) box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+    if (go) document.getElementById("fService").value = go.dataset.svc;
+    if (e.target.closest(".cbar button")) run();
+  });
+  range.addEventListener("input", () => { care?.seek(range.value / 100); progress(range.value / 100); });
+  if (list.length) open(0);
+  const flat = () => { care = null; menu.classList.add("flat"); };
+  if (!list.length || !window.WebGL2RenderingContext) flat();
+  else {
+    const once = (margin, th, f) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); f(); } }, { rootMargin: margin, threshold: th }); io.observe(box); };
+    once("900px 0px", 0, () => Promise.all([import("./jaw3d.js"), import("./jaw3d-care.js")])
+      .then(([j, c]) => j.mountJaw(box.querySelector("canvas"), { accent: j.accentOf(box), care: c.default, onProgress: progress, onLost: flat }))
+      .then(j => { care = j; box.classList.add("ready"); run(); }).catch(e => { console.warn("jaw3d-care:", e); flat(); }));
+    once("0px", .45, () => { seen = true; run(); });
+  }
+}
 
 /* ---------- مراحل الزيارة ---------- */
 const steps = [
@@ -940,8 +958,6 @@ const docs = [
   ["ع", "د. عمر حمدي", "علاج الجذور والجراحة", "يتولى علاج العصب وخلع ضرس العقل، وهو من يتابع المريض في اليوم التالي للخلع."],
   ["ن", "د. نورهان سعيد", "طب الأطفال والتقويم", "تستقبل الأطفال في زيارتهم الأولى وتتابع حالات التقويم، وتبدأ بتعريف الطفل بالأدوات قبل أي علاج."]
 ];
-if (REAL) docs.splice(0, docs.length, ...(CLINIC.doctors.length ? CLINIC.doctors : [0, 1, 2].map(() => ["اسم الطبيب", "التخصص", "صورة الطبيب وخبرته ومواعيده."]))
-  .map(([n, r, p, img]) => [img ? `<img src="${esc(img)}" alt="" loading="lazy">` : n.replace(/^(أ\.د\.|د\.)\s*/, "")[0], n, r || "", p || ""]));
 document.getElementById("docs").innerHTML = docs.map(([m, n, r, p]) => `<article class="doc"><div class="mono" aria-hidden="true">${m}</div><h3>${n}</h3><span class="role">${r}</span><p>${p}</p></article>`).join("");
 
 /* ---------- المواعيد ونموذج الحجز ---------- */
@@ -950,7 +966,10 @@ const today = new Date().getDay();
 document.getElementById("hours").innerHTML = days.map(([d, n]) => `<tr${n === today ? ' class="today"' : ""}><td>${d}${n === today ? " (اليوم)" : ""}</td><td>من ١٢ ظهرًا حتى ١٠ مساءً</td></tr>`).join("") +
   `<tr${today === 5 ? ' class="today"' : ""}><td>الجمعة${today === 5 ? " (اليوم)" : ""}</td><td>حالات الطوارئ بموعد مسبق</td></tr>`;
 const svcNames = groups.flatMap(g => g[1].map(s => s[1]));
-document.getElementById("fService").innerHTML = [REAL ? "كشف" : "كشف شامل وأشعة رقمية", ...svcNames.filter(s => s !== "كشف شامل وأشعة رقمية"), "غير متأكد، أحتاج استشارة"].map(s => `<option>${s}</option>`).join("");
+// ما تستقبله العيادة ولم يظهر في قائمة علاجاتها (needs)
+const NEEDS = { ortho: ["تقويم الأسنان", /تقويم/], follow: ["متابعة تقويم", /متابعة/], implant: ["زراعة الأسنان", /زراعة/], cosmetic: ["تجميل الأسنان", /تجميل|تبييض|قشور|فينير|عدسات/], kids: ["أسنان طفلي", /أطفال/] };
+const extra = REAL ? (CLINIC.needs || ["ortho", "implant", "cosmetic", "kids"]).filter(k => NEEDS[k] && !svcNames.some(s => NEEDS[k][1].test(s))).map(k => NEEDS[k][0]) : [];
+document.getElementById("fService").innerHTML = [...(REAL ? ["كشف", "ألم في الأسنان"] : ["كشف شامل وأشعة رقمية"]), ...svcNames.filter(s => s !== "كشف شامل وأشعة رقمية"), ...extra, "غير متأكد، أحتاج استشارة"].map(s => `<option>${s}</option>`).join("");
 document.getElementById("fDay").innerHTML = ["أقرب موعد متاح", ...days.map(d => d[0])].map(s => `<option>${s}</option>`).join("");
 const form = document.getElementById("bookForm"), err = document.getElementById("formErr");
 form.addEventListener("submit", e => {
@@ -963,9 +982,18 @@ form.addEventListener("submit", e => {
   track("form");
   const note = v("fNote");
   const msg = `السلام عليكم، أرغب في حجز موعد.\nالاسم: ${name}${REAL ? "" : `\nالهاتف: ${phone}`}\nالخدمة: ${v("fService")}\nاليوم المناسب: ${v("fDay")}` + (note ? `\nملاحظات: ${note}` : "");
+  if (REAL) sent({ src: "form", name, service: v("fService"), day: v("fDay") });
   const a = document.createElement("a"); a.href = wa(msg); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
 });
 
+
+// طلب أُرسل من هذا المتصفح: يُحفظ للوحة التحكم، ويظهر شريط نسخة العرض
+function sent(r) {
+  addRequest(r);
+  document.querySelector(".sent")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="sent" role="status"><span>ظهر الطلب في لوحة التحكم<small>لصاحب العيادة، في نسخة العرض فقط</small></span><a href="admin.html?c=${encodeURIComponent(CLINIC.slug)}#leads">شاهده</a><button type="button" aria-label="إغلاق">×</button></div>`);
+  document.querySelector(".sent button").addEventListener("click", e => e.target.parentElement.remove());
+}
 
 /* ---------- معرض الصور ---------- */
 const galPh = [
@@ -1099,9 +1127,7 @@ const faq = [
   ["من أي عمر تستقبلون الأطفال؟", "من ظهور أول سن لبني، أي في عمر سنة تقريبًا. وتكون الزيارة الأولى للتعارف دون أي علاج."],
   ["هل علاج العصب مؤلم؟", "يُجرى تحت التخدير الموضعي، فلا تشعر بألم أثناء الجلسة. قد تشعر بثقل خفيف ليومين بعدها، ويصف لك الطبيب مسكنًا مناسبًا."]
 ];
-if (REAL) faq.splice(0, 5,
-  ["لديّ ألم الآن، ماذا أفعل؟", "اكتب على واتساب ما تشعر به، أو اتصل مباشرة واسأل عن أقرب موعد متاح."],
-  ["كم تكلفة العلاج؟", "تختلف حسب الحالة، ويحددها الطبيب بعد الكشف. أرسل استفسارك على واتساب."]);
+if (REAL) document.querySelector(".book .side [data-real=book]").insertAdjacentHTML("afterend", `<dl class="bq"><div><dt>لديك ألم الآن؟</dt><dd>اتصل بنا على <a href="${tel}" dir="ltr">${esc(SITE.phone)}</a> واسأل عن أقرب موعد متاح.</dd></div><div><dt>كم تكلفة العلاج؟</dt><dd>تختلف حسب الحالة، ويحددها الطبيب بعد الكشف.</dd></div></dl>`);
 document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
 /* ---------- رسم الأسنان ---------- */
@@ -1161,7 +1187,8 @@ if (REAL) Object.assign(problems, {
 });
 let jaw = null;
 const panel = document.getElementById("panel"), stepEls = [...document.querySelectorAll("#psteps li")];
-let cur = null, prob = null;
+let cur = null, prob = null, leadMsg = "";
+const lead = { name: "", day: "" }; // يبقى مكتوبًا لو اختار المريض سنًا آخر
 const setStep = n => stepEls.forEach((li, i) => li.classList.toggle("on", i <= n));
 function render() {
   let out;
@@ -1181,7 +1208,9 @@ function render() {
       : ["اللون الداكن في الضروس غالبًا تسوس أو حشو قديم، ويحدد الكشف إن كان يحتاج إلى حشو جديد.", `الحشو يبدأ من ${P("fill")} ج`];
     if (fee.includes("؟")) fee = "";
     const msg = `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف${REAL ? " في " + CLINIC.name : ""}.`.replace('أعاني من "سن مفقود" في', "لدي سن مفقود، مكانه");
-    out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
+    leadMsg = msg;
+    if (REAL) out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="lead2"><input id="lName" autocomplete="name" placeholder="اسمك" aria-label="اسمك" value="${esc(lead.name)}"><select id="lDay" aria-label="اليوم المناسب">${["أقرب موعد متاح", ...days.map(d => d[0])].map(d => `<option${d === lead.day ? " selected" : ""}>${d}</option>`).join("")}</select></div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener" data-lead>أرسل حالتك عبر واتساب</a><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
+    else out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
   panel.innerHTML = out && `<div class="v">${out}</div>`;
   if (REAL) { document.querySelector(".hero").classList.toggle("picked", !!cur); jaw?.inset(cur && getComputedStyle(panel).position === "absolute" ? panel.offsetHeight : 0); }
@@ -1192,14 +1221,23 @@ function pick(g) {
   jaw?.select(+g.dataset.num);
   press("");
   render();
+  showPanel();
+}
+function showPanel() { // على الموبايل: ينزل حتى يظهر الكارت كله
   if (REAL && panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 const press = v => document.querySelectorAll(".jview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
 if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforeend", `<div class="jbar"><p class="tip">اضغط على السن الذي يضايقك<span>، أو اسحب لتدوير الفك</span></p></div>`);
 render();
 svg.addEventListener("click", e => { const g = e.target.closest(".t"); if (g) pick(g); });
+panel.addEventListener("input", e => { if (e.target.id === "lName") lead.name = e.target.value.trim(); if (e.target.id === "lDay") lead.day = e.target.value; });
+panel.addEventListener("click", e => { // قبل فتح واتساب: نضيف الاسم واليوم للرسالة، ونحفظ الطلب
+  const a = e.target.closest("[data-lead]"); if (!a) return;
+  a.href = wa((lead.name ? leadMsg.replace("السلام عليكم،", `السلام عليكم، أنا ${lead.name}.`) : leadMsg) + `\nاليوم المناسب: ${lead.day || "أقرب موعد متاح"}`);
+  sent({ src: "jaw", name: lead.name, day: lead.day || "أقرب موعد متاح", tooth: +cur.dataset.num, label: cur.dataset.label, problem: prob });
+}, true);
 svg.addEventListener("keydown", e => { const g = e.target.closest(".t"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); } });
-panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.textContent; jaw?.effect(prob); render(); panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
+panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.textContent; jaw?.effect(prob); render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
 
 /* ---------- الفك ثلاثي الأبعاد: للعيادات الحقيقية، ويحمّل بعد ظهور الصفحة ---------- */
 if (REAL && window.WebGL2RenderingContext) {
@@ -1210,14 +1248,8 @@ if (REAL && window.WebGL2RenderingContext) {
   bar.innerHTML = [["all", "الفك كاملًا"], ["up", "العلوي"], ["low", "السفلي"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === "all"}">${t}</button>`).join("");
   bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !jaw) return; jaw.view(b.dataset.v); press(b.dataset.v); });
   stage.prepend(cv); stage.querySelector(".jbar").append(bar);
-  // لون العيادة بقيم خطية، وأفتح درجة منه حتى يظهر على السن
-  const accent = () => {
-    const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); const i = document.createElement("i"); i.style.color = "var(--blue)"; stage.append(i); c.fillStyle = getComputedStyle(i).color; i.remove(); c.fillRect(0, 0, 1, 1);
-    const v = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => (x / 255) ** 2.2), m = Math.max(...v, .02), a = v.map(x => x / m);
-    return a[0] === 1 && a[2] < .6 ? [.1, .8, .78] : a; // الذهبي والبني يجعلان السن يبدو مصفرًا
-  };
   const go = () => import("./jaw3d.js").then(m => m.mountJaw(cv, {
-    accent: accent(), onLost: flat,
+    accent: m.accentOf(stage), onLost: flat,
     onPick: n => { pick(svg.querySelector(`[data-num="${n}"]`)); }
   })).then(j => { jaw = j; stage.classList.add("ready"); if (cur) jaw.select(+cur.dataset.num); else render(); }).catch(e => { console.warn("jaw3d:", e); flat(); });
   setTimeout(go, 50); // بعد أول ظهور للصفحة، ومن غير انتظار الصور

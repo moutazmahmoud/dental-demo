@@ -120,6 +120,16 @@
   };
   window.readStats = () => read(STATS) || {};
 
+  // طلبات المرضى المرسلة من هذا المتصفح، وتعرضها لوحة تحكم العيادة نفسها (العيادات الحقيقية فقط)
+  const REQ = PREFIX + "-requests-v1";
+  window.REQ_KEY = REQ;
+  window.readRequests = () => read(REQ) || [];
+  window.saveRequests = list => { try { localStorage.setItem(REQ, JSON.stringify(list.slice(0, 50))); } catch (e) {} };
+  window.addRequest = r => { // الضغط مرتين على نفس الطلب لا يكرره
+    const same = x => x.st === "new" && Date.now() - x.t < 6e5 && x.src === r.src && x.tooth === r.tooth && x.service === r.service;
+    saveRequests([{ ...r, t: Date.now(), id: "r" + Date.now(), st: "new" }, ...readRequests().filter(x => !same(x))]);
+  };
+
   /* ---------- لون العيادة ونصوصها ---------- */
   if (CLINIC) {
     // درجة الإضاءة ثابتة لكل متغير، فيبقى النص مقروءًا مهما كان اللون
@@ -153,39 +163,33 @@
       pageTitle: c.full, adminTitle: "لوحة تحكم " + c.name, account: "حساب الإدارة"
     };
     if (REAL) {
-      Object.assign(texts, { hero: c.hero || texts.hero, about: c.intro });
+      Object.assign(texts, { hero: c.hero || texts.hero, about: "" }); // التعريف في الهيرو، فلا يتكرر في الفوتر
       const real = {
         demo: "تصوّر مقترح، وليس الموقع الرسمي",
         kick: c.facts[0].join(" "), lede: c.intro,
-        services: "اختر ما يناسبك واسألنا عنه على واتساب. وإن لم تكن متأكدًا، فالكشف يحدد ما تحتاجه.",
-        servicesTitle: c.servicesTitle || "الخدمات", servicesNav: "الخدمات", welcome: "أهلًا بك في " + c.name, teamTitle: "أطباؤنا", servicesNote: "",
+        services: "اختر العلاج وشاهد خطواته على الفك.",
+        servicesTitle: c.servicesTitle || "الخدمات", servicesNav: "العلاجات", servicesNote: "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.",
         gallery: "تعرّف على المكان قبل أن تزورنا.",
-        team: c.doctors.length > 1 ? "يسعدنا أن نتعرف عليك في أول زيارة." : c.doctors.length ? "تعرّف على طبيبك قبل زيارتك الأولى." : "مكان مخصص لكل طبيب في المركز: صورته وتخصصه وخبرته.",
-        teamNote: c.doctors.length ? "" : "تُضاف أسماء أطباء المركز وصورهم وتخصصاتهم هنا.",
         reviews: "",
         book: "اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة.",
         base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل."
       };
-      all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real]; });
+      all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
       const f = document.getElementById("facts");
       if (f) {
         f.hidden = false;
-        const a = c.about;
-        if (a) f.querySelector(".abt").innerHTML = `<div class="abl"><p class="abh">${a.lead}</p><p class="abx">${a.text}</p></div><ul class="abp">${a.points.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ul>`;
         const main = [c.city, c.address || "", c.phone];
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
         document.querySelector(".book .side").append(f.querySelector(".brs"));
-        f.querySelector(".fsrc").href = c.fb;
-        // المكان أولًا، ثم أقوى قسم عند العيادة (first)، ثم الباقي. العنوان والخريطة داخل قسم الحجز
+        // ترتيب واحد لكل العيادات: من نحن، العلاجات، الحالات والصور، المراجعات، ثم الحجز ومعه العنوان والخريطة
         const end = document.getElementById("book");
-        ["facts", ...new Set([c.first || "reviews", "reviews", "services", "team"]), "gallery", "results"].forEach(id => end.before(document.getElementById(id)));
+        ["facts", "services", "results", "gallery", "reviews"].forEach(id => end.before(document.getElementById(id)));
         all('a[href="#where"]').forEach(a => { a.href = "#book"; });
         // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
         const real = {
           gallery: site.gallery.some(g => !g.sample),
           results: (site.cases || []).some(x => x.before && x.after),
-          reviews: site.reviews.length || site.rating || c.score,
-          team: c.doctors.length > 1 || c.doctors.some(d => d[3])
+          reviews: site.reviews.length || site.rating || c.score
         };
         for (const id in real) if (!real[id]) {
           document.getElementById(id).hidden = true;

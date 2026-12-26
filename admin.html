@@ -200,6 +200,31 @@ label{display:grid;gap:5px;font-size:14px;font-weight:500}
   <div class="card live"><h3>نشاط حقيقي من هذا الجهاز</h3><div class="v" id="local"></div><p class="note">هذه الأرقام فعلية: تزيد كلما فتحت الموقع أو ضغطت زر الاتصال أو واتساب من هذا المتصفح.</p></div>
 </section>
 
+<!-- ================= طلبات المرضى (العيادات الحقيقية، يبنيها leads) ================= -->
+<style>
+.st.done{color:var(--soft);background:var(--bg)}
+.ld{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}
+.ll ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.ll .btn{width:100%;background:var(--paper)}
+.ll button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:start;cursor:pointer}
+.ll button[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.ll b{font:600 16px/1.6 Alexandria,sans-serif}.ll button>span:not(.st){color:var(--soft);font-size:14.5px}.ll time{color:var(--soft);font-size:13px;text-align:end}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 26px;padding:22px}#ldBody{display:contents}.lh{grid-area:1/1}.lw{grid-column:1/-1}
+.lj{grid-area:1/2;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,var(--deep2),var(--deep))}.lj[hidden]{display:none}
+.lj canvas{display:block;width:100%;height:clamp(270px,40vh,400px);touch-action:pan-y;opacity:0;transition:opacity .4s}.lj.ready canvas{opacity:1}
+.lw .note a{color:var(--blue);font-weight:500}
+#ldBody h2{font-size:24px}#ldBody .sub{color:var(--soft);margin-top:2px}#ldBody h3{font-size:16px;margin:24px 0 10px}
+.lf{margin:18px 0 0;display:grid}.lf div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.lf dt{color:var(--soft)}.lf dd{margin:0;font-weight:600}
+.ls,.lr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+:is(.ls,.lr) button{min-height:44px;padding:4px 6px;border:0;border-inline-start:1px solid var(--line);background:none;font-size:14.5px;font-weight:500;cursor:pointer}:is(.ls,.lr) button:first-child{border:0}
+:is(.ls,.lr) button[aria-pressed=true]{background:var(--blue);color:var(--blueink)}:is(.ls,.lr) button:focus-visible{outline-offset:-3px}
+.la{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#ldText{margin-top:12px;line-height:1.8;overflow-wrap:anywhere}.lb{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 10px}.lb .danger{margin-inline-start:auto;box-shadow:none;padding:0 6px}
+.ldn{margin-top:18px;max-width:70em;line-height:1.8}
+@media(max-width:960px){html.real .side .logo{flex:none}}
+@media(max-width:1200px){.ld{grid-template-columns:minmax(0,1fr)}.lv{scroll-margin-top:72px}}
+@media(max-width:700px){.lv{grid-template-columns:minmax(0,1fr);padding:16px}.lh{grid-area:auto;order:1}.lj{grid-area:auto;order:2;margin-top:16px}.lj canvas{height:clamp(240px,36vh,330px)}.lw{grid-area:auto;order:3}.lf div{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+
 <!-- ================= طلبات الحجز ================= -->
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -295,6 +320,7 @@ const svgI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const IC = {
   stats: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   bookings: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
+  leads: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/>',
   services: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   gallery: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/>',
   reviews: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
@@ -307,7 +333,7 @@ const IC = {
 
 /* ---------- بيانات تجريبية ---------- */
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const now = new Date(), days = [];
+const now = new Date(), days = []; // العيادات الحقيقية لا تستخدم أي رقم من هنا
 for (let i = 29; i >= 0; i--) {
   const d = new Date(now); d.setDate(now.getDate() - i);
   const wk = d.getDay() === 5 ? 0.5 : 1;
@@ -327,6 +353,80 @@ const stName = { new: "جديد", called: "تم التواصل", booked: "تم �
 const srcName = { wa: ["واتساب", IC.wa], call: ["اتصال", IC.contact], form: ["نموذج الحجز", IC.form] };
 const reqList = names.map(([n, p], i) => ({ n, p: p + " ••• " + String(100 + ((i * 337) % 899)), s: svcN[i], src: srcs[i], when: when[i], st: status[i] }));
 
+/* ---------- طلبات المرضى في موقع العيادة الحقيقية ----------
+   الطلبات من readRequests() في content.js: مرسلة من هذا المتصفح فقط. لا توجد هنا أرقام أو أسماء وهمية */
+function leads() {
+  $("p-stats").remove(); $("p-bookings").remove();
+  document.querySelector(".main .top").insertAdjacentHTML("afterend", `<section class="panel" id="p-leads" role="tabpanel" aria-labelledby="t-leads">
+    <div class="ld"><div class="ll"><ul id="ldList"></ul><a class="btn line" href="index.html?c=${encodeURIComponent(CLINIC.slug)}" target="_blank" rel="noopener">جرّب الموقع كأنك مريض</a></div>
+    <div class="card lv"><div class="lj" id="ldJaw"><canvas aria-hidden="true"></canvas></div><div id="ldBody"></div></div></div>
+    <p class="note ldn"></p></section>`);
+  const ST = [["new", "جديد"], ["called", "تم التواصل"], ["booked", "تم الحجز"], ["done", "تمت الزيارة"]];
+  const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  // يظهر قبل أول طلب فقط، ومكتوب عليه أنه مثال
+  const sample = { id: "sample", sample: true, t: Date.now(), name: "", src: "jaw", tooth: 46, label: "الضرس الأول، الفك السفلي", problem: "ألم", day: "أقرب موعد متاح", st: "new" };
+  let list = [], sel = null, reply = null, jaw = null, shown = "";
+  const cur = () => list.find(r => r.id === sel) || list[0];
+  const what = r => r.tooth ? `${r.problem}، السن رقم ${ar(r.tooth)}` : r.service;
+  const title = r => r.name || (r.sample ? "مثال لطلب مريض" : "مريض لم يكتب اسمه");
+  const ago = t => { const m = Math.round((Date.now() - t) / 6e4), f = new Intl.RelativeTimeFormat("ar-EG", { numeric: "auto" }); return m < 1 ? "الآن" : m < 60 ? f.format(-m, "minute") : m < 1440 ? f.format(-Math.round(m / 60), "hour") : f.format(-Math.round(m / 1440), "day"); };
+  const patch = (r, x) => { Object.assign(r, x); if (!r.sample) saveRequests(list); };
+  const appt = r => { // اليوم الذي اختاره المريض إن حدده، وإلا فالغد
+    if (r.date) return r;
+    const d = new Date(), i = DAYS.indexOf(r.day); d.setDate(d.getDate() + (i < 0 ? 1 : (i - d.getDay() + 7) % 7 || 7));
+    return { date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, time: "18:00" };
+  };
+  const REPLIES = {
+    confirm: ["تأكيد الموعد", r => { const a = appt(r), d = new Date(a.date + "T" + (a.time || "18:00")); return `أهلًا${r.name ? " " + r.name : " بك"}، تم تأكيد موعدك في ${CLINIC.name} يوم ${d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })} الساعة ${d.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" })}.\nإذا أردت تغيير الموعد، أخبرنا هنا.`; }],
+    map: ["إرسال العنوان", () => `عنواننا: ${[SITE.address, SITE.addressNote].filter(Boolean).join("، ").replace(/\.$/, "")}.\nالاتجاهات على الخريطة:`, () => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE.mapQuery), "رابط العيادة على الخريطة"],
+    review: ["طلب تقييم", r => `أهلًا${r.name ? " " + r.name : " بك"}، شكرًا لزيارتك.\nيسعدنا أن تكتب رأيك في تجربتك معنا على جوجل:`, () => SITE.googleReviewsUrl, "رابط صفحة العيادة على جوجل"]
+  };
+  const link = () => REPLIES[reply || fits[cur().st]][2]?.(), full = () => $("ldText").value + (link() ? "\n" + link() : "");
+  const fits = { new: "confirm", called: "confirm", booked: "map", done: "review" };
+
+  function drawList() {
+    const c = cur();
+    $("ldList").innerHTML = list.map(r => `<li><button type="button" data-id="${r.id}" aria-current="${r === c}"><b>${esc(title(r))}</b><span class="st ${r.st}">${r.sample ? "مثال" : ST.find(s => s[0] === r.st)[1]}</span><span>${esc(what(r))}</span>${r.sample ? "" : `<time>${ago(r.t)}</time>`}</button></li>`).join("");
+  }
+  function drawView() {
+    const r = cur(), a = appt(r), k = reply || fits[r.st];
+    $("ldBody").innerHTML = `<div class="lh"><h2>${esc(title(r))}</h2><p class="sub">${r.sample ? "بيانات للتوضيح، وتختفي عند وصول أول طلب." : `${r.src === "jaw" ? "اختار السن على الفك" : "من نموذج الحجز"}، ${ago(r.t)}`}</p>
+      <dl class="lf">${(r.tooth ? [["المشكلة", r.problem], ["السن", `رقم ${ar(r.tooth)}، ${r.label}`]] : [["الخدمة", r.service]]).concat([["اليوم المناسب", r.day]]).map(([n, v]) => `<div><dt>${n}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+      <div class="lw"><h3>أين وصل الطلب؟</h3><div class="ls" role="group" aria-label="حالة الطلب">${ST.map(([s, n]) => `<button type="button" data-st="${s}" aria-pressed="${s === r.st}">${n}</button>`).join("")}</div>
+      <h3>رد جاهز للمريض</h3><div class="lr" role="group" aria-label="نوع الرد">${Object.entries(REPLIES).map(([x, [n]]) => `<button type="button" data-re="${x}" aria-pressed="${x === k}">${n}</button>`).join("")}</div>
+      ${k === "confirm" ? `<div class="la"><label>اليوم<input type="date" data-a="date" value="${a.date}"></label><label>الساعة<input type="time" data-a="time" value="${a.time}"></label></div>` : ""}
+      <textarea id="ldText" aria-label="نص الرد">${esc(REPLIES[k][1](r))}</textarea>${REPLIES[k][2] ? `<p class="note">يُضاف في آخر الرد: <a href="${esc(REPLIES[k][2]())}" target="_blank" rel="noopener">${REPLIES[k][3]}</a></p>` : ""}
+      <div class="lb"><button class="btn" type="button" data-copy>نسخ الرد</button><button class="btn line" type="button" data-wa>فتح واتساب</button>${r.sample ? "" : `<button class="btn danger" type="button" data-rm>حذف الطلب</button>`}</div>
+      <p class="note">رقم المريض يصلك مع رسالته، فأرسل الرد في المحادثة نفسها.</p></div>`;
+    $("ldText").style.height = $("ldText").scrollHeight + 4 + "px";
+    $("ldJaw").hidden = !r.tooth || jaw === false;
+    if (r.tooth && jaw && shown !== r.id) { shown = r.id; jaw.select(r.tooth); jaw.effect(r.problem); }
+  }
+  function draw() {
+    list = readRequests(); if (!list.length) list = [sample];
+    const st = readStats(), tot = k => Object.values(st).reduce((n, x) => n + (x[k] || 0), 0);
+    document.querySelector(".ldn").textContent = `في نسخة العرض تظهر الطلبات المرسلة من هذا الجهاز فقط. بعد التشغيل تصل هنا من أي جهاز. النشاط المسجّل من هذا الجهاز: فتح الموقع (${ar(tot("view"))})، زر واتساب (${ar(tot("wa"))})، زر الاتصال (${ar(tot("call"))}).`;
+    drawList(); drawView(); drawTabs(curTab);
+  }
+  $("ldList").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel = b.dataset.id; reply = null; drawList(); drawView(); if (innerWidth <= 1200) document.querySelector(".lv").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); });
+  $("ldBody").addEventListener("change", e => { const k = e.target.dataset.a; if (k && e.target.value) { const r = cur(), a = appt(r); patch(r, { date: a.date, time: a.time, [k]: e.target.value }); drawView(); } });
+  $("ldBody").addEventListener("click", async e => {
+    const b = e.target.closest("button"), r = cur(); if (!b) return;
+    const d = b.dataset, keep = q => $("ldBody").querySelector(q)?.focus({ preventScroll: true });
+    if (d.st) { patch(r, { st: d.st }); sel = r.id; reply = null; drawList(); drawView(); drawTabs(curTab); keep(`[data-st=${d.st}]`); }
+    if (d.re) { reply = d.re; drawView(); keep(`[data-re=${d.re}]`); }
+    if ("wa" in d) window.open("https://wa.me/?text=" + encodeURIComponent(full()), "_blank", "noopener");
+    if ("copy" in d) { try { await navigator.clipboard.writeText(full()); toast("تم نسخ الرد"); } catch (err) { $("ldText").select(); toast("حدّدنا النص، انسخه من القائمة"); } }
+    if ("rm" in d) { if (!d.sure) { d.sure = 1; b.textContent = "اضغط مرة أخرى للحذف"; setTimeout(() => { if (b.isConnected) { delete d.sure; b.textContent = "حذف الطلب"; } }, 4000); return; } saveRequests(list.filter(x => x !== r)); sel = null; draw(); }
+  });
+  addEventListener("storage", e => { if (e.key === REQ_KEY || e.key === SITE_STATS_KEY) { const n = readRequests()[0]; if (e.key === REQ_KEY && n && !list.some(r => r.id === n.id)) { sel = n.id; reply = null; toast("وصل طلب جديد"); } draw(); } });
+  draw();
+  // نفس الفك المستخدم في الموقع، ومن غيره تظهر البيانات وحدها
+  if (!window.WebGL2RenderingContext) { jaw = false; drawView(); }
+  else import("./jaw3d.js").then(m => m.mountJaw($("ldJaw").firstChild, { accent: m.accentOf($("ldJaw")), onPick: () => { const r = cur(); jaw.select(r.tooth); jaw.effect(r.problem); }, onLost: () => { jaw = false; drawView(); } }))
+    .then(j => { jaw = j; $("ldJaw").classList.add("ready"); drawView(); }).catch(e => { console.warn("jaw3d:", e); jaw = false; drawView(); });
+}
+
 /* ---------- التبويبات ---------- */
 const tabs = [
   ["stats", "نظرة عامة", (CLINIC ? "مرحبًا" : "مرحبًا د. ياسمين") + "، هذا ملخص أداء الموقع خلال الشهر."],
@@ -336,23 +436,28 @@ const tabs = [
   ["reviews", "التقييمات", "تقييم العيادة على جوجل وفيزيتا، ونصوص التقييمات كما هي على جوجل."],
   ["contact", "بيانات العيادة", "الأرقام والعنوان ومواعيد العمل والفيديو والتقسيط."]
 ];
+if (REAL) tabs.splice(0, 3,
+  ["leads", "طلبات المرضى", "كل طلب من الموقع يصلك على واتساب، ويظهر هنا لتتابعه حتى الزيارة."],
+  ["services", "العلاجات والأسعار", "عدّل أي علاج أو أضف سعره، ثم اضغط «حفظ التعديلات» ليظهر في الموقع فورًا. العلاج الذي بلا سعر يظهر من غير سعر."]);
+if (REAL) tabs.find(t => t[0] === "contact")[2] = "الأرقام والعنوان ورابط التقييمات على جوجل.";
 const editable = ["services", "gallery", "reviews", "contact"];
-const newCount = () => reqList.filter(r => r.st === "new").length;
+const newCount = () => (REAL ? readRequests() : reqList).filter(r => r.st === "new").length;
 function drawTabs(sel) {
-  $("tabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === sel}">${svgI(IC[k])}${n}${k === "bookings" && newCount() ? `<span class="n">${ar(newCount())}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === sel}">${svgI(IC[k])}${n}${(k === "bookings" || k === "leads") && newCount() ? `<span class="n">${ar(newCount())}</span>` : ""}</button>`).join("");
 }
-let curTab = "stats";
+let curTab = REAL ? "leads" : "stats";
 const show = k => {
   curTab = k; drawTabs(k);
   tabs.forEach(([t, n, s]) => { $("p-" + t).hidden = t !== k; if (t === k) { $("title").textContent = n; $("subtitle").textContent = s; } });
   $("saveAll").hidden = !editable.includes(k);
   $("range").hidden = !["stats", "bookings"].includes(k);
-  try { localStorage.setItem("lujain-admin-tab", k); } catch (e) {}
+  if (!REAL) try { localStorage.setItem("lujain-admin-tab", k); } catch (e) {}
   scrollTo({ top: 0 });
 };
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.id.slice(2)); });
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
 
+if (!REAL) {
 /* ---------- البطاقات ---------- */
 function spark(vals, color) {
   const mx = Math.max(...vals), mn = Math.min(...vals), w = 96, h = 34;
@@ -435,6 +540,8 @@ $("today").innerHTML = [["١:٠٠", "سارة النجار", "متابعة تق�
 const st = readStats(); const tot = k => Object.values(st).reduce((a, x) => a + (x[k] || 0), 0);
 $("local").innerHTML = [["view", "فتح الموقع"], ["wa", "ضغط واتساب"], ["call", "ضغط اتصال"], ["form", "إرسال نموذج"]].map(([k, n]) => `<div><b>${ar(tot(k))}</b><span>${n}</span></div>`).join("");
 
+} else leads();
+
 /* ---------- الأسعار والخدمات ---------- */
 function drawServices() {
   $("svcList").innerHTML = data.services.map((g, gi) => `<div class="card grp"><h3>${esc(g.group)}</h3>${g.items.map((s, si) => `
@@ -442,7 +549,7 @@ function drawServices() {
       <label class="name">اسم الخدمة<input data-k="name" value="${esc(s.name)}"></label>
       <label class="price-in">السعر بالجنيه<input data-k="price" inputmode="numeric" value="${s.price ?? ""}" placeholder="بعد الكشف"></label>
       <label>ملاحظة السعر<input data-k="unit" value="${esc(s.unit)}" placeholder="مثال: للسن الواحد"></label>
-      <label>المدة<input data-k="sessions" value="${esc(s.sessions)}"></label>
+      ${REAL ? "" : `<label>المدة<input data-k="sessions" value="${esc(s.sessions)}"></label>`}
       <button class="del" type="button" data-del aria-label="حذف ${esc(s.name)}">×</button>
       <label class="desc">الوصف<input data-k="desc" value="${esc(s.desc)}"></label>
     </div>`).join("")}<button class="btn line add" type="button" data-add="${gi}">إضافة خدمة</button></div>`).join("");
@@ -463,6 +570,7 @@ drawServices();
 
 /* ---------- التواصل ---------- */
 const cf = [["phone", "رقم الاتصال", "tel"], ["whatsapp", "رقم واتساب (بالصيغة الدولية، مثال: 2010...)", "tel"], ["address", "العنوان المختصر"], ["hours", "مواعيد العمل"], ["addressNote", "وصف المكان (علامة مميزة)", "", 1], ["mapQuery", "اسم العيادة على خرائط جوجل", "", 1], ["googleReviewsUrl", "رابط صفحة التقييمات على جوجل", "url", 1], ["videoUrl", "رابط الفيديو التعريفي على يوتيوب", "url", 1], ["installments", "نص التقسيط (يظهر في قسم طرق الدفع)", "", 1]];
+if (REAL) ["hours", "videoUrl", "installments"].forEach(k => cf.splice(cf.findIndex(f => f[0] === k), 1)); // لا تظهر في موقع العيادة الحقيقية
 $("contactForm").innerHTML = cf.map(([k, n, t, full]) => `<label class="${full ? "full" : ""}">${n}<input data-k="${k}" type="${t || "text"}" value="${esc(data[k])}" ${t === "tel" || t === "url" ? 'dir="ltr"' : ""}></label>`).join("");
 $("contactForm").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { data[k] = e.target.value.trim(); mark(); } });
 
@@ -477,12 +585,13 @@ function drawReviews() {
       <label>النجوم<select data-k="stars">${[5, 4, 3, 2, 1].map(n => `<option value="${n}"${r.stars == n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
       <button class="del" type="button" data-del aria-label="حذف التقييم">×</button>
       <label class="txt">نص التقييم<textarea data-k="text">${esc(r.text)}</textarea></label>
-    </div>`).join("") : `<p class="note">لم تُضف تقييمات بعد. يظهر في الموقع مكان مخصص لها حتى تضيفها.</p>`;
+    </div>`).join("") : `<p class="note">لم تُضف تقييمات بعد. ${REAL ? "عندما تضيف تقييمًا يظهر نصه في قسم التقييمات." : "يظهر في الموقع مكان مخصص لها حتى تضيفها."}</p>`;
 }
 $("rvList").addEventListener("input", e => { const row = e.target.closest(".rvrow"), k = e.target.dataset.k; if (row && k) { data.reviews[row.dataset.i][k] = k === "stars" ? +e.target.value : e.target.value; mark(); } });
 $("rvList").addEventListener("click", e => { const d = e.target.closest("[data-del]"); if (d) { data.reviews.splice(d.closest(".rvrow").dataset.i, 1); drawReviews(); mark(); } });
 $("addRv").addEventListener("click", () => { data.reviews.push({ name: "", when: "", stars: 5, text: "" }); drawReviews(); mark(); });
 drawReviews();
+if (REAL) document.querySelectorAll('#ratingForm [data-k^="vezeeta"]').forEach(i => i.parentElement.remove());
 
 /* ---------- الصور ---------- */
 function drawGallery() {
@@ -526,6 +635,8 @@ $("caseList").addEventListener("click", e => { const d = e.target.closest("[data
 $("addCase").addEventListener("click", () => { data.cases.push({ title: "", note: "", art: "whiten", before: "", after: "" }); drawCases(); mark(); });
 drawCases();
 
+if (REAL) document.querySelector("#caseList").previousElementSibling.textContent = "ارفع صورة قبل العلاج وصورة بعده لكل حالة، بعد موافقة المريض. يظهر القسم في الموقع عندما تكتمل صورتا أول حالة.";
+
 /* ---------- الحفظ ---------- */
 $("saveAll").addEventListener("click", () => {
   if (saveSite(data)) { dirty = false; toast("تم الحفظ، وظهرت التعديلات في الموقع"); }
@@ -537,8 +648,8 @@ $("resetAll").addEventListener("click", () => {
   b.dataset.sure = "1"; b.textContent = "اضغط مرة أخرى للتأكيد"; setTimeout(() => { delete b.dataset.sure; b.textContent = "رجوع للأصل"; }, 4000);
 });
 addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
-let start = "stats"; try { start = localStorage.getItem("lujain-admin-tab") || "stats"; } catch (e) {}
-show(tabs.some(t => t[0] === start) ? start : "stats");
+let start = "stats"; if (!REAL) try { start = localStorage.getItem("lujain-admin-tab") || "stats"; } catch (e) {}
+show(REAL ? "leads" : tabs.some(t => t[0] === start) ? start : "stats");
 }
 </script>
 </body>

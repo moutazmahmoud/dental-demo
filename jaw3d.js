@@ -124,7 +124,7 @@ function arch(a, b, specs) {
   return { point, teeth, end: s };
 }
 
-function gumMesh(ar, up) {
+function gumMesh(ar, up, pk = 1) { // pk: ارتفاع اللثة بين الأسنان
   const ROWS = 260, COLS = 44, E = ar.end + 3.4, T = ar.teeth;
   const info = S => { // أقرب سن، وموضعنا داخله، ومقاسات متدرجة بين الأسنان
     const q = abs(S); let i = 0; while (i < 7 && q > T[i].s + T[i].w / 2) i++;
@@ -136,9 +136,9 @@ function gumMesh(ar, up) {
     // صفوف أكثر عند الحدود بين الأسنان
     const S = -E + 2 * E * r / (ROWS - 1), { p, i, d, base } = info(S), P = ar.point(S), a = c / COLS * 2 * PI;
     const last = i === 7 && p >= 1, e = clamp((abs(S) - (E - 6)) / 6), cap = sqrt(max(0, 1 - e * e));
-    const pap = last ? 0 : pow(abs(p), 2.6) * (i < 2 ? 4.3 : i < 3 ? 3.9 : i < 5 ? 3.1 : 2.3) * (i === 7 && p > 0 ? 0 : 1);
+    const pap = last ? 0 : pow(abs(p), 2.6) * (i < 2 ? 4.3 : i < 3 ? 3.9 : i < 5 ? 3.1 : 2.3) * pk * (i === 7 && p > 0 ? 0 : 1);
     const mid = i < 3 ? .35 : .15;
-    const cs = cos(a), sn = sin(a), top = sn > 0, crest = base + .75 + pap * mix(.45, 1, ss(-.5, .4, cs)) - mid * (1 - p * p), bottom = mix(up ? -9.2 : -10, up ? -6.2 : -7.4, ss(0, .8, abs(S) / E));
+    const cs = cos(a), sn = sin(a), top = sn > 0, crest = base + .75 + pap * mix(.45, 1, ss(-.5, .4, cs)) - mid * pk * (1 - p * p), bottom = mix(up ? -9.2 : -10, up ? -6.2 : -7.4, ss(0, .8, abs(S) / E));
     const yc = base - 5.2, H = top ? crest - yc : yc - bottom;
     // بروز الجذور بين انخفاضات ناعمة، ثم استدارة للداخل عند القاعدة
     const root = (.5 + .5 * cos(p * PI)) * (last ? 0 : i === 2 ? 1.25 : i < 2 ? .85 : .7) * ss(.75, -.1, sn) * ss(-1, -.55, sn);
@@ -193,15 +193,41 @@ const mp = (m, p) => [0, 1, 2].map(i => m[i] * p[0] + m[i + 4] * p[1] + m[i + 8]
 const norm = v => { const l = hypot(...v); return v.map(x => x / l); };
 
 /* ---------- الخامات ---------- */
+// تأثيرات مشاهد العلاج (jaw3d-care.js). تُضاف فقط للفك الثاني، فلا تُبطئ فك الهيرو. uT موضع أو تقدم من 0 إلى 1
+const CARE_TOOTH = `
+  if(uFx==10){float w=smoothstep(-1.4,1.4,vW.x-uT);alb=mix(mix(alb,vec3(.95,.94,.915),.75*uK),alb*vec3(.93,.70,.36)*mix(1.,.86+.2*ns(vO*.8+7.),.8),w*uK);em+=vec3(.40,.66,1.)*uK*exp(-pow((vW.x-uT)/1.7,2.))*.55;}
+  if(uFx==11){float w=smoothstep(-1.2,1.2,vW.x-uT),b=ns(vO*vec3(1.,1.3,1.)+3.)*.65+ns(vO*2.7)*.35;float c=smoothstep(.44,.20,h-.42*(b-.42))*w*uK;alb=mix(alb,alb*vec3(.97,.84,.58),.6*w*uK);alb=mix(alb,mix(vec3(.68,.52,.24),vec3(.36,.23,.09),smoothstep(.45,.75,b)),c*.94);n=normalize(n+c*.5*(vec3(ns(vO*3.1),ns(vO*3.1+7.),ns(vO*3.1+17.))-.5));gl*=1.-c*.8;em+=vec3(.55,.75,1.)*uK*exp(-pow((vW.x-uT)/1.3,2.))*.35;}
+  if(uFx==12){float d=length((vO-uFp)*vec3(1.,.8,1.))/uSz.z+.32*(ns(vO*1.6)-.5),c=smoothstep(1.,.88,d),cl=smoothstep(.22,.48,uT),f=smoothstep(.55,.88,uT),fi=smoothstep(.0,.10,d-(1.12-1.3*f));
+   vec3 ho=mix(mix(vec3(.045,.022,.013),vec3(.34,.19,.085),smoothstep(.4,.95,d)),mix(vec3(.50,.31,.14),vec3(.84,.66,.42),smoothstep(.1,.95,d)),cl);
+   alb=mix(alb,mix(ho,alb*1.04,fi),c);ao*=1.-.5*c*(1.-fi)*smoothstep(1.,.3,d);gl*=1.-c*(1.-fi)*.9;alb*=1.-.25*(1.-cl)*smoothstep(1.35,1.,d)*(1.-c);em+=vec3(.16,.42,1.)*c*exp(-pow((uT-.92)/.035,2.))*.9;}
+  if(uFx==13){float y=vO.y,tp=uSz.y*.46,x=abs(vO.x+.25*sin(y*.35)),hw=y>0.?1.55*sqrt(max(0.,1.-y*y/(tp*tp))):mix(1.45,.34,pow(clamp(-y/8.6,0.,1.),.8));float m=smoothstep(.22,-.14,x-hw)*smoothstep(-.4,.4,vO.z)*smoothstep(-9.3,-8.5,y),rim=smoothstep(.75,.1,x-hw)*smoothstep(-.4,.4,vO.z)*smoothstep(tp+.6,tp-.4,y);
+   float cl=smoothstep(-.4,.4,y-mix(tp+1.,-12.,smoothstep(.26,.56,uT))),fi=smoothstep(.4,-.4,y-mix(-12.,tp+1.,smoothstep(.62,.9,uT)));vec3 nv=vec3(.78,.05,.045),emp=vec3(.24,.13,.075),gp=vec3(.95,.50,.36);
+   alb=mix(alb,vec3(.88,.80,.66),.45);alb=mix(alb,alb*.80,rim*(1.-m));alb=mix(alb,mix(mix(nv,emp,cl),gp,fi),m);gl*=1.-m*.7;em+=vec3(1.,.05,.03)*m*(1.-cl)*(1.-fi)*(.30+.14*sin(uT*75.));em+=vec3(1.,.10,.05)*(1.-m)*exp(-max(x-hw,0.)*1.1)*(1.-cl)*.16*smoothstep(-.4,.4,vO.z);}
+  if(uFx==14){float lim=uFp.y+1.5*(ns(vO*.62+2.)-.5)+.8*(ns(vO*1.9)-.5)+.26*vO.x;if(vO.y>lim)discard;float e=smoothstep(1.3,.0,lim-vO.y);if(bk>.5){alb=vec3(.70,.50,.27);ao=.72;gl=.15;}else alb=mix(alb,vec3(.50,.33,.16),e*.55);}
+  if(uFx==15){alb=mix(vec3(.90,.74,.50),vec3(.80,.60,.36),ns(vO*.9));gl*=.45;}
+  if(uFx==16){if(vO.z<uFp.z||vO.y<uFp.y)discard;alb=mix(alb,vec3(.945,.93,.895),.8);if(bk>.5)alb=vec3(.86,.85,.82);}
+  if(uFx==17){float a=1.-smoothstep(.40,.56,uT),w=exp(-pow((fract(uT*4.6)*1.9-.45-h)*4.,2.));alb=mix(alb,vec3(.58,.82,1.),a*.75);em+=vec3(.16,.58,1.)*a*(w*1.15+.12);float y=mix(-.2,1.3,smoothstep(.44,.84,uT)),g=exp(-pow((y-h)*6.,2.))*step(.44,uT)*step(uT,.86),q=smoothstep(.04,-.04,h-y)*step(.44,uT);alb=mix(alb,vec3(.93,.91,.87),q*.45);em+=vec3(1.,.93,.75)*g*.5;gl*=1.+q*.35;}
+  if(uFx==18){if(vO.y<uFp.y)discard;alb=mix(alb,vec3(.945,.94,.915),.72);}
+  if(uFx==19){if(vO.y<uFp.y)discard;if(bk>.5){alb=vec3(.80,.76,.70);gl=.2;}}`;
+const CARE_GUM = `
+  if(uFx==8){vec2 q=vO.xz-uFp.xz;float s=dot(q,vec2(uAx.z,-uAx.x)),t=dot(q,uAx.xz),e=length(vec2(s/uSz.x,(vO.y-uFp.y+uSz.z)/uSz.y));e=pow(pow(abs(s/uSz.x),3.)+pow(abs((vO.y-uFp.y+uSz.z)/uSz.y),3.),1./3.);if(t>-.2&&e<uK)discard;alb=mix(alb,alb*vec3(.80,.62,.62),smoothstep(uK+.09,uK,e)*step(-.2,t)*uK);}
+  if(uFx==9){float w=smoothstep(-1.2,1.2,vW.x-uT);alb=mix(alb,vec3(.62,.05,.06),uK*w*smoothstep(.60,.92,h)*.75);gl*=1.+w*.5;}`;
+const CARE_BONE = `
+  float d=vX.x,a=ns(vO*1.55),b=ns(vO*3.4+5.),po=smoothstep(.50,.34,a*.6+b*.4);
+  alb=mix(vec3(.93,.80,.60),vec3(.62,.40,.24),po*.85);alb=mix(vec3(.95,.87,.72),alb,smoothstep(3.1,4.2,d+.7*a));alb=mix(vec3(.80,.30,.28),alb,smoothstep(1.9,2.3,d+.35*b));
+  wrap=vec3(.45,.35,.28);gl=.12;ao=mix(.92,.70,po);sh=1.;`;
+const CARE_GLASS = `
+ {if(vO.y<.7)discard;if(dot(n,v)<0.)n=-n;float f=pow(1.-max(dot(n,v),0.),2.);vec3 e=env(reflect(-v,n),.03);vec3 c=e*(.16+.6*f)+vec3(.55,.85,1.)*(.55+.6*f);float a=clamp(.13+.6*f+.10*dot(e,vec3(.33)),0.,.9)*uK;o=vec4(tone(c)*a,a);return;}`;
 const VS = `#version 300 es
 layout(location=0) in vec3 P;layout(location=1) in vec3 N;layout(location=2) in vec2 X;layout(location=3) in float A;
 uniform mat4 uM,uV,uP,uL;out vec3 vP,vN,vO,vW;out vec2 vX;out float vA;out vec4 vL;
 void main(){vec4 w=uM*vec4(P,1.);vec4 v=uV*w;vP=v.xyz;vW=w.xyz;vN=mat3(uV)*mat3(uM)*N;vO=P;vX=X;vA=A;vL=uL*vec4(w.xyz+normalize(mat3(uM)*N)*.35,1.);gl_Position=uP*v;}`;
-const FS = mat => `#version 300 es
+const FS = (mat, care) => `#version 300 es
 #define MAT ${mat}
+#define CARE ${care ? 1 : 0}
 precision highp float;precision highp sampler2DShadow;precision mediump sampler3D;
 in vec3 vP,vN,vO,vW;in vec2 vX;in float vA;in vec4 vL;out vec4 o;
-uniform sampler2DShadow uS;uniform sampler3D uN;uniform vec3 uKey,uAc,uFp;uniform vec4 uSz;uniform int uFx;uniform float uSel,uHov,uK,uT,uGl,uIn,uShOn;
+uniform sampler2DShadow uS;uniform sampler3D uN;uniform vec3 uKey,uAc,uFp,uAx;uniform vec4 uSz;uniform int uFx;uniform float uSel,uHov,uK,uT,uGl,uIn,uShOn;
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return texture(uN,(i+f+.5)/32.).r;}
 // استوديو تصوير: سوفت بوكس علوي، وشريط ضوء جانبي، وإضاءة خلفية
 float box(vec3 d,vec3 c,vec3 u,vec2 s,float r){float f=dot(d,c);if(f<=0.)return 0.;vec3 v=cross(c,u);vec2 q=abs(vec2(dot(d,u),dot(d,v))/f);vec2 e=smoothstep(s+r,s-r*.6,q);return e.x*e.y;}
@@ -216,6 +242,9 @@ float shade(){if(uShOn<.5)return 1.;vec3 p=vL.xyz/vL.w*.5+.5;if(any(lessThan(p.x
 vec3 tone(vec3 x){x*=uIn;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);return pow(clamp(x,0.,1.),vec3(1./2.2));}
 void main(){
  vec3 n=normalize(vN),v=normalize(-vP);float bk=0.;
+#if MAT==3
+${CARE_GLASS}
+#endif
 #if MAT!=2
 if(dot(n,v)<-.3){n=-n;bk=1.;}else if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.02);
 #endif
@@ -235,6 +264,9 @@ if(dot(n,v)<-.3){n=-n;bk=1.;}else if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.02);
   if(uFx==3){float y=vO.y;float z=(abs(fract(y*.27+.1)-.5)*1.3-.33+1.1*(ns(vec3(y*.9,1.,3.))-.5)+.3*(ns(vec3(y*3.1,5.,3.))-.5))*uSz.x*.2+(uSz.y-y)*.10;float d=abs(vO.x-z),lim=uSz.y*(1.-.95*clamp(uT*1.1,0.,1.));float c=smoothstep(.17,.05,d)*smoothstep(lim-.4,lim+.4,y);alb=mix(alb,vec3(.10,.05,.03),c*k);ao*=1.-c*k*.6;gl*=1.-c*k;alb*=1.-k*.18*smoothstep(1.3,.1,d)*smoothstep(lim-.4,lim+.4,y);}
   if(uFx==4){float m=ns(vO*.55+4.)*.6+ns(vO*1.4)*.4;alb=mix(alb,mix(vec3(.72,.52,.24),vec3(.42,.26,.11),smoothstep(.45,.75,m)),k*(.72+.2*(1.-body)));}
   if(uFx==5){float d=length((vO-uFp)*vec3(1.,.8,1.))/uSz.z+.32*(ns(vO*1.6)-.5);float c=smoothstep(1.,.86,d);alb=mix(alb,mix(vec3(.05,.025,.015),vec3(.36,.20,.09),smoothstep(.45,.95,d)),c*k);gl*=1.-c*k*.9;ao*=1.-.4*c*k;alb*=1.-.25*k*smoothstep(1.35,1.,d)*(1.-c);}
+#if CARE
+${CARE_TOOTH}
+#endif
   alb=mix(alb,alb*mix(vec3(1.),uAc*1.3+.3,.42),max(uSel*(uFx==0?1.:0.),uHov*.4));
 
 #elif MAT==1
@@ -246,7 +278,12 @@ if(dot(n,v)<-.3){n=-n;bk=1.;}else if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.02);
   rough=.12;f0=.036*(1.-bk);if(bk>0.){alb=vec3(.60,.22,.21);ao=.75;}float d=length(vW-uFp);
   if(uFx==1){float p=.62+.38*sin(uT*4.4);em+=vec3(.95,.05,.03)*uK*p*exp(-d*d/52.)*.8;}
   if(uFx==6){float g=exp(-d*d/46.);float t=smoothstep(.45,.70,ns(vW*1.1+vec3(0,uT*.12,0))+g*.35);alb=mix(alb,vec3(.42,.012,.018),uK*g*(.55+.45*t));gl+=uK*g*1.6;}
+#if CARE
+${CARE_GUM}
+#endif
 
+#elif MAT==4
+${CARE_BONE}
 #else
  alb=vec3(.60,.62,.66);wrap=vec3(0);rough=.12;
 #endif
@@ -284,7 +321,16 @@ precision mediump float;uniform vec4 uC;out vec4 o;void main(){o=uC;}`;
 /* ---------- العرض ---------- */
 export const FX = { "ألم": 1, "ألم أثناء ظهوره": 1, "حساسية من الساخن والبارد": 2, "كسر": 3, "تغيّر في اللون": 4, "سقوط الحشو": 5, "نزيف من اللثة": 6, "سن مفقود": 7 };
 
-export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () => {}, onHover = () => {}, onLost = () => {} } = {}) {
+let model; // الفك الثاني يستخدم نفس الشكل المحسوب
+// لون العيادة (--blue) بقيم خطية، وأفتح درجة منه حتى يظهر على السن
+export function accentOf(at) {
+  const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), i = document.createElement("i");
+  i.style.color = "var(--blue)"; at.append(i); c.fillStyle = getComputedStyle(i).color; i.remove(); c.fillRect(0, 0, 1, 1);
+  const v = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => (x / 255) ** 2.2), m = Math.max(...v, .02), a = v.map(x => x / m);
+  return a[0] === 1 && a[2] < .6 ? [.1, .8, .78] : a; // الذهبي والبني يجعلان السن يبدو مصفرًا
+}
+
+export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () => {}, onHover = () => {}, onLost = () => {}, care = null, onProgress = () => {} } = {}) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
   if (!gl) throw Error("no webgl2");
   const T0 = performance.now(), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -294,26 +340,26 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
     gl.linkProgram(p); return p;
   };
-  const mats = [0, 1, 2].map(m => prog(VS, FS(m))), flat = prog(DVS, DFS);
+  const mats = (care ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(m => prog(VS, FS(m, care))), flat = prog(DVS, DFS);
   const par = gl.getExtension("KHR_parallel_shader_compile");
   const uni = p => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) + gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join("\n"));
     const o = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; o[n] = gl.getUniformLocation(p, n); } return o;
   };
   await new Promise(r => setTimeout(r)); // نسيب الصفحة تتنفس بين الخطوات الثقيلة
-  const M = buildModel();
+  const M = model ||= buildModel();
   await new Promise(r => setTimeout(r));
   const list = meshList(M), total = list.reduce((s, m) => s + m.pos.length / 3, 0); let ao = await aoData, off = 0;
   if (!ao || ao.length !== total) { console.warn("jaw3d: no baked shading"); ao = new Uint8Array(total).fill(215); } // يظهر الفك بدون الظلال الناعمة
   for (const m of list) { const n = m.pos.length / 3; m.ao = ao.subarray(off, off + n); off += n; }
   const gpu = m => {
-    const va = gl.createVertexArray(); gl.bindVertexArray(va);
+    const va = gl.createVertexArray(), vb = [0, 1, 2, 3].map(() => gl.createBuffer()); gl.bindVertexArray(va);
     [[m.pos, 3, gl.FLOAT], [m.nor, 3, gl.FLOAT], [m.aux, 2, gl.FLOAT], [m.ao, 1, gl.UNSIGNED_BYTE]].forEach(([d, n, t], i) => {
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vb[i]); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
       gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, t !== gl.FLOAT, 0, 0);
     });
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.idx), gl.STATIC_DRAW);
-    gl.bindVertexArray(null); return { va, n: m.idx.length };
+    gl.bindVertexArray(null); return { va, n: m.idx.length, update: (...d) => d.forEach((x, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, vb[i]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, x); }) };
   };
   // ننتظر تجهيز الإضاءة على كارت الشاشة من غير ما الصفحة تقف
   if (par) for (const p of [...mats, flat]) while (!gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) await new Promise(r => setTimeout(r, 30));
@@ -344,13 +390,15 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
   /* ---- الحالة: cur يلحق tgt بنعومة ---- */
   const OPEN = .5, HOME = { yaw: -.34, pitch: .17, open: OPEN, zoom: 1, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1 };
   const cur = { yaw: calm ? HOME.yaw : -1.15, pitch: calm ? HOME.pitch : .05, open: calm ? OPEN : 0, zoom: calm ? 1 : .86, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1, oy: 0 }, tgt = { ...cur };
-  let sel = null, hov = null, fx = 0, fxT = 0, fxK = 0, busy = false, t0 = 0, last = 0, clock = 0, idle = !calm, vyaw = 0, dirty = true, visible = true, raf = 0, dpr = min(devicePixelRatio || 1, 2), slow = 0, fast = 0, dead = false, W = 1, Hh = 1, tReady = 0, tFirst = 0;
+  let tx = null, tp = 0, play = false; // مشهد العلاج وتقدمه
+  let sel = null, hov = null, fx = 0, fxT = 0, fxK = 0, busy = false, t0 = 0, last = 0, clock = 0, idle = !calm && !care, vyaw = 0, dirty = true, visible = true, raf = 0, dpr = min(devicePixelRatio || 1, 2), slow = 0, fast = 0, dead = false, W = 1, Hh = 1, tReady = 0, tFirst = 0;
   const KEY = norm([-.42, .78, .5]);
   const jawMat = (jaw, o, away = 0) => {
     const hinge = [0, 17, -64], a = jaw === "up" ? -o * .36 : o * .64;
     const base = jaw === "up" ? mul(mt(0, OCC + .2 - 1.1, 0), ms(1, -1, 1)) : mt(0, -OCC - .2 + .5, -2.6);
     return mul(mt(0, (jaw === "up" ? 70 : -70) * away, 0), mul(mt(...hinge), mul(rx(a), mul(mt(-hinge[0], -hinge[1], -hinge[2]), base))));
   };
+  let scenes = null; if (care) scenes = care({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt, ms, rx, ry, mp, jawMat, gumMesh });
   const lift = t => { // حركة السن المختار، ومراحل الزرعة
     let y = t.sel * (fx === 7 ? 0 : .9), s = 1;
     if (fx === 7 && t === sel) {
@@ -372,7 +420,16 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     const L = mul([x[0] * e, y[0] * e, -z[0] * e, 0, x[1] * e, y[1] * e, -z[1] * e, 0, x[2] * e, y[2] * e, -z[2] * e, 0, 0, 0, 0, 1], rot);
     return { J, V, P, L, VP: mul(P, V) };
   };
+  const scene = J => { // مشهد علاج: السادس في كل عنصر هو قيم الخامة الخاصة به
+    const out = [], fix = new Map(), gum = {};
+    const o = { screw, tooth: (n, u) => fix.set(n, u), gum: (j, u) => { gum[j] = u; }, add: (g, j, m, mat, u) => { if (!u.hide) out.push([g, m ? mul(J[j], m) : J[j], mat, u.on || null, j, u]); } };
+    tx.scene(tp, o);
+    for (const j of ["up", "low"]) gums[j].forEach((g, i) => out.push([!i && gum[j]?.mesh || g, J[j], 1, null, j, gum[j]]));
+    for (const t of teeth) { const u = fix.get(t.num); if (!u?.hide) out.push([t.g, mul(J[t.jaw], u?.m ? mul(t.mat, u.m) : t.mat), 0, t, t.jaw, u]); }
+    return out;
+  };
   const items = J => { // كل ما يُرسم: [شبكة، مصفوفة، خامة، سن]
+    if (tx) return scene(J);
     const out = [];
     for (const j of ["up", "low"]) for (const g of gums[j]) out.push([g, J[j], 1, null, j]);
     for (const t of teeth) { const { y, s } = lift(t); if (s > .01) out.push([t.g, mul(mul(J[t.jaw], t.mat), mul(mt(0, y, 0), ms(s, s, s))), 0, t, t.jaw]); }
@@ -386,20 +443,33 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     gl.useProgram(flat); gl.uniformMatrix4fv(F.uA, false, A);
     for (const [g, m, , t] of list) { gl.uniformMatrix4fv(F.uM, false, m); if (ids) gl.uniform4f(F.uC, t ? t.num / 255 : 0, 0, 0, 1); gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); }
   };
+  const careDraw = (U, g, mat, t, u = {}) => {
+    gl.uniform1i(U.uFx, u.fx || 0); gl.uniform1f(U.uK, u.k ?? 0); gl.uniform1f(U.uT, u.t || 0); gl.uniform1f(U.uShOn, u.flat ? 0 : 1); gl.uniform1f(U.uGl, u.glint || 0);
+    gl.uniform3fv(U.uFp, u.fp || [0, 0, 0]); gl.uniform3fv(U.uAx, u.ax || [0, 0, 1]); gl.uniform4fv(U.uSz, u.sz || (t ? [t.s.w, t.s.h, 1, t.back ? .35 : 1] : [1, 1, 1, 1]));
+    gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0);
+  };
   const draw = () => {
     const c = frame(), list = items(c.J);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, sFb); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT); drawFlat(list, c.L);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sFb); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT); drawFlat(tx ? list.filter(x => x[2] !== 3) : list, c.L);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, nTex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sTex);
     let U, was = -1;
     list.sort((p, q) => p[2] - q[2]);
-    for (const [g, m, mat, t, j] of list) {
+    const glass = list.filter(x => x[2] === 3); // القالب الشفاف: العمق أولًا، حتى لا تتراكم الشفافية بين سن وأخرى
+    for (const [g, m, mat, t, j, u] of [...list, ...glass]) {
       const on = t && t === sel;
       if (mat !== was) {
         was = mat; U = US[mat]; gl.useProgram(mats[mat]); gl.uniformMatrix4fv(U.uV, false, c.V); gl.uniformMatrix4fv(U.uP, false, c.P); gl.uniformMatrix4fv(U.uL, false, c.L);
         gl.uniform3fv(U.uKey, KEY); gl.uniform3fv(U.uAc, accent); gl.uniform1i(U.uS, 0); gl.uniform1i(U.uN, 1); gl.uniform1f(U.uIn, .92); gl.uniform1f(U.uShOn, 1); gl.uniform1f(U.uT, fxT); gl.uniform1f(U.uK, fxK);
       }
       gl.uniformMatrix4fv(U.uM, false, m);
+      if (tx) {
+        if (mat === 3) glass.n = (glass.n || 0) + 1;
+        const depth = mat === 3 && glass.n <= glass.length, blend = mat === 3 && !depth;
+        if (depth) gl.colorMask(false, false, false, false); if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); }
+        careDraw(U, g, mat, t, u);
+        if (depth) gl.colorMask(true, true, true, true); if (blend) { gl.disable(gl.BLEND); gl.depthFunc(gl.LESS); } continue;
+      }
       gl.uniform1f(U.uSel, t ? t.sel : 0); gl.uniform1f(U.uHov, t && !on ? t.hov : 0);
       // لمعة تمر على الأسنان بعد الفتح
       gl.uniform1f(U.uGl, t && !calm ? exp(-pow((clock - 1.7 - (t.i * -t.side + 7) * .055) / .13, 2)) : 0);
@@ -432,14 +502,15 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
   const step = now => {
     raf = 0; if (dead || !visible) { last = 0; return; }
     const raw = last ? (now - last) / 1000 : .016, dt = min(raw, .05); last = now; clock += dt;
-    if (!t0 && !calm) { t0 = 1; Object.assign(tgt, HOME); }
+    if (!t0 && !calm) { t0 = 1; Object.assign(tgt, tx ? tx.cam : HOME); }
     let mv = 0; const k = 1 - exp(-dt * (clock < 2.6 && !sel ? 2.3 : 4.6));
     if (abs(vyaw) > .0004 && !busy) { tgt.yaw += vyaw; vyaw *= exp(-dt * 4); mv = 1; }
     for (const p in cur) { const d = tgt[p] - cur[p]; if (abs(d) > .0004) { cur[p] = calm ? tgt[p] : cur[p] + d * k; mv = 1; } }
     for (const t of teeth) for (const [p, g] of [["sel", t === sel ? 1 : 0], ["hov", t === hov ? 1 : 0]]) { const d = g - t[p]; if (abs(d) > .004) { t[p] += d * (calm ? 1 : 1 - exp(-dt * 11)); mv = 1; } else t[p] = g; }
     if (fx) { if (fxK < 1) { fxK = calm ? 1 : min(1, fxK + dt * 3); mv = 1; } if (calm) fxT = max(fxT, 4); else fxT += dt; if (!calm && (fx < 3 || fx === 6 || fxT < 4)) mv = 1; }
+    if (tx && play) { tp = min(1, tp + dt / tx.dur); if (tp === 1) play = false; onProgress(tp); mv = 1; }
     if (idle && clock > 60 && !sel) { tgt.yaw = cur.yaw += sin(clock * .55) * .16; idle = false; } // نوفر البطارية بعد فترة
-    if (idle || clock < 3.2) mv = calm ? mv : 1;
+    if (idle || (clock < 3.2 && !care)) mv = calm ? mv : 1;
     if (mv || dirty) { dirty = false; draw(); if (!tFirst) { gl.finish(); tFirst = Math.round(performance.now() - T0); } }
     // جهاز بطيء: نقلل الدقة بدل ما الحركة تقطّع
     if (mv && raw < .2 && clock > .6) { raw > .034 ? slow++ : fast++; if (slow + fast > 40) { if (slow > 24 && dpr > 1) { dpr = max(1, dpr * .72); size(); } slow = fast = 0; } }
@@ -458,9 +529,9 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     busy = true; const s = 2.6 / W; tgt.yaw = clamp(tgt.yaw + dx * s, -2.6, 2.6); cur.yaw = mix(cur.yaw, tgt.yaw, .6); vyaw = dx * s * .35;
     tgt.pitch = clamp(tgt.pitch + dy * s * (down.mouse ? 1 : .8), -.95, 1.15); kick();
   }, { passive: true });
-  const up = e => { if (!down) return; const d = down; down = null; busy = false; if (e.type === "pointerup" && d.moved < 9) { const t = pickAt(e.clientX, e.clientY, d.mouse ? 10 : 22); if (t) { select(t.num); onPick(t.num); } } kick(); };
+  const up = e => { if (!down) return; const d = down; down = null; busy = false; if (e.type === "pointerup" && d.moved < 9 && !care) { const t = pickAt(e.clientX, e.clientY, d.mouse ? 10 : 22); if (t) { select(t.num); onPick(t.num); } } kick(); };
   addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  canvas.addEventListener("pointermove", e => { if (down || e.pointerType !== "mouse") return; const t = pickAt(e.clientX, e.clientY, 0) || null; if (t !== hov) { hov = t; canvas.style.cursor = t ? "pointer" : "grab"; onHover(t && t.num); kick(); } });
+  canvas.addEventListener("pointermove", e => { if (down || care || e.pointerType !== "mouse") return; const t = pickAt(e.clientX, e.clientY, 0) || null; if (t !== hov) { hov = t; canvas.style.cursor = t ? "pointer" : "grab"; onHover(t && t.num); kick(); } });
   canvas.addEventListener("pointerleave", () => { if (hov) { hov = null; onHover(null); kick(); } });
 
   function aim(t) { // الكاميرا تلف وتقرب من السن
@@ -475,6 +546,11 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     inset(px) { tgt.oy = px / Hh; kick(); }, // ارتفاع كارت فوق أسفل الفك: نرفع المشهد حتى تبقى السن ظاهرة
     hover(num) { hov = teeth.find(t => t.num === num) || null; kick(); },
     stats: () => ({ ready: tReady, first: tFirst, dpr, W, Hh, visible, clock }), cur, tgt,
+    // مشاهد العلاج: play من البداية، أو seek لموضع محدد من 0 إلى 1
+    treat(k) { tx = scenes?.[k] || null; tp = calm ? 1 : 0; play = !calm && !!tx; vyaw = 0; Object.assign(tgt, HOME, tx?.cam); onProgress(tp); dirty = true; kick(); return !!tx; },
+    seek(p) { play = false; tp = clamp(p); dirty = true; kick(); },
+    snap() { Object.assign(cur, tgt); draw(); }, // رسم فوري بدون حركة
+    scenes,
     destroy() { dead = true; }
   };
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; onLost(); });
