@@ -208,14 +208,23 @@ const CARE_TOOTH = `
   if(uFx==16){if(vO.z<uFp.z||vO.y<uFp.y)discard;alb=mix(alb,vec3(.945,.93,.895),.8);if(bk>.5)alb=vec3(.86,.85,.82);}
   if(uFx==17){float a=1.-smoothstep(.40,.56,uT),w=exp(-pow((fract(uT*4.6)*1.9-.45-h)*4.,2.));alb=mix(alb,vec3(.58,.82,1.),a*.75);em+=vec3(.16,.58,1.)*a*(w*1.15+.12);float y=mix(-.2,1.3,smoothstep(.44,.84,uT)),g=exp(-pow((y-h)*6.,2.))*step(.44,uT)*step(uT,.86),q=smoothstep(.04,-.04,h-y)*step(.44,uT);alb=mix(alb,vec3(.93,.91,.87),q*.45);em+=vec3(1.,.93,.75)*g*.5;gl*=1.+q*.35;}
   if(uFx==18){if(vO.y<uFp.y)discard;alb=mix(alb,vec3(.945,.94,.915),.72);}
-  if(uFx==19){if(vO.y<uFp.y)discard;if(bk>.5){alb=vec3(.80,.76,.70);gl=.2;}}`;
+  if(uFx==19){if(vO.y<uFp.y)discard;if(bk>.5){alb=vec3(.80,.76,.70);gl=.2;}}
+  if(uFx==20){float y=vO.y,x=vO.x,ax=abs(x),f=clamp((1.-y)/10.,0.,1.),fr=smoothstep(-.3,.6,vO.z);if(y<max(uFp.y+.9*(ns(vO*.8)-.5),uFp.x>1.5?mix(-.1,-2.9,smoothstep(.5,3.2,ax)):-99.))discard;
+   float ca=y<1.?abs(ax-2.6-2.2*sin(2.356*pow(f,.9)))-mix(.66,.24,f):9.;vec2 q=abs(vec2(x,y-1.5-.09*x*x))-vec2(2.5,.55);float pu=smoothstep(.24,-.2,min(ca,length(max(q,0.))+min(max(q.x,q.y),0.)-.75))*fr*smoothstep(-8.7,-7.6,y);
+   alb=mix(mix(alb,vec3(.86,.74,.57),.7),mix(alb,vec3(.945,.935,.905),.78),smoothstep(-.6,1.,y));alb=mix(alb,vec3(.80,.27,.24),pu*mix(.55,.20+.5*uT,smoothstep(-1.,.5,y)));
+   float lo=mix(6.3,4.5,uAx.x),r=mix(1.5,2.6,uAx.x)*mix(1.,.66,smoothstep(lo,8.2,y)),d=length(vec2(x-.7,min(y-lo,0.)))/r+.62*(ns(vO*.95+3.)-.5)+.2*(ns(vO*2.6)-.5),c=smoothstep(1.,.86,d)*fr,fi=smoothstep(.35,-.35,y-mix(lo-r-.5,9.6,uAx.z));
+   vec3 ho=mix(mix(vec3(.045,.022,.013),vec3(.34,.19,.085),smoothstep(.35,.95,d)),mix(vec3(.62,.42,.22),vec3(.88,.72,.50),smoothstep(.1,.95,d)),uAx.y);
+   alb*=1.-.28*(1.-uAx.y)*smoothstep(1.4,1.,d)*(1.-c)*fr;alb=mix(alb,mix(ho,vec3(.95,.94,.915),fi*step(.001,uAx.z)),c);gl*=1.-c*(1.-fi)*.9;ao*=1.-.4*c*(1.-fi)*smoothstep(1.,.3,d);
+   em+=vec3(1.,.05,.03)*uT*pu*(.55+.2*sin(uAx.x*40.));em+=vec3(1.,.09,.05)*uT*fr*.26*smoothstep(4.,-5.,y);if(bk>.5){alb=vec3(.74,.46,.38);gl=.2;}}
+  if(uFx==21){if(vO.y<uFp.y+.5*(ns(vO*.8)-.5))discard;alb=mix(alb,mix(vec3(.87,.75,.57),vec3(.93,.90,.84),smoothstep(-.4,1.2,vO.y)),.75*max(uK,smoothstep(.8,-.4,vO.y)));if(bk>.5){alb=vec3(.74,.42,.36);gl=.2;}em+=vec3(1.,.10,.06)*uT*(.07+.35*pow(1.-max(dot(n,v),0.),2.));}`;
 const CARE_GUM = `
   if(uFx==8){vec2 q=vO.xz-uFp.xz;float s=dot(q,vec2(uAx.z,-uAx.x)),t=dot(q,uAx.xz),e=length(vec2(s/uSz.x,(vO.y-uFp.y+uSz.z)/uSz.y));e=pow(pow(abs(s/uSz.x),3.)+pow(abs((vO.y-uFp.y+uSz.z)/uSz.y),3.),1./3.);if(t>-.2&&e<uK)discard;alb=mix(alb,alb*vec3(.80,.62,.62),smoothstep(uK+.09,uK,e)*step(-.2,t)*uK);}
   if(uFx==9){float w=smoothstep(-1.2,1.2,vW.x-uT);alb=mix(alb,vec3(.62,.05,.06),uK*w*smoothstep(.60,.92,h)*.75);gl*=1.+w*.5;}`;
 const CARE_BONE = `
   float d=vX.x,a=ns(vO*1.55),b=ns(vO*3.4+5.),po=smoothstep(.50,.34,a*.6+b*.4);
   alb=mix(vec3(.93,.80,.60),vec3(.62,.40,.24),po*.85);alb=mix(vec3(.95,.87,.72),alb,smoothstep(3.1,4.2,d+.7*a));alb=mix(vec3(.80,.30,.28),alb,smoothstep(1.9,2.3,d+.35*b));
-  wrap=vec3(.45,.35,.28);gl=.12;ao=mix(.92,.70,po);sh=1.;`;
+  wrap=vec3(.45,.35,.28);gl=.12;ao=mix(.92,.70,po);sh=1.;
+  if(uFx==20){vec3 q=(vO-uFp)/uSz.xyx;float e=length(q)+.05*(a-.5),w=(e-1.09)/.07;alb=mix(alb,vec3(.97,.90,.78),.75*uK*exp(-w*w));alb=mix(alb,vec3(.70,.33,.30)*(.8+.3*b),smoothstep(1.03,.93,e)*uK);em+=vec3(1.,.06,.03)*uT*.8*exp(-pow(max(e-.9,0.)/.45,2.));}`;
 const CARE_GLASS = `
  {if(vO.y<.7)discard;if(dot(n,v)<0.)n=-n;float f=pow(1.-max(dot(n,v),0.),2.);vec3 e=env(reflect(-v,n),.03);vec3 c=e*(.16+.6*f)+vec3(.55,.85,1.)*(.55+.6*f);float a=clamp(.13+.6*f+.10*dot(e,vec3(.33)),0.,.9)*uK;o=vec4(tone(c)*a,a);return;}`;
 const VS = `#version 300 es

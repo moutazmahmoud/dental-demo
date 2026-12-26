@@ -1,6 +1,7 @@
 /* العلاجات على الفك ثلاثي الأبعاد: كل علاج مشهد يعتمد على رقم واحد p من 0 (قبل) إلى 1 (بعد)،
    فيمكن تشغيله أو سحبه للأمام والخلف. المفاتيح هي نفس أيقونات الخدمات في clinics.js.
-   steps: [بداية المرحلة، النص]. شرح مبسط لأي مريض، من غير مدد أو عدد جلسات. */
+   steps: [بداية المرحلة، النص]. شرح مبسط لأي مريض، من غير مدد أو عدد جلسات.
+   كل مشهد لازم يوضح مشكلة وعلاجها ونتيجته، ومايكونش مجرد حركة. */
 const { sin, cos, max, min, pow, sqrt, hypot, atan2, PI } = Math;
 
 export default function care({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt, ms, rx, ry, mp, jawMat, gumMesh }) {
@@ -32,8 +33,16 @@ export default function care({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt,
     return gpu(gridMesh(14, 30, (r, c) => { const P = A.point(a.s - 10 + 20 * c / 29), y = top - 10.6 * r / 13; return [P.x * t.side, y, P.z, top - y, 0]; }));
   })();
 
-  const babyGum = {}; // لثة الطفل ملساء قبل ظهور الأسنان
-  const smooth = j => babyGum[j] ||= gpu({ ...gumMesh(M[j].arch, j === "up", .1), ao: new Uint8Array(M[j].gum.ao.length).fill(236) });
+  const kidGum = lazy(() => { // لثة طفل: أقل بروزًا بين الأسنان، وملساء خلف الضرس الدائم الأول حيث لم تظهر الأضراس بعد
+    const { arch, gum } = M.low, cols = gum.ao.length / 260, E = arch.end + 3.4, T6 = arch.teeth[5], end = T6.s + T6.w / 2;
+    return gpu({ ...gumMesh(arch, false, .8), ao: gum.ao.map((v, i) => mix(v, 236, ss(end - 1, end + 2, Math.abs(-E + 2 * E * Math.floor(i / cols) / 259)))) });
+  });
+  const curve = f => 2.6 + 2.2 * sin(2.356 * pow(f, .9)); // جذرا الضرس اللبني يتباعدان حول السن الدائم (نفس المعادلة في jaw3d.js، خامة 20)
+  const milkRoots = lazy(() => {
+    const one = q => gridMesh(26, 28, (r, c) => { const f = r / 25, a = c / 28 * 2 * PI, k = sqrt(max(0, 1 - pow(f, 3))) + .01; return [q * curve(f) + cos(a) * (2.15 - 1.3 * pow(f, .8)) * k, 1 - 10 * f, sin(a) * (4.3 - 2.7 * pow(f, .7)) * k - .1, -.35, 0]; }, { wrapU: true });
+    const [m, n] = [one(-1), one(1)], j = (k, C) => { const o = new C(m[k].length + n[k].length); o.set(m[k]); o.set(k === "idx" ? n[k].map(i => i + m.pos.length / 3) : n[k], m[k].length); return o; };
+    return gpu({ pos: j("pos", Float32Array), nor: j("nor", Float32Array), aux: j("aux", Float32Array), ao: j("ao", Uint8Array), idx: j("idx", Uint32Array) });
+  });
 
   // سلك التقويم: أنبوبة تُحسب من مواضع الأقواس مع كل حركة
   const RING = 8, SUB = 7, wires = {};
@@ -164,16 +173,35 @@ export default function care({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt,
       steps: [[0, "البارد يصل إلى عصب السن"], [.42, "علاج الجزء الحساس من السن"], [.9, "حماية من الساخن والبارد"]],
       scene(p, o) { for (const n of [43, 44, 45]) o.tooth(n, { fx: 17, k: 1, t: p }); }
     },
-    kid: {
-      dur: 6, cam: smile({ zoom: 1.34, open: .2, pitch: .05, yaw: -.24, pz: 8 }),
-      steps: [[0, "أول سنّين لطفلك"], [.08, "تظهر الأسنان اللبنية بالتدريج"], [.94, "عشرون سنًا لبنيًا تحتاج إلى رعاية"]],
+    kid: { // لماذا يُعالج السن اللبني: تحته السن الدائم، وهو يحفظ مكانه حتى يسقط في وقته
+      dur: 10, cam: close(45, { pitch: .2, zoom: 2.45, down: 5 }),
+      steps: [[0, "تسوس في سن لبني، وتحته السن الدائم"], [.13, "إهماله قد يضر السن الدائم"], [.36, "تنظيف التسوس ووضع الحشو"], [.59, "السن اللبني يحفظ المكان مع نمو طفلك"], [.78, "يسقط في وقته ليظهر السن الدائم"], [.95, "السن الدائم في مكانه"]],
       scene(p, o) {
-        for (const j of ["up", "low"]) o.gum(j, { mesh: smooth(j) });
-        const ORDER = { low: [0, 3, 6, 4, 8], up: [1, 2, 7, 5, 9] };
-        for (const t of teeth) {
-          if (t.i > 4) { o.tooth(t.num, { hide: 1 }); continue; }
-          const e = t.jaw === "low" && !t.i ? 1 : bounce((p - .06 - ORDER[t.jaw][t.i] * .075) / .17), s = t.i > 2 ? .92 : .86;
-          if (e <= 0) o.tooth(t.num, { hide: 1 }); else o.tooth(t.num, { m: mul(mt(0, -t.s.h * .62 * (1 - e), 0), ms(s * mix(.8, 1, e), .82 * mix(.45, 1, e), s * mix(.8, 1, e))), fx: 18, k: 1, fp: [0, -1.6, 0] });
+        const t = T(45), mol = T(46), base = [t.mat[12], t.mat[13], t.mat[14]];
+        const grow = ss(.12, .30, p), clean = ss(.37, .47, p), put = ss(.49, .58, p), red = grow * (1 - ss(.37, .45, p));
+        o.gum("low", { mesh: kidGum(), fx: 8, k: 1 - ss(.78, .94, p), fp: base, ax: outward(t), sz: [7.6, 5.5, 4.7, 0] });
+        for (const n of [37, 38, 47, 48]) o.tooth(n, { hide: 1 });
+        o.tooth(46, { fx: 19, fp: [0, .3, 0] });
+
+        // الناب والضاحك الأول يتبدلان أولًا كما يحدث في الفم، على الجهتين
+        const MILK = { 3: [0, .8, .82, .84], 4: [mol, .56, .84, .66] };
+        for (const [n, at] of [[43, .59], [33, .6], [44, .665], [34, .675]]) {
+          const k = T(n), [g, x, y, z] = MILK[n % 10], up = clamp((p - at) / .10), e = bounce((p - at - .035) / .10);
+          if (up < 1) o.add((g || k).g, "low", mul(k.mat, mul(mt(0, 25 * up * up, 4 * up), mul(rx(.6 * up), ms(x, y, z)))), 0, { on: g || k, fx: 18, k: 1, fp: [0, .3, 0] });
+          const dy = k.s.h * 1.05 * (1 - e); o.tooth(n, e > 0 ? { m: mt(0, -dy, 0), fx: 19, fp: [0, dy + .3, 0] } : { hide: 1 });
+        }
+
+        // السن الدائم داخل العظم: تاج فقط، ثم يتكوّن الجذر وهو يصعد
+        const r1 = ss(.58, .80, p), r2 = ss(.80, .94, p), sc = mix(.7, 1, ss(.6, .92, p)), y = mix(mix(-9, -5.6, r1), 0, r2), cut = max(-9.6, min(-.5, mix(-.5, -9.6, ss(.62, .96, p)), 9), (-9.9 - y) / sc);
+        const G = mul(t.mat, mul(mt(0, y, 0), ms(sc, sc, sc))), u = { fx: 21, k: 1 - .5 * r2, t: red, fp: [0, cut, 0], flat: 1 };
+        o.add(plate(t), "low", null, 4, { fx: 20, k: 1 - r2, t: red, fp: [base[0], base[1] + y + 3.4 * sc, base[2]], sz: [3.6 * sc + 1.1, 4.4 * sc + 1.1, 0, 0], flat: 1 });
+        o.tooth(t.num, { ...u, m: mul(mt(0, y, 0), ms(sc, sc, sc)) }); if (cut < -5) o.add(root(), "low", G, 0, { ...u, on: t });
+
+        // الضرس اللبني: التسوس، ثم الحشو، ثم تذوب جذوره ويسقط
+        const off = clamp((p - .785) / .115);
+        if (off < 1) {
+          const m = mul(t.mat, mul(mt(-.35, 25 * off * off, 5 * off), mul(rx(.7 * off), ms(.715, .86, .8)))), v = { on: mol, fx: 20, k: 1, t: red, fp: [1, mix(-9.6, -1.3, ss(.60, .79, p)), 0], ax: [grow, clean, put], flat: 1, glint: ss(.56, .58, p) * (1 - ss(.58, .60, p)) * .7 };
+          o.add(mol.g, "low", m, 0, { ...v, fp: [2, v.fp[1], 0] }); o.add(milkRoots(), "low", m, 0, v);
         }
       }
     }
