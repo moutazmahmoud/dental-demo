@@ -87,7 +87,7 @@
     DEFAULTS.hours = ""; DEFAULTS.installments = "";
     DEFAULTS.services = [{ group: "الخدمات", items: CLINIC.services.map(([icon, name, desc], i) => ({ id: "s" + i, icon, name, desc, sessions: "", price: null, unit: "" })) }];
     if (CLINIC.rating) [DEFAULTS.rating, DEFAULTS.reviewCount] = CLINIC.rating;
-    if (CLINIC.shots) DEFAULTS.gallery = CLINIC.shots.map(([src, caption]) => ({ src, caption }));
+    if (CLINIC.shots) DEFAULTS.gallery = CLINIC.shots.map(([src, caption, w, h]) => ({ src, caption, w, h }));
     document.documentElement.classList.add("real", "s-" + (CLINIC.style || "deep"));
     const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m);
   }
@@ -97,6 +97,7 @@
   const KEY = PREFIX + "-content-v1", STATS = PREFIX + "-stats-v1";
   const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   const saved = read(KEY);
+  if (REAL && saved && (saved.gallery || []).some(g => g.sample)) delete saved.gallery; // نسخة محفوظة قبل إضافة صور العيادة
   const site = Object.assign({}, DEFAULTS, saved || {});
 
   window.CLINIC = CLINIC;
@@ -138,11 +139,13 @@
     const st = document.createElement("style");
     // الصفحة مخفية حتى تنتهي applyClinic، حتى لا يظهر اسم لُجين لحظة التحميل
     st.textContent = "html:not(.clinic-ready) body{visibility:hidden}" + (hex ? `:root{
---deep:light-dark(${REAL && CLINIC.style === "luxe" ? tone(.23, .025) : tone(.32, .08)},${tone(.22, .05)});--deep2:light-dark(${tone(.4, .09)},${tone(.3, .07)});
+--deep:light-dark(${tone(.32, .08)},${tone(.22, .05)});--deep2:light-dark(${tone(.4, .09)},${tone(.3, .07)});
 --mint:light-dark(${tone(.94, .03)},${tone(.31, .05)});--blue:light-dark(${tone(.47)},${tone(.76, .14)});--blueink:light-dark(#fff,${tone(.2, .05)});
 --blue2:light-dark(${tone(.94, .04)},${tone(.3, .07)});--chart:${tone(.52)};
 --glow:${tone(.48, .1)};--glow2:${tone(.38, .08)};--ph1:${tone(.49, .1)};--ph2:${tone(.32, .08)};--ph3:${tone(.25, .06)};
---bar:${tone(.22, .05)};--footbg:${tone(.24, .05)};--on1:${tone(.6)};--on2:${tone(.47)}${REAL ? `;--bg:light-dark(${tone(.975, .006)},${tone(.17, .018)});--paper:light-dark(#fff,${tone(.225, .022)});--ink:light-dark(${tone(.27, .035)},${tone(.94, .01)});--soft:light-dark(${tone(.5, .03)},${tone(.76, .025)});--line:light-dark(${tone(.91, .015)},${tone(.34, .03)})` : ""}}` : "");
+--bar:${tone(.22, .05)};--footbg:${tone(.24, .05)};--on1:${tone(.6)};--on2:${tone(.47)}${REAL ? `;--bg:light-dark(${tone(.975, .006)},${tone(.17, .018)});--paper:light-dark(#fff,${tone(.225, .022)});--ink:light-dark(${tone(.27, .035)},${tone(.94, .01)});--soft:light-dark(${tone(.5, .03)},${tone(.76, .025)});--line:light-dark(${tone(.91, .015)},${tone(.34, .03)})` : ""}}` : "")
+      // العيادات الحقيقية فاتحة دائمًا: وضع الجهاز الغامق كان يصبغ الصفحة كلها بدرجة غامقة من لون العيادة
+      + (REAL ? "html.real{color-scheme:light!important}" + `:root{--gold:${CLINIC.style === "luxe" || !hex ? "#ecc974" : tone(.86, .07)}}` : "");
     document.head.append(st);
   }
 
@@ -169,10 +172,10 @@
         kick: c.facts[0].join(" "), lede: c.intro,
         services: "اختر العلاج وشاهد خطواته على الفك.",
         servicesTitle: c.servicesTitle || "الخدمات", servicesNav: "العلاجات", servicesNote: "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.",
-        gallery: "تعرّف على المكان قبل أن تزورنا.",
+        gallery: "",
         reviews: "",
         book: "اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة.",
-        base: "تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من صفحة المركز على فيسبوك وخرائط جوجل."
+        base: `تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
       const f = document.getElementById("facts");
@@ -181,9 +184,9 @@
         const main = [c.city, c.address || "", c.phone];
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
         document.querySelector(".book .side").append(f.querySelector(".brs"));
-        // ترتيب واحد لكل العيادات: من نحن، العلاجات، الحالات والصور، المراجعات، ثم الحجز ومعه العنوان والخريطة
+        // ترتيب واحد لكل العيادات: الصور، من نحن، العلاجات، الحالات، المراجعات، ثم الحجز ومعه العنوان والخريطة
         const end = document.getElementById("book");
-        ["facts", "services", "results", "gallery", "reviews"].forEach(id => end.before(document.getElementById(id)));
+        ["gallery", "facts", "services", "results", "reviews"].forEach(id => end.before(document.getElementById(id)));
         all('a[href="#where"]').forEach(a => { a.href = "#book"; });
         // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
         const real = {
