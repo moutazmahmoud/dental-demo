@@ -35,6 +35,7 @@ p{margin:0}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script src="clinics.js"></script>
+<script src="en.js"></script>
 <script src="content.js"></script>
 </head>
 <body>
@@ -56,9 +57,10 @@ p{margin:0}a{color:inherit}
 .top nav a:hover{color:var(--ink)}
 .top .btn{min-height:46px;padding:0 20px}
 .top .hcall{color:var(--ink)}
+.top .lang{flex:none;line-height:44px;padding:0 6px;color:var(--ink);font-weight:600;font-size:15px;text-underline-offset:6px;white-space:nowrap}.top .lang+.hcall{margin-inline-start:0;flex:none}@media(max-width:560px){.top .wrap:has(.lang){gap:12px}.top .lang{padding:0 4px}.top .lang span{display:none}}
 .util .ucall{display:inline-flex;gap:8px;align-items:center;color:#fff;text-decoration:none;font-weight:600;direction:ltr}
 .util .ucall svg{width:15px;height:15px;color:var(--gold)}
-@media(max-width:940px){.top nav{display:none}.top .hcall{margin-inline-start:auto}}
+@media(max-width:940px){.top nav{display:none}.top :is(.hcall,.lang){margin-inline-start:auto}}
 @media(max-width:560px){.util .hide{display:none}.brand small{display:none}.top .btn{padding:0 14px;font-size:14px}.top .hcall span{display:none}.top .hcall{width:46px;padding:0}.top .btn.wa{display:none}.brand b{white-space:nowrap}.brand.long b{font-size:16px;white-space:normal}.util .ucall{display:none}}
 </style>
 <style>
@@ -324,6 +326,12 @@ html.real .advice .btn{width:100%}html.real .advice .fee:empty{display:none}
   .jview{position:absolute;inset-inline:0;bottom:0;justify-content:center}
 }
 @media(max-width:640px){html.real .hero h1,html.s-luxe.real .hero h1{font-size:28px}html.real .hero .lede{font-size:16.5px;line-height:1.75}html.real .panel{padding:14px 16px 16px}html.real .panel .q{font-size:17px}html.real .hero .acts .btn{width:100%}}
+/* النسخة الإنجليزي (en.js): الفك على اليمين، فالإضاءة والأسهم والشريط في الاتجاه الآخر */
+[dir=ltr] .hero::before{background:radial-gradient(60% 80% at 85% 30%,var(--glow) 0,transparent 60%),radial-gradient(40% 50% at 0% 100%,var(--glow2) 0,transparent 70%)}
+[dir=ltr] .hero::after{-webkit-mask-image:linear-gradient(270deg,#000,transparent 55%);mask-image:linear-gradient(270deg,#000,transparent 55%)}
+[dir=ltr] .jview button{white-space:nowrap}@media(max-width:560px){[dir=ltr] .demobar .wrap{flex-wrap:nowrap;gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}[dir=ltr] .demobar a{padding-inline:10px}[dir=ltr] .hero .kick{gap:6px}[dir=ltr] .hero .kick b{font-size:14px}[dir=ltr] .hero .kick .stars svg{width:14px;height:14px}}[dir=ltr] .cbar input{--t:linear-gradient(to right,#fff calc(var(--p,0)*100%),#ffffff40 0) center/100% 4px no-repeat}
+[dir=ltr] .ci button::after{border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}[dir=ltr] .ci.on button::after{transform:rotate(45deg) translate(-2px,-2px)}
+@media(min-width:941px){html[dir=ltr].real .services::before{background:radial-gradient(46% 62% at 73% 56%,var(--glow),transparent 72%)}}
 /* وش الدكتور ومواعيد العمل جنب زر الحجز (clinics.js: face و hours) */
 .hf{flex:1 1 236px;display:flex;align-items:center;gap:14px}
 .hf figure{flex:none;display:flex;margin:0}
@@ -909,7 +917,7 @@ document.addEventListener("click", e => {
 }, true);
 const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
 document.querySelectorAll("a.wa").forEach(a => { a.href = wa(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
-const ar = n => n.toLocaleString("ar-EG");
+const ar = n => fmt(n);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------- أيقونات ---------- */
@@ -940,9 +948,9 @@ if (REAL) {
   const names = docs.length && !cards ? `<ul class="whd">${docs.map(([n, r]) => `<li><b>${esc(n)}</b>${r ? `<span>${esc(r)}</span>` : ""}</li>`).join("")}</ul>` : "";
   const wide = pic && pic[0] / pic[1] >= 1.9; // غلاف عريض: بعرض القسم فوق الكلام
   meet.classList.toggle("pic", !!pic && !wide); meet.classList.toggle("wide", !!wide);
-  meet.innerHTML = `<div><h2>${esc(a ? a.lead : "أهلًا بك في " + c.name)}</h2>${a ? `<p class="whx">${esc(a.text)}</p>` : ""}${names}${pic && !wide && a ? points() : ""}${c.fb ? `<a class="fsrc" href="${esc(c.fb)}" target="_blank" rel="noopener">تابعنا على فيسبوك</a>` : ""}</div>`
-    + (pic ? `<figure class="hpic"><img src="${esc(c.photo)}" width="${c.photoSize[0]}" height="${c.photoSize[1]}" decoding="async" alt="${esc(solo ? solo[0] : (c.doctors.length > 1 ? "فريق " : "") + c.name)}">${solo ? `<figcaption><b>${esc(solo[0])}</b><span>${esc(solo[1] || "")}</span></figcaption>` : ""}</figure>` : "") + (a && (!pic || wide) ? points() : "")
-    + (cards ? `<div class="drs"><h3>أطباؤنا</h3><ul>${docs.map(([n, r, p, img]) => `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}<b>${esc(n)}</b>${r ? `<span>${esc(r)}</span>` : ""}${p ? `<p>${esc(p)}</p>` : ""}</li>`).join("")}</ul></div>` : "");
+  meet.innerHTML = `<div><h2>${esc(a ? a.lead : T("أهلًا بك في {0}", c.name))}</h2>${a ? `<p class="whx">${esc(a.text)}</p>` : ""}${names}${pic && !wide && a ? points() : ""}${c.fb ? `<a class="fsrc" href="${esc(c.fb)}" target="_blank" rel="noopener">${T("تابعنا على فيسبوك")}</a>` : ""}</div>`
+    + (pic ? `<figure class="hpic"><img src="${esc(c.photo)}" width="${c.photoSize[0]}" height="${c.photoSize[1]}" decoding="async" alt="${esc(solo ? solo[0] : c.doctors.length > 1 ? T("فريق {0}", c.name) : c.name)}">${solo ? `<figcaption><b>${esc(solo[0])}</b><span>${esc(solo[1] || "")}</span></figcaption>` : ""}</figure>` : "") + (a && (!pic || wide) ? points() : "")
+    + (cards ? `<div class="drs"><h3>${T("أطباؤنا")}</h3><ul>${docs.map(([n, r, p, img]) => `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}<b>${esc(n)}</b>${r ? `<span>${esc(r)}</span>` : ""}${p ? `<p>${esc(p)}</p>` : ""}</li>`).join("")}</ul></div>` : "");
   function points() { return `<ul class="whp">${a.points.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ul>`; }
   // الشريط السفلي يظهر بعد الهيرو فقط، حتى لا يتكرر زر الحجز في الشاشة نفسها
   const root = document.documentElement.classList;
@@ -950,7 +958,7 @@ if (REAL) {
   new IntersectionObserver(([e]) => root.toggle("in-hero", e.isIntersecting), { rootMargin: "-120px 0px 0px" }).observe(document.querySelector(".hero"));
 }
 /* ---------- الخدمات ---------- */
-const groups = SITE.services.map(g => [g.group, g.items.map(it => [it.icon, it.name, it.desc, it.sessions, it.price ? fmt(it.price) : "بعد الكشف", it.unit])]);
+const groups = SITE.services.map(g => [g.group, g.items.map(it => [it.icon, it.name, it.desc, it.sessions, it.price ? fmt(it.price) : "بعد الكشف", it.unit, it.ar || it.name])]);
 const tabs = document.getElementById("tabs"), menu = document.getElementById("menu");
 tabs.innerHTML = groups.map((g, i) => `<button role="tab" id="tab${i}" aria-selected="${i === 0}">${g[0]}</button>`).join("");
 const showGroup = i => {
@@ -969,13 +977,13 @@ if (!REAL) showGroup(0);
 else { // العلاجات: قائمة، والفك بجانبها يعرض خطوات العلاج المختار
   const list = groups.flatMap(g => g[1]);
   menu.removeAttribute("role");
-  menu.innerHTML = `<div class="cl">${list.map(([, n, w, , p, u], i) => `<div class="ci"><h3><button type="button" id="ci${i}" aria-expanded="false" aria-controls="cb${i}">${esc(n)}</button></h3><div class="cb" id="cb${i}" role="region" aria-labelledby="ci${i}"><div><p>${esc(w)}</p>${p === "بعد الكشف" ? "" : `<p class="pr">${p} جنيه${u ? "، " + esc(u) : ""}</p>`}<div class="ac"><a class="btn" href="#book" data-svc="${esc(n)}">احجز كشفًا</a><a href="${wa(`السلام عليكم، أرغب في الاستفسار عن ${n} في ${CLINIC.name}.`)}" target="_blank" rel="noopener">اسألنا على واتساب</a></div></div></div></div>`).join("")}</div>
-    <div class="cst"><canvas aria-hidden="true"></canvas><p class="ccap" aria-live="polite"></p><div class="cbar"><button type="button" aria-label="إعادة العرض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button><span>قبل</span><input type="range" min="0" max="100" value="0" step="any" aria-label="خطوات العلاج، من قبل إلى بعد"><span>بعد</span></div></div>`;
+  menu.innerHTML = `<div class="cl">${list.map(([, n, w, , p, u, v], i) => `<div class="ci"><h3><button type="button" id="ci${i}" aria-expanded="false" aria-controls="cb${i}">${esc(n)}</button></h3><div class="cb" id="cb${i}" role="region" aria-labelledby="ci${i}"><div><p>${esc(w)}</p>${p === "بعد الكشف" ? "" : `<p class="pr">${T("{0} جنيه", p)}${u ? "، " + esc(u) : ""}</p>`}<div class="ac"><a class="btn" href="#book" data-svc="${esc(v)}">${T("احجز كشفًا")}</a><a href="${wa(T("السلام عليكم، أرغب في الاستفسار عن {0} في {1}.", n[0].toLowerCase() + n.slice(1), CLINIC.name))}" target="_blank" rel="noopener">${T("اسألنا على واتساب")}</a></div></div></div></div>`).join("")}</div>
+    <div class="cst"><canvas aria-hidden="true"></canvas><p class="ccap" aria-live="polite"></p><div class="cbar"><button type="button" aria-label="${T("إعادة العرض")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button><span>${T("قبل")}</span><input type="range" min="0" max="100" value="0" step="any" aria-label="${T("خطوات العلاج، من قبل إلى بعد")}"><span>${T("بعد")}</span></div></div>`;
   const items = [...menu.querySelectorAll(".ci")], box = menu.querySelector(".cst"), cap = box.querySelector(".ccap"), range = box.querySelector("input");
   let care = null, seen = false, now = 0;
   const progress = p => {
     range.value = p * 100; range.style.setProperty("--p", p);
-    const t = care?.scenes[list[now][0]]?.steps.filter(s => s[0] <= p + .001).pop()?.[1] || "";
+    const t = T(care?.scenes[list[now][0]]?.steps.filter(s => s[0] <= p + .001).pop()?.[1] || "");
     if (cap.textContent !== t) { cap.textContent = t; range.setAttribute("aria-valuetext", t); }
   };
   const run = () => { if (care && seen) box.classList.toggle("none", !care.treat(list[now][0])); };
@@ -1025,25 +1033,26 @@ document.getElementById("docs").innerHTML = docs.map(([m, n, r, p]) => `<article
 const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 // مواعيد العيادة الحقيقية بتوقيت القاهرة: سطر «مفتوح حتى» في الهيرو، والأسبوع كامل في الحجز
 const wk = REAL && CLINIC.hours ? DAYS.map((_, d) => CLINIC.hours.find(h => h[0].includes(d))) : null;
-const clock = h => { const m = Math.round(h % 1 * 60), n = Math.floor(h) % 12 || 12; return h === 24 ? "منتصف الليل" : ar(n) + (m ? ":" + ar(m).padStart(2, "٠") : "") + (h < 12 ? " صباحًا" : h < 15 ? " ظهرًا" : h < 17 ? " عصرًا" : " مساءً"); };
+const clock = h => { if (LANG === "en") return h === 24 ? "midnight" : (Math.floor(h) % 12 || 12) + (h % 1 ? ":" + Math.round(h % 1 * 60) : "") + (h < 12 ? " AM" : " PM"); const m = Math.round(h % 1 * 60), n = Math.floor(h) % 12 || 12; return h === 24 ? "منتصف الليل" : ar(n) + (m ? ":" + ar(m).padStart(2, "٠") : "") + (h < 12 ? " صباحًا" : h < 15 ? " ظهرًا" : h < 17 ? " عصرًا" : " مساءً"); };
 function cairo() {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
   return [["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), +p.hour + p.minute / 60];
 }
 function openNow() {
   const [d, h] = cairo(), t = wk[d];
-  if (t && h >= t[1] && h < t[2]) return [true, `مفتوح حتى ${clock(t[2])}`];
-  if (t && h < t[1]) return [false, `نفتح اليوم ${clock(t[1])}`];
+  if (t && h >= t[1] && h < t[2]) return [true, T("مفتوح حتى {0}", clock(t[2]))];
+  if (t && h < t[1]) return [false, T("نفتح اليوم {0}", clock(t[1]))];
   let i = 1; while (!wk[(d + i) % 7]) i++;
-  return [false, `نفتح ${i === 1 ? "غدًا" : DAYS[(d + i) % 7]} ${clock(wk[(d + i) % 7][1])}`];
+  const at = clock(wk[(d + i) % 7][1]);
+  return [false, i === 1 ? T("نفتح غدًا {0}", at) : T("نفتح {0} {1}", T(DAYS[(d + i) % 7]), at)];
 }
 if (REAL && (CLINIC.face || wk)) {
   const [src, who] = CLINIC.face || [], imgs = [].concat(src || []), doc = CLINIC.doctors[who], hf = document.createElement("div");
   // اسم العيادة فيه اسم الطبيب: نكتب تخصصه بس، من غير تكرار الاسم
-  const same = doc && doc[1] && CLINIC.name.includes(doc[0].replace(/^\S*د\.\s*/, "").split(" ").slice(0, 2).join(" "));
+  const same = doc && doc[1] && CLINIC.name.includes(doc[0].replace(/^(\S*د|Prof|Dr)\.\s*/, "").split(" ").slice(0, 2).join(" "));
   const text = !doc ? (who ? `<b>${esc(who)}</b>` : "") : same ? `<b>${esc(doc[1])}</b>` : `<b>${esc(doc[0])}</b>${doc[1] ? `<span>${esc(doc[1])}</span>` : ""}`;
   hf.className = "hf";
-  hf.innerHTML = (imgs.length ? `<figure>${imgs.map(u => `<img src="${esc(u)}" alt="${imgs.length > 1 ? "" : esc(doc ? doc[0] : "فريق " + CLINIC.name)}">`).join("")}</figure>` : "") + `<div${same ? ' class="same"' : ""}>${text}${wk ? "<p><i></i><span></span></p>" : ""}</div>`;
+  hf.innerHTML = (imgs.length ? `<figure>${imgs.map(u => `<img src="${esc(u)}" alt="${imgs.length > 1 ? "" : esc(doc ? doc[0] : T("فريق {0}", CLINIC.name))}">`).join("")}</figure>` : "") + `<div${same ? ' class="same"' : ""}>${text}${wk ? "<p><i></i><span></span></p>" : ""}</div>`;
   const fig = hf.querySelector("figure"), p = hf.querySelector("p");
   if (imgs.length > 1) fig.className = "many"; else if (fig) hf.querySelector("img").onload = e => fig.classList.toggle("wide", e.target.naturalWidth > e.target.naturalHeight * 1.5);
   document.querySelector(".hero .acts").append(hf); document.documentElement.classList.add("has-hf");
@@ -1058,27 +1067,30 @@ if (wk) { // الأيام المتتالية بنفس المواعيد في سط
   const rows = [], now = cairo()[0];
   [6, 0, 1, 2, 3, 4, 5].forEach(d => { const h = wk[d], k = h ? `${h[1]}-${h[2]}` : "", l = rows.at(-1); l && l.k === k ? l.d.push(d) : rows.push({ k, h, d: [d] }); });
   const el = document.getElementById("hours"); el.classList.add("wk");
-  el.innerHTML = (CLINIC.hoursOf ? `<caption>مواعيد فرع ${esc(CLINIC.hoursOf)}</caption>` : "") + rows.map(({ h, d }) => `<tr${d.includes(now) ? ' class="today"' : ""}><td>${DAYS[d[0]]}${d.length > 1 ? (d.length > 2 ? " إلى " : " و") + DAYS[d.at(-1)] : ""}</td><td>${h ? `من ${clock(h[1])} حتى ${clock(h[2])}` : "مغلق"}</td></tr>`).join("");
+  el.innerHTML = (CLINIC.hoursOf ? `<caption>${T("مواعيد فرع {0}", esc(CLINIC.hoursOf))}</caption>` : "") + rows.map(({ h, d }) => `<tr${d.includes(now) ? ' class="today"' : ""}><td>${d.length > 1 ? T(d.length > 2 ? "{0} إلى {1}" : "{0} و{1}", T(DAYS[d[0]]), T(DAYS[d.at(-1)])) : T(DAYS[d[0]])}</td><td>${h ? T("من {0} حتى {1}", clock(h[1]), clock(h[2])) : T("مغلق")}</td></tr>`).join("");
 }
 // أيام الحجز: أيام فتح العيادة فقط
 const dayNames = ["أقرب موعد متاح", ...(wk ? [6, 0, 1, 2, 3, 4, 5].filter(d => wk[d]).map(d => DAYS[d]) : days.map(d => d[0]))];
-const svcNames = groups.flatMap(g => g[1].map(s => s[1]));
+const svcs = groups.flatMap(g => g[1].map(s => [s[6], s[1]])), svcNames = svcs.map(s => s[0]);
+// القيمة عربي دائمًا لأن لوحة التحكم تقرأها، والظاهر بلغة الصفحة
+const option = (v, label = T(v), on = "") => `<option value="${esc(v)}"${on}>${label}</option>`;
 // ما تستقبله العيادة ولم يظهر في قائمة علاجاتها (needs)
 const NEEDS = { ortho: ["تقويم الأسنان", /تقويم/], follow: ["متابعة تقويم", /متابعة/], implant: ["زراعة الأسنان", /زراعة/], cosmetic: ["تجميل الأسنان", /تجميل|تبييض|قشور|فينير|عدسات/], kids: ["أسنان طفلي", /أطفال/] };
 const extra = REAL ? (CLINIC.needs || ["ortho", "implant", "cosmetic", "kids"]).filter(k => NEEDS[k] && !svcNames.some(s => NEEDS[k][1].test(s))).map(k => NEEDS[k][0]) : [];
-document.getElementById("fService").innerHTML = [...(REAL ? ["كشف", "ألم في الأسنان"] : ["كشف شامل وأشعة رقمية"]), ...svcNames.filter(s => s !== "كشف شامل وأشعة رقمية"), ...extra, "غير متأكد، أحتاج استشارة"].map(s => `<option>${s}</option>`).join("");
-document.getElementById("fDay").innerHTML = dayNames.map(s => `<option>${s}</option>`).join("");
+document.getElementById("fService").innerHTML = [...(REAL ? ["كشف", "ألم في الأسنان"] : ["كشف شامل وأشعة رقمية"]).map(s => [s]), ...svcs.filter(s => s[0] !== "كشف شامل وأشعة رقمية"), ...extra.map(s => [s]), ["غير متأكد، أحتاج استشارة"]].map(s => option(...s)).join("");
+document.getElementById("fDay").innerHTML = dayNames.map(s => option(s)).join("");
 const form = document.getElementById("bookForm"), err = document.getElementById("formErr");
 form.addEventListener("submit", e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   const name = v("fName"), phone = v("fPhone").replace(/[^\d٠-٩+]/g, "");
-  if (!name) { err.textContent = "اكتب اسمك حتى نتمكن من تأكيد الموعد."; document.getElementById("fName").focus(); return; }
+  if (!name) { err.textContent = T("اكتب اسمك حتى نتمكن من تأكيد الموعد."); document.getElementById("fName").focus(); return; }
   if (!REAL && phone.length < 10) { err.textContent = "اكتب رقم هاتف صحيحًا من ١١ رقمًا."; document.getElementById("fPhone").focus(); return; }
   err.textContent = "";
   track("form");
   const note = v("fNote");
-  const msg = `السلام عليكم، أرغب في حجز موعد.\nالاسم: ${name}${REAL ? "" : `\nالهاتف: ${phone}`}\nالخدمة: ${v("fService")}\nاليوم المناسب: ${v("fDay")}` + (note ? `\nملاحظات: ${note}` : "");
+  const shown = id => document.getElementById(id).selectedOptions[0].text;
+  const msg = REAL ? T("السلام عليكم، أرغب في حجز موعد.\nالاسم: {0}\nالخدمة: {1}\nاليوم المناسب: {2}", name, shown("fService"), shown("fDay")) : `السلام عليكم، أرغب في حجز موعد.\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${v("fService")}\nاليوم المناسب: ${v("fDay")}` + (note ? `\nملاحظات: ${note}` : "");
   if (REAL) sent({ src: "form", name, service: v("fService"), day: v("fDay") });
   const a = document.createElement("a"); a.href = wa(msg); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
 });
@@ -1088,7 +1100,7 @@ form.addEventListener("submit", e => {
 function sent(r) {
   addRequest(r);
   document.querySelector(".sent")?.remove();
-  document.body.insertAdjacentHTML("beforeend", `<div class="sent" role="status"><span>ظهر الطلب في لوحة التحكم<small>لصاحب العيادة، في نسخة العرض فقط</small></span><a href="admin.html?c=${encodeURIComponent(CLINIC.slug)}#leads">شاهده</a><button type="button" aria-label="إغلاق">×</button></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="sent" role="status"><span>${T("ظهر الطلب في لوحة التحكم")}<small>${T("لصاحب العيادة، في نسخة العرض فقط")}</small></span><a href="admin.html?c=${encodeURIComponent(CLINIC.slug)}#leads">${T("شاهده")}</a><button type="button" aria-label="${T("إغلاق")}">×</button></div>`);
   document.querySelector(".sent button").addEventListener("click", e => e.target.parentElement.remove());
 }
 
@@ -1121,7 +1133,7 @@ function realGallery() {
   if (n > 3) opts.push([ids.slice(0, n >> 1), ids.slice(n >> 1)]);
   const off = rows => Math.abs(sum(rows.map(r => 1150 / sum(r.map(ratio)))) - (rows.length > 1 ? 700 : 400));
   const best = opts.sort((a, b) => off(a) - off(b))[0];
-  const fig = i => `<figure style="--a:${A[i].toFixed(3)}"><button type="button" data-i="${i}" aria-label="كبّر الصورة${G[i].caption ? ": " + esc(G[i].caption) : ""}"><img src="${esc(G[i].src)}" alt="${esc(G[i].caption || "صورة من " + CLINIC.name)}" decoding="async"></button><figcaption>${esc(G[i].caption || "")}</figcaption></figure>`;
+  const fig = i => `<figure style="--a:${A[i].toFixed(3)}"><button type="button" data-i="${i}" aria-label="${T("كبّر الصورة")}${G[i].caption ? ": " + esc(G[i].caption) : ""}"><img src="${esc(G[i].src)}" alt="${esc(G[i].caption || T("صورة من {0}", CLINIC.name))}" decoding="async"></button><figcaption>${esc(G[i].caption || "")}</figcaption></figure>`;
   galEl.innerHTML = best.map(r => `<div class="gr" style="--s:${sum(r.map(ratio)).toFixed(3)};--g:${r.length - 1}">${r.map(x => Array.isArray(x) ? `<div class="gc" style="--a:${ratio(x).toFixed(3)}">${x.map(fig).join("")}</div>` : fig(x)).join("")}</div>`).join("");
   galEl.classList.toggle("one", n === 1);
   document.documentElement.classList.add("gal-on");
@@ -1130,14 +1142,15 @@ function realGallery() {
   if (miss.length) Promise.all(miss.map(g => new Promise(ok => { const im = new Image(); im.onload = () => { g.w = im.naturalWidth; g.h = im.naturalHeight; ok(); }; im.onerror = () => { g.w = 1.4; g.h = 1; ok(); }; im.src = g.src; }))).then(realGallery);
   // المعاينة الكبيرة
   if (galEl.dataset.on) return; galEl.dataset.on = 1;
-  const d = document.createElement("dialog"); d.className = "pv"; d.setAttribute("aria-label", "معاينة الصور");
-  d.innerHTML = `<img alt=""><p><button type="button" data-d="-1" aria-label="الصورة السابقة">›</button><span></span><button type="button" data-d="1" aria-label="الصورة التالية">‹</button></p><button type="button" class="cx" aria-label="إغلاق">×</button>`;
+  const d = document.createElement("dialog"); d.className = "pv"; d.setAttribute("aria-label", T("معاينة الصور"));
+  const ltr = LANG === "en";
+  d.innerHTML = `<img alt=""><p><button type="button" data-d="-1" aria-label="${T("الصورة السابقة")}">${ltr ? "‹" : "›"}</button><span></span><button type="button" data-d="1" aria-label="${T("الصورة التالية")}">${ltr ? "›" : "‹"}</button></p><button type="button" class="cx" aria-label="${T("إغلاق")}">×</button>`;
   document.body.append(d);
-  let cur = 0; const show = i => { cur = (i + n) % n; const g = G[cur], im = d.querySelector("img"); im.src = g.src; im.alt = g.caption || ""; d.querySelector("span").textContent = g.caption || `${fmt(cur + 1)} من ${fmt(n)}`; };
+  let cur = 0; const show = i => { cur = (i + n) % n; const g = G[cur], im = d.querySelector("img"); im.src = g.src; im.alt = g.caption || ""; d.querySelector("span").textContent = g.caption || T("{0} من {1}", fmt(cur + 1), fmt(n)); };
   if (n < 2) d.querySelectorAll("[data-d]").forEach(b => { b.hidden = true; b.style.display = "none"; });
   galEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(+b.dataset.i); d.showModal(); } });
   d.addEventListener("click", e => { const b = e.target.closest("[data-d]"); b ? show(cur + +b.dataset.d) : d.close(); });
-  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur + 1); if (e.key === "ArrowRight") show(cur - 1); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur + (ltr ? -1 : 1)); if (e.key === "ArrowRight") show(cur + (ltr ? 1 : -1)); });
 }
 
 /* ---------- تقييمات جوجل ---------- */
@@ -1146,7 +1159,7 @@ const stars = (n, size) => `<span class="stars">${[1, 2, 3, 4, 5].map(i => star(
 const gLogo = '<svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1C42.7 36.7 45 31.1 45 24.5Z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7A22 22 0 0 0 24 46Z"/><path fill="#FBBC05" d="M11.8 28.2a13 13 0 0 1 0-8.4v-5.7H4.5a22 22 0 0 0 0 19.8l7.3-5.7Z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9Z"/></svg>';
 const rUrl = SITE.googleReviewsUrl;
 if (SITE.reviews.length) {
-  document.getElementById("rsum").innerHTML = `<span class="g">${gLogo}تقييم جوجل</span><span class="num">${SITE.rating ? fmt(SITE.rating) : ""}</span>${stars(SITE.rating)}<span class="cnt">${SITE.reviewCount ? "من " + fmt(SITE.reviewCount) + " تقييم" : ""}</span><a class="btn" href="${esc(rUrl)}" target="_blank" rel="noopener">اقرأ كل التقييمات</a>`;
+  document.getElementById("rsum").innerHTML = `<span class="g">${gLogo}${T("تقييم جوجل")}</span><span class="num">${SITE.rating ? fmt(SITE.rating) : ""}</span>${stars(SITE.rating)}<span class="cnt">${SITE.reviewCount ? T("من {0} تقييم", fmt(SITE.reviewCount)) : ""}</span><a class="btn" href="${esc(rUrl)}" target="_blank" rel="noopener">${T("اقرأ كل التقييمات")}</a>`;
   document.getElementById("rcards").innerHTML = SITE.reviews.slice(0, 6).map(r => `<article class="rc"><div class="who"><span class="av">${esc((r.name || "؟").trim()[0])}</span><span><b>${esc(r.name || "")}</b><small>${esc(r.when || "")}</small></span></div>${stars(r.stars || 5)}<p>${esc(r.text || "")}</p></article>`).join("");
 } else {
   document.getElementById("rsum").innerHTML = `<span class="g">${gLogo}تقييم جوجل</span>${stars(0)}<span class="cnt">يظهر هنا تقييم العيادة وعدد المراجعات</span><a class="btn" href="${esc(rUrl)}" target="_blank" rel="noopener">اقرأ التقييمات على جوجل</a>`;
@@ -1155,18 +1168,18 @@ if (SITE.reviews.length) {
 }
 
 if (REAL) {
-  const n = SITE.reviewCount, src = n ? `${fmt(n)} ${n % 100 > 2 && n % 100 < 11 ? "مراجعات" : "مراجعة"} على جوجل` : "";
+  const n = SITE.reviewCount, many = n ? fmt(n) + " " + T(n % 100 > 2 && n % 100 < 11 ? "مراجعات" : "مراجعة") : "", src = n ? T("{0} على جوجل", many) : "";
   if (SITE.rating && src) {
     const k = document.createElement("a");
     k.className = "kick"; k.href = rUrl; k.target = "_blank"; k.rel = "noopener";
-    k.innerHTML = `${stars(SITE.rating)}<b>${fmt(SITE.rating)} من ٥</b>${src}`;
+    k.innerHTML = `${stars(SITE.rating)}<b>${T("{0} من ٥", fmt(SITE.rating))}</b>${src}`;
     document.querySelector(".hero .kick").replaceWith(k);
   }
   // من غير نصوص مراجعات أضافتها العيادة: الرقم كبير، ومعه ملخص بصياغتنا
   if (!SITE.reviews.length && (CLINIC.score || SITE.rating)) {
-    const sec = document.getElementById("reviews"), said = CLINIC.said || [], [num, txt] = CLINIC.score || [fmt(SITE.rating), `تقييمنا من ٥ على جوجل، من ${src.replace(" على جوجل", "")}`];
+    const sec = document.getElementById("reviews"), said = CLINIC.said || [], [num, txt] = CLINIC.score || [fmt(SITE.rating), T("تقييمنا من ٥ على جوجل، من {0}", many)];
     sec.classList.add("band"); sec.classList.toggle("solo", !said.length); sec.classList.toggle("score", !!CLINIC.score);
-    sec.querySelector(".rv").insertAdjacentHTML("afterend", `<div class="bnd"><div class="bn"><b>${num}</b>${CLINIC.score ? "" : stars(SITE.rating)}<p>${txt}</p><a class="btn" href="${esc(CLINIC.score ? CLINIC.fb : rUrl)}" target="_blank" rel="noopener">اقرأ كل المراجعات على ${CLINIC.score ? "فيسبوك" : "جوجل"}</a></div>${said.length ? `<div class="bs"><h2>ما يقدّره مرضانا فينا</h2><dl>${said.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></div>` : ""}</div>`);
+    sec.querySelector(".rv").insertAdjacentHTML("afterend", `<div class="bnd"><div class="bn"><b>${num}</b>${CLINIC.score ? "" : stars(SITE.rating)}<p>${txt}</p><a class="btn" href="${esc(CLINIC.score ? CLINIC.fb : rUrl)}" target="_blank" rel="noopener">${T("اقرأ كل المراجعات على {0}", T(CLINIC.score ? "فيسبوك" : "جوجل"))}</a></div>${said.length ? `<div class="bs"><h2>${T("ما يقدّره مرضانا فينا")}</h2><dl>${said.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></div>` : ""}</div>`);
   }
   document.querySelector(".foot ul").innerHTML = SITE.services[0].items.map(s => `<li><a href="#services">${esc(s.name)}</a></li>`).join("");
 }
@@ -1206,14 +1219,14 @@ const smileArt = (kind, after) => {
     <path d="M310 384Q400 398 490 384" stroke="#ffffff40" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
 };
 const casesBox = document.getElementById("cases"), cmp = document.getElementById("cmp");
-const layer = (c, after) => { const src = after ? c.after : c.before; return src ? `<img src="${esc(src)}" alt="${after ? "بعد" : "قبل"} ${esc(c.title)}">` : smileArt(c.art || "whiten", after); };
+const layer = (c, after) => { const src = after ? c.after : c.before; return src ? `<img src="${esc(src)}" alt="${T(after ? "بعد" : "قبل")} ${esc(c.title)}">` : smileArt(c.art || "whiten", after); };
 let curCase = 0;
 function showCase(i) {
   curCase = i; const c = SITE.cases[i];
   document.getElementById("cmpA").innerHTML = layer(c, true);
   document.getElementById("cmpB").innerHTML = layer(c, false);
   casesBox.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  document.getElementById("baNote").textContent = c.before && c.after ? "صور حقيقية من حالات المركز، بموافقة أصحابها." : "رسم توضيحي، ويوضع مكانه صور حالات المركز الحقيقية من لوحة التحكم.";
+  document.getElementById("baNote").textContent = c.before && c.after ? T("صور حقيقية من حالات المركز، بموافقة أصحابها.") : "رسم توضيحي، ويوضع مكانه صور حالات المركز الحقيقية من لوحة التحكم.";
   setPos(50);
 }
 const setPos = v => { cmp.style.setProperty("--pos", v + "%"); document.getElementById("cmpR").value = v; };
@@ -1241,8 +1254,8 @@ const mq = encodeURIComponent(SITE.mapQuery);
 document.getElementById("mapFb").href = "https://www.google.com/maps/search/?api=1&query=" + mq;
 document.getElementById("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + mq;
 const mapBox = document.getElementById("map"), ifr = document.createElement("iframe");
-ifr.src = "https://maps.google.com/maps?q=" + mq + (REAL ? "&z=16" : "&z=15") + "&output=embed&hl=ar";
-ifr.loading = "lazy"; ifr.title = "موقع المركز على خرائط جوجل"; ifr.referrerPolicy = "no-referrer-when-downgrade";
+ifr.src = "https://maps.google.com/maps?q=" + mq + (REAL ? "&z=16" : "&z=15") + "&output=embed&hl=" + LANG;
+ifr.loading = "lazy"; ifr.title = T("موقع المركز على خرائط جوجل"); ifr.referrerPolicy = "no-referrer-when-downgrade";
 if (window.self === window.top) mapBox.append(ifr);
 if (REAL) {
   const side = document.querySelector(".book .side"), [src, cap] = CLINIC.door || [];
@@ -1258,7 +1271,7 @@ const faq = [
   ["من أي عمر تستقبلون الأطفال؟", "من ظهور أول سن لبني، أي في عمر سنة تقريبًا. وتكون الزيارة الأولى للتعارف دون أي علاج."],
   ["هل علاج العصب مؤلم؟", "يُجرى تحت التخدير الموضعي، فلا تشعر بألم أثناء الجلسة. قد تشعر بثقل خفيف ليومين بعدها، ويصف لك الطبيب مسكنًا مناسبًا."]
 ];
-if (REAL) document.querySelector(".book .side [data-real=book]").insertAdjacentHTML("afterend", `<dl class="bq"><div><dt>لديك ألم الآن؟</dt><dd>اتصل بنا على <a href="${tel}" dir="ltr">${esc(SITE.phone)}</a> واسأل عن أقرب موعد متاح.</dd></div><div><dt>كم تكلفة العلاج؟</dt><dd>تختلف حسب الحالة، ويحددها الطبيب بعد الكشف.</dd></div></dl>`);
+if (REAL) document.querySelector(".book .side [data-real=book]").insertAdjacentHTML("afterend", `<dl class="bq"><div><dt>${T("لديك ألم الآن؟")}</dt><dd>${T("اتصل بنا على {0} واسأل عن أقرب موعد متاح.", `<a href="${tel}" dir="ltr">${esc(SITE.phone)}</a>`)}</dd></div><div><dt>${T("كم تكلفة العلاج؟")}</dt><dd>${T("تختلف حسب الحالة، ويحددها الطبيب بعد الكشف.")}</dd></div></dl>`);
 document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
 /* ---------- رسم الأسنان ---------- */
@@ -1290,11 +1303,12 @@ jaws.forEach(j => {
     const tt = t * side, [x, y] = pt(j.cy, j.dir, tt);
     const ang = Math.atan2(j.dir * ry * Math.sin(tt), rx * Math.cos(tt)) * 180 / Math.PI;
     const [w, d, kind] = kinds[i], num = (side === 1 ? j.q[0] : j.q[1]) * 10 + i + 1;
-    const label = `${kind} في الفك ${j.name}، الجهة ${side === 1 ? "اليمنى" : "اليسرى"}`;
-    html += `<g class="t" tabindex="0" role="button" aria-label="${label}، رقم ${num}" data-num="${num}" data-label="${label}" data-kind="${kind}" data-i="${i}" style="animation-delay:${delay++ * 18}ms" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">${toothShape(i, w, d)}</g>`;
+    const where = `{0} في الفك ${j.name}، الجهة ${side === 1 ? "اليمنى" : "اليسرى"}`, label = where.replace("{0}", kind); // label عربي للوحة التحكم، و show للمريض
+    const show = REAL ? T(where, T(kind)) : label;
+    html += `<g class="t" tabindex="0" role="button" aria-label="${REAL ? T("{0}، رقم {1}", show, num) : `${label}، رقم ${num}`}" data-num="${num}" data-label="${label}" data-show="${show}" data-kind="${kind}" data-i="${i}" style="animation-delay:${delay++ * 18}ms" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">${toothShape(i, w, d)}</g>`;
   }));
 });
-html += `<text class="jaw" x="200" y="122" text-anchor="middle">الفك العلوي</text><text class="jaw" x="200" y="320" text-anchor="middle">الفك السفلي</text>`;
+html += `<text class="jaw" x="200" y="122" text-anchor="middle">${T("الفك العلوي")}</text><text class="jaw" x="200" y="320" text-anchor="middle">${T("الفك السفلي")}</text>`;
 svg.innerHTML = html;
 
 const problems = {
@@ -1307,7 +1321,7 @@ const problems = {
   "ألم أثناء ظهوره": ["ضرس العقل الذي ينمو مائلًا يضغط على الضرس المجاور. نجري أشعة ونخبرك إن كان يحتاج إلى خلع جراحي.", `الخلع الجراحي يبدأ من ${P("wisdom")} ج`]
 };
 // العيادة الحقيقية: من غير أشعة أو نتائج لم تعلن عنها العيادة
-const IMPLANT = REAL && ((CLINIC.needs || ["implant"]).includes("implant") || (CLINIC.services || []).some(x => /زراعة/.test(x[1])));
+const IMPLANT = REAL && ((CLINIC.needs || ["implant"]).includes("implant") || (CLINIC.services || []).some(x => /زراعة|implant/i.test(x[1])));
 if (REAL) Object.assign(problems, {
   "ألم": ["قد يكون التسوس وصل إلى العصب أو اقترب منه. يحدد الكشف إن كان الحشو كافيًا أم تحتاج إلى علاج العصب.", ""],
   "حساسية من الساخن والبارد": ["قد يكون السبب تآكلًا في المينا أو انحسارًا في اللثة، ويحدد الكشف العلاج الأنسب.", ""],
@@ -1329,7 +1343,7 @@ function render() {
   } else if (!prob) {
     setStep(1);
     const list = cur.dataset.kind === "ضرس العقل" ? ["ألم", "ألم أثناء ظهوره", "كسر", "نزيف من اللثة"] : ["ألم", "حساسية من الساخن والبارد", "كسر", "تغيّر في اللون", "سقوط الحشو", "نزيف من اللثة"].concat(IMPLANT ? "سن مفقود" : []);
-    out = `<p class="q"><span>${cur.dataset.label}</span>${REAL ? `<button class="back x" type="button" data-close aria-label="إلغاء الاختيار">×</button>` : ""}</p><p class="hint">ما الذي تشعر به في هذا السن؟</p><div class="chips">` + list.map(n => `<button type="button">${n}</button>`).join("") + `</div>`;
+    out = `<p class="q"><span>${cur.dataset.show}</span>${REAL ? `<button class="back x" type="button" data-close aria-label="${T("إلغاء الاختيار")}">×</button>` : ""}</p><p class="hint">${T("ما الذي تشعر به في هذا السن؟")}</p><div class="chips">` + list.map(n => `<button type="button" data-prob="${n}">${T(n)}</button>`).join("") + `</div>`;
   } else {
     setStep(2);
     const front = +cur.dataset.i < 3;
@@ -1338,9 +1352,9 @@ function render() {
       ? ["لأسنان الابتسامة خياران: التبييض إذا تغيّر لون كل الأسنان، أو القشور إذا اختلف سن واحد في لونه أو شكله.", `التبييض من ${P("whiten")} ج، والقشور من ${P("veneer")} ج للسن`]
       : ["اللون الداكن في الضروس غالبًا تسوس أو حشو قديم، ويحدد الكشف إن كان يحتاج إلى حشو جديد.", `الحشو يبدأ من ${P("fill")} ج`];
     if (fee.includes("؟")) fee = "";
-    const msg = `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف${REAL ? " في " + CLINIC.name : ""}.`.replace('أعاني من "سن مفقود" في', "لدي سن مفقود، مكانه");
+    const msg = LANG === "en" ? T("msg:" + prob, cur.dataset.show.toLowerCase(), cur.dataset.num, CLINIC.name) : `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف${REAL ? " في " + CLINIC.name : ""}.`.replace('أعاني من "سن مفقود" في', "لدي سن مفقود، مكانه");
     leadMsg = msg;
-    if (REAL) out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="lead2"><input id="lName" autocomplete="name" placeholder="اسمك" aria-label="اسمك" value="${esc(lead.name)}"><select id="lDay" aria-label="اليوم المناسب">${dayNames.map(d => `<option${d === lead.day ? " selected" : ""}>${d}</option>`).join("")}</select></div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener" data-lead>أرسل حالتك عبر واتساب</a><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
+    if (REAL) out = `<p class="q"><span>${T("{0}، السن رقم {1}", T(prob), ar(+cur.dataset.num))}</span><button class="back" type="button" data-back>${T("تغيير")}</button></p><div class="advice"><p>${T(txt)}</p><div class="lead2"><input id="lName" autocomplete="name" placeholder="${T("اسمك")}" aria-label="${T("اسمك")}" value="${esc(lead.name)}"><select id="lDay" aria-label="${T("اليوم المناسب")}">${dayNames.map(d => option(d, T(d), d === lead.day ? " selected" : "")).join("")}</select></div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener" data-lead>${T("أرسل حالتك عبر واتساب")}</a><small>${T("هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.")}</small></div>`;
     else out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
   panel.innerHTML = out && `<div class="v">${out}</div>`;
@@ -1358,25 +1372,26 @@ function showPanel() { // على الموبايل: ينزل حتى يظهر ال
   if (REAL && panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 const press = v => document.querySelectorAll(".jview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforeend", `<div class="jbar"><p class="tip">اضغط على السن الذي يضايقك<span>، أو اسحب لتدوير الفك</span></p></div>`);
+if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforeend", `<div class="jbar"><p class="tip">${T("اضغط على السن الذي يضايقك")}<span>${T("، أو اسحب لتدوير الفك")}</span></p></div>`);
 render();
 svg.addEventListener("click", e => { const g = e.target.closest(".t"); if (g) pick(g); });
 panel.addEventListener("input", e => { if (e.target.id === "lName") lead.name = e.target.value.trim(); if (e.target.id === "lDay") lead.day = e.target.value; });
 panel.addEventListener("click", e => { // قبل فتح واتساب: نضيف الاسم واليوم للرسالة، ونحفظ الطلب
   const a = e.target.closest("[data-lead]"); if (!a) return;
-  a.href = wa((lead.name ? leadMsg.replace("السلام عليكم،", `السلام عليكم، أنا ${lead.name}.`) : leadMsg) + `\nاليوم المناسب: ${lead.day || "أقرب موعد متاح"}`);
+  const rest = leadMsg.slice(T("السلام عليكم،").length + 1);
+  a.href = wa((lead.name ? T("السلام عليكم، أنا {0}.", lead.name) + " " + rest[0].toUpperCase() + rest.slice(1) : leadMsg) + T("\nاليوم المناسب: {0}", T(lead.day || "أقرب موعد متاح")));
   sent({ src: "jaw", name: lead.name, day: lead.day || "أقرب موعد متاح", tooth: +cur.dataset.num, label: cur.dataset.label, problem: prob });
 }, true);
 svg.addEventListener("keydown", e => { const g = e.target.closest(".t"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); } });
-panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.textContent; jaw?.effect(prob); render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
+panel.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) { prob = b.dataset.prob; jaw?.effect(prob); render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
 
 /* ---------- الفك ثلاثي الأبعاد: للعيادات الحقيقية، ويحمّل بعد ظهور الصفحة ---------- */
 if (REAL && window.WebGL2RenderingContext) {
   const stage = document.querySelector(".stage"), cv = document.createElement("canvas"), bar = document.createElement("div");
   const flat = () => { jaw = null; stage.classList.remove("j3", "ready"); cv.remove(); bar.remove(); render(); }; // رجوع للرسم المسطح
   stage.classList.add("j3"); cv.setAttribute("aria-hidden", "true");
-  bar.className = "jview"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "زاوية العرض");
-  bar.innerHTML = [["all", "الفك كاملًا"], ["up", "العلوي"], ["low", "السفلي"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === "all"}">${t}</button>`).join("");
+  bar.className = "jview"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", T("زاوية العرض"));
+  bar.innerHTML = [["all", "الفك كاملًا"], ["up", "العلوي"], ["low", "السفلي"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === "all"}">${T(t)}</button>`).join("");
   bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !jaw) return; jaw.view(b.dataset.v); press(b.dataset.v); });
   stage.prepend(cv); stage.querySelector(".jbar").append(bar);
   const go = () => import("./jaw3d.js").then(m => m.mountJaw(cv, {

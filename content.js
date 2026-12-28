@@ -65,13 +65,24 @@
 
   /* ---------- العيادة المختارة من اللينك (‎?c=slug، والبيانات في clinics.js) ----------
      بدون ‎?c، أو لو الـ slug غير موجود، CLINIC = null ويبقى كل شيء باسم لُجين */
-  const param = new URLSearchParams(location.search).get("c");
-  const CLINIC = findClinic(param), slug = CLINIC && CLINIC.slug;
+  const query = new URLSearchParams(location.search), param = query.get("c");
+  const base = findClinic(param), slug = base && base.slug;
+  /* الإنجليزي: ‎?c=slug&lang=en، والنصوص في en.js (تحمّله صفحة الموقع فقط، فلوحة التحكم عربي دائمًا).
+     T("النص العربي", قيم...) ترجع النص بلغة الصفحة، و{0} مكان القيمة */
+  const hasEn = !!(base && window.EN && EN.clinics[slug]), en = hasEn && query.get("lang") === "en";
+  const CLINIC = en ? toEnglish(base) : base;
+  if (en) Object.assign(document.documentElement, { lang: "en", dir: "ltr" });
+  window.LANG = en ? "en" : "ar";
+  window.T = (s, ...v) => {
+    if (en && s && EN.ui[s] == null) console.warn("en.js: نص ناقص: " + s);
+    return ((en && EN.ui[s]) || s).replace(/\{(\d)\}/g, (_, i) => v[i]);
+  };
   if (param && !CLINIC) console.warn("clinics.js: لا توجد عيادة بهذا الاسم: " + param);
   if (CLINIC) {
     const c = CLINIC, wa = String(c.whatsapp || c.phone).replace(/\D/g, "");
-    const address = !c.address ? c.city : c.address.includes(c.city) ? c.address : c.address + "، " + c.city;
-    const mapQuery = c.mapQuery || c.name + "، " + address;
+    const place = (x, sep) => !x.address ? x.city : x.address.includes(x.city) ? x.address : x.address + sep + x.city;
+    const address = place(c, en ? ", " : "، ");
+    const mapQuery = base.mapQuery || base.name + "، " + place(base, "، "); // نفس المكان على الخريطة في اللغتين
     Object.assign(DEFAULTS, {
       phone: c.phone,
       whatsapp: wa[0] === "0" ? "2" + wa : wa,
@@ -85,7 +96,8 @@
   const REAL = !!(CLINIC && CLINIC.facts);
   if (REAL) {
     DEFAULTS.hours = ""; DEFAULTS.installments = "";
-    DEFAULTS.services = [{ group: "الخدمات", items: CLINIC.services.map(([icon, name, desc], i) => ({ id: "s" + i, icon, name, desc, sessions: "", price: null, unit: "" })) }];
+    DEFAULTS.services = [{ group: T("الخدمات"), items: CLINIC.services.map(([icon, name, desc], i) => ({ id: "s" + i, icon, name, desc, sessions: "", price: null, unit: "" })) }];
+    if (en) DEFAULTS.services[0].items.forEach((s, i) => { s.ar = base.services[i][1]; }); // الاسم الذي يُحفظ في لوحة التحكم
     if (CLINIC.rating) [DEFAULTS.rating, DEFAULTS.reviewCount] = CLINIC.rating;
     if (CLINIC.shots) DEFAULTS.gallery = CLINIC.shots.map(([src, caption, w, h]) => ({ src, caption, w, h }));
     document.documentElement.classList.add("real", "s-" + (CLINIC.style || "deep"));
@@ -98,6 +110,12 @@
   const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   const saved = read(KEY);
   if (REAL && saved && (saved.gallery || []).some(g => g.sample)) delete saved.gallery; // نسخة محفوظة قبل إضافة صور العيادة
+  if (en && saved) { // ما كتبته العيادة في اللوحة عربي: نأخذ منه الأرقام والصور والروابط، ويبقى النص من en.js
+    ["services", "address", "addressNote", "hours", "installments"].forEach(k => delete saved[k]);
+    const cap = Object.fromEntries((DEFAULTS.gallery || []).map(g => [g.src, g.caption]));
+    if (saved.gallery) saved.gallery = saved.gallery.map(g => ({ ...g, caption: cap[g.src] || "" }));
+    if (saved.cases) saved.cases = saved.cases.map((x, i) => ({ ...x, title: T("الحالة {0}", i + 1), note: "" }));
+  }
   const site = Object.assign({}, DEFAULTS, saved || {});
 
   window.CLINIC = CLINIC;
@@ -109,7 +127,7 @@
   window.saveSite = data => { try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; } };
   window.resetSite = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
   window.priceOf = id => { for (const g of site.services) for (const s of g.items) if (s.id === id) return s.price; return null; };
-  window.fmt = n => Number(n).toLocaleString("ar-EG");
+  window.fmt = n => Number(n).toLocaleString(en ? "en-US" : "ar-EG");
 
   // عدّاد بسيط للزيارات وطلبات الحجز، يُخزَّن حسب اليوم
   window.track = type => {
@@ -167,15 +185,16 @@
     };
     if (REAL) {
       Object.assign(texts, { hero: c.hero || texts.hero, about: "" }); // التعريف في الهيرو، فلا يتكرر في الفوتر
+      if (en) texts.copyright = "© 2026 " + c.full;
       const real = {
-        demo: "تصوّر مقترح، وليس الموقع الرسمي",
+        demo: T("تصوّر مقترح، وليس الموقع الرسمي"),
         kick: c.facts[0].join(" "), lede: c.intro,
-        services: "اختر العلاج وشاهد خطواته على الفك.",
-        servicesTitle: c.servicesTitle || "الخدمات", servicesNav: "العلاجات", servicesNote: "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.",
+        services: T("اختر العلاج وشاهد خطواته على الفك."),
+        servicesTitle: c.servicesTitle || T("الخدمات"), servicesNav: T("العلاجات"), servicesNote: T("رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف."),
         gallery: "",
         reviews: "",
-        book: "اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة.",
-        base: `تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`
+        book: T("اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة."),
+        base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`)
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
       const f = document.getElementById("facts");
@@ -203,9 +222,21 @@
     if (c.logo) all("a.brand svg,a.logo svg").forEach(s => { const i = new Image(); i.src = c.logo; i.alt = ""; i.className = "clogo"; s.replaceWith(i); });
     all("[data-clinic]").forEach(e => { const t = texts[e.dataset.clinic]; e.textContent = t; if (!t) e.style.display = "none"; });
     all("a.brand,a.logo").forEach(a => { a.setAttribute("aria-label", c.name); a.classList.toggle("long", c.name.length > 14); });
-    all("[data-msg]").forEach(a => { a.dataset.msg = a.dataset.msg.replace("مركز لجين", c.name); });
+    all("[data-msg]").forEach(a => { a.dataset.msg = T(a.dataset.msg).replace(en ? "{clinic}" : "مركز لجين", () => c.name); });
     all("a[data-map]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(site.mapQuery); });
     all('a[href="index.html"],a[href="admin.html"]').forEach(a => { a.href = a.getAttribute("href") + "?c=" + encodeURIComponent(slug); });
+    if (en) { // باقي النصوص المكتوبة في الـ HTML نفسه
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const n = w.currentNode, k = n.data.trim(); if (EN.ui[k]) n.data = n.data.replace(k, () => EN.ui[k]); }
+      ["aria-label", "placeholder"].forEach(a => all(`[${a}]`).forEach(e => { const t = EN.ui[e.getAttribute(a)]; if (t) e.setAttribute(a, t); }));
+    }
+    const call = document.querySelector(".top .hcall");
+    if (hasEn && call) { // زر اللغة في أعلى الصفحة
+      const a = document.createElement("a"), u = "index.html?c=" + encodeURIComponent(slug);
+      Object.assign(a, { className: "lang", href: en ? u : u + "&lang=en", lang: en ? "ar" : "en", innerHTML: en ? "العربية" : "En<span>glish</span>" });
+      a.setAttribute("aria-label", a.textContent);
+      call.before(a);
+    }
     document.documentElement.classList.add("clinic-ready");
   };
 })();
