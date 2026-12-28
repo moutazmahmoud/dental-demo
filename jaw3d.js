@@ -351,7 +351,7 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
     gl.linkProgram(p); return p;
   };
-  const mats = (care ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(m => prog(VS, FS(m, care))), flat = prog(DVS, DFS);
+  const base = (care ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(m => prog(VS, FS(m, care))), flat = prog(DVS, DFS);
   const par = gl.getExtension("KHR_parallel_shader_compile");
   const uni = p => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) + gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join("\n"));
@@ -373,8 +373,10 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     gl.bindVertexArray(null); return { va, n: m.idx.length, update: (...d) => d.forEach((x, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, vb[i]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, x); }) };
   };
   // ننتظر تجهيز الإضاءة على كارت الشاشة من غير ما الصفحة تقف
-  if (par) for (const p of [...mats, flat]) while (!gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) await new Promise(r => setTimeout(r, 30));
-  const US = mats.map(uni), F = uni(flat);
+  const linked = async ps => { if (par) for (const p of ps) while (!gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) await new Promise(r => setTimeout(r, 30)); };
+  await linked([...base, flat]);
+  const F = uni(flat), plain = [base, base.map(uni)];
+  let staged = care ? plain : null; // برامج مشاهد العلاج
   const nTex = gl.createTexture(), nd = new Uint8Array(32768); let sd = 7;
   for (let i = 0; i < nd.length; i++) { sd = (sd * 1103515245 + 12345) & 0x7fffffff; nd[i] = sd >> 16 & 255; }
   gl.bindTexture(gl.TEXTURE_3D, nTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, 32, 32, 32, 0, gl.RED, gl.UNSIGNED_BYTE, nd);
@@ -400,7 +402,7 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
 
   /* ---- الحالة: cur يلحق tgt بنعومة ---- */
   const OPEN = .5, HOME = { yaw: -.34, pitch: .17, open: OPEN, zoom: 1, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1 };
-  const cur = { yaw: calm ? HOME.yaw : -1.15, pitch: calm ? HOME.pitch : .05, open: calm ? OPEN : 0, zoom: calm ? 1 : .86, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1, oy: 0 }, tgt = { ...cur };
+  const cur = { yaw: calm ? HOME.yaw : -1.15, pitch: calm ? HOME.pitch : .05, open: calm ? OPEN : 0, zoom: calm ? 1 : .86, px: 0, py: 0, pz: 0, au: 0, al: 0, cx: 1 }, tgt = { ...cur };
   let tx = null, tp = 0, play = false; // مشهد العلاج وتقدمه
   let sel = null, hov = null, fx = 0, fxT = 0, fxK = 0, busy = false, t0 = 0, last = 0, clock = 0, idle = !calm && !care, vyaw = 0, dirty = true, visible = true, raf = 0, dpr = min(devicePixelRatio || 1, 2), slow = 0, fast = 0, dead = false, W = 1, Hh = 1, tReady = 0, tFirst = 0;
   const KEY = norm([-.42, .78, .5]);
@@ -409,7 +411,8 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     const base = jaw === "up" ? mul(mt(0, OCC + .2 - 1.1, 0), ms(1, -1, 1)) : mt(0, -OCC - .2 + .5, -2.6);
     return mul(mt(0, (jaw === "up" ? 70 : -70) * away, 0), mul(mt(...hinge), mul(rx(a), mul(mt(-hinge[0], -hinge[1], -hinge[2]), base))));
   };
-  let scenes = null; if (care) scenes = care({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt, ms, rx, ry, mp, jawMat, gumMesh });
+  const build = c => c({ M, teeth, gpu, gridMesh, clamp, mix, ss, mul, mt, ms, rx, ry, mp, jawMat, gumMesh });
+  let scenes = care ? build(care) : null;
   const lift = t => { // حركة السن المختار، ومراحل الزرعة
     let y = t.sel * (fx === 7 ? 0 : .9), s = 1;
     if (fx === 7 && t === sel) {
@@ -421,11 +424,11 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
   };
   const frame = () => {
     const J = { up: jawMat("up", cur.open, cur.au), low: jawMat("low", cur.open, cur.al) };
-    const fov = .46, asp = W / Hh, th = Math.tan(fov / 2), dist = max(45.5 / (th * asp), 40.5 / th) / (cur.zoom * (1 - .3 * cur.oy));
+    const fov = .46, asp = W / Hh, th = Math.tan(fov / 2), dist = max(45.5 / (th * asp), 40.5 / th) / cur.zoom;
     const sway = idle ? sin(clock * .55) * .16 : 0;
-    const rot = mul(rx(cur.pitch), mul(ry(cur.yaw + sway), mt(-cur.px, 4 * cur.open / OPEN - cur.py * (1 + 1.1 * cur.oy), 23 - cur.pz)));
+    const rot = mul(rx(cur.pitch), mul(ry(cur.yaw + sway), mt(-cur.px, 4 * cur.open / OPEN - cur.py, 23 - cur.pz)));
     const sy = sin(cur.yaw + sway), V = mul(mt(cur.cx * 7.5 * sy / sqrt(sy * sy + .04), 0, -dist), rot), n = max(5, dist - 90), f = dist + 100;
-    const P = [1 / (th * asp), 0, 0, 0, 0, 1 / th, 0, 0, 0, -cur.oy, (n + f) / (n - f), -1, 0, 0, 2 * n * f / (n - f), 0];
+    const P = [1 / (th * asp), 0, 0, 0, 0, 1 / th, 0, 0, 0, 0, (n + f) / (n - f), -1, 0, 0, 2 * n * f / (n - f), 0];
     // الضوء ثابت مع الكاميرا، فاللمعة تتحرك على الأسنان مع اللف
     const z = KEY, x = norm([z[2], 0, -z[0]]), y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], e = 1 / 58;
     const L = mul([x[0] * e, y[0] * e, -z[0] * e, 0, x[1] * e, y[1] * e, -z[1] * e, 0, x[2] * e, y[2] * e, -z[2] * e, 0, 0, 0, 0, 1], rot);
@@ -464,7 +467,7 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     gl.bindFramebuffer(gl.FRAMEBUFFER, sFb); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT); drawFlat(tx ? list.filter(x => x[2] !== 3) : list, c.L);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, nTex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sTex);
-    let U, was = -1;
+    const [mats, US] = tx ? staged : plain; let U, was = -1;
     list.sort((p, q) => p[2] - q[2]);
     const glass = list.filter(x => x[2] === 3); // القالب الشفاف: العمق أولًا، حتى لا تتراكم الشفافية بين سن وأخرى
     for (const [g, m, mat, t, j, u] of [...list, ...glass]) {
@@ -540,25 +543,25 @@ export async function mountJaw(canvas, { accent = [.14, .26, .79], onPick = () =
     busy = true; const s = 2.6 / W; tgt.yaw = clamp(tgt.yaw + dx * s, -2.6, 2.6); cur.yaw = mix(cur.yaw, tgt.yaw, .6); vyaw = dx * s * .35;
     tgt.pitch = clamp(tgt.pitch + dy * s * (down.mouse ? 1 : .8), -.95, 1.15); kick();
   }, { passive: true });
-  const up = e => { if (!down) return; const d = down; down = null; busy = false; if (e.type === "pointerup" && d.moved < 9 && !care) { const t = pickAt(e.clientX, e.clientY, d.mouse ? 10 : 22); if (t) { select(t.num); onPick(t.num); } } kick(); };
+  const up = e => { if (!down) return; const d = down; down = null; busy = false; if (e.type === "pointerup" && d.moved < 9 && !care && !tx) { const t = pickAt(e.clientX, e.clientY, d.mouse ? 10 : 22); if (t) { select(t.num); onPick(t.num); } } kick(); };
   addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  canvas.addEventListener("pointermove", e => { if (down || care || e.pointerType !== "mouse") return; const t = pickAt(e.clientX, e.clientY, 0) || null; if (t !== hov) { hov = t; canvas.style.cursor = t ? "pointer" : "grab"; onHover(t && t.num); kick(); } });
+  canvas.addEventListener("pointermove", e => { if (down || care || tx || e.pointerType !== "mouse") return; const t = pickAt(e.clientX, e.clientY, 0) || null; if (t !== hov) { hov = t; canvas.style.cursor = t ? "pointer" : "grab"; onHover(t && t.num); kick(); } });
   canvas.addEventListener("pointerleave", () => { if (hov) { hov = null; onHover(null); kick(); } });
 
   function aim(t) { // الكاميرا تلف وتقرب من السن
     const low = t.jaw === "low", p = mp(jawMat(t.jaw, OPEN), t.pos), z = t.back ? 1.5 : 1.42;
     Object.assign(tgt, { yaw: clamp(-t.ang * (t.back ? .5 : .75), -1, 1), pitch: low ? (t.back ? .62 : .3) : (t.back ? -.5 : -.06), open: OPEN, zoom: z, px: p[0] * .62, py: (p[1] + 4) * .6, pz: (p[2] + 23) * .5, au: low && t.back ? 1 : 0, al: !low && t.back ? 1 : 0, cx: 0 });
   }
-  function select(num) { stopIdle(); sel = teeth.find(t => t.num === num) || null; fx = 0; fxK = 0; fxT = 0; vyaw = 0; if (sel) aim(sel); else Object.assign(tgt, HOME); kick(); }
+  function select(num) { stopIdle(); tx = null; dirty = true; sel = teeth.find(t => t.num === num) || null; fx = 0; fxK = 0; fxT = 0; vyaw = 0; if (sel) aim(sel); else Object.assign(tgt, HOME); kick(); }
   const api = {
     select,
     effect(name) { fx = FX[name] || 0; fxK = 0; fxT = 0; kick(); },
-    view(v) { stopIdle(); Object.assign(tgt, HOME, v === "up" ? { pitch: -.8, yaw: 0, zoom: 1.2, py: 21, al: 1 } : v === "low" ? { pitch: .92, yaw: 0, zoom: 1.16, py: -9, au: 1 } : {}); vyaw = 0; kick(); },
-    inset(px) { tgt.oy = px / Hh; kick(); }, // ارتفاع كارت فوق أسفل الفك: نرفع المشهد حتى تبقى السن ظاهرة
+    view(v) { stopIdle(); Object.assign(tgt, HOME, v === "up" ? { pitch: -.8, yaw: 0, zoom: 1.2, py: 21, al: 1 } : v === "low" ? { pitch: .92, yaw: 0, zoom: 1.16, py: -9, au: 1 } : v === "smile" ? { yaw: 0, pitch: .05, zoom: 1.28, open: .2, pz: 9 } : {}); vyaw = 0; kick(); },
     hover(num) { hov = teeth.find(t => t.num === num) || null; kick(); },
     stats: () => ({ ready: tReady, first: tFirst, dpr, W, Hh, visible, clock }), cur, tgt,
-    // مشاهد العلاج: play من البداية، أو seek لموضع محدد من 0 إلى 1
-    treat(k) { tx = scenes?.[k] || null; tp = calm ? 1 : 0; play = !calm && !!tx; vyaw = 0; Object.assign(tgt, HOME, tx?.cam); onProgress(tp); dirty = true; kick(); return !!tx; },
+    async care(c) { const ps = [0, 1, 2, 3, 4].map(m => prog(VS, FS(m, true))); await linked(ps); staged = [ps, ps.map(uni)]; api.scenes = scenes = build(c); },
+    // مشاهد العلاج: play من البداية، أو seek لموضع محدد من 0 إلى 1. hold: يقف عند المشكلة قبل العلاج
+    treat(k, hold) { stopIdle(); sel = hov = null; fx = 0; tx = scenes?.[k] || null; tp = calm && !hold ? 1 : 0; play = !calm && !hold && !!tx; vyaw = 0; Object.assign(tgt, HOME, tx?.cam); onProgress(tp); dirty = true; kick(); return !!tx; },
     seek(p) { play = false; tp = clamp(p); dirty = true; kick(); },
     snap() { Object.assign(cur, tgt); draw(); }, // رسم فوري بدون حركة
     scenes,
