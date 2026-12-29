@@ -100,11 +100,11 @@ globalThis.EN = {
     "يسقط في وقته ليظهر السن الدائم": "It falls out in its own time for the adult tooth", "السن الدائم في مكانه": "The adult tooth is in its place",
     // الحالات والمراجعات
     "الحالة {0}": "Case {0}", "حالات قبل وبعد": "Before and after", "اسحب الخط في منتصف الصورة لتقارن بين شكل الأسنان قبل العلاج وبعده.": "Drag the line in the middle of the photo to compare the teeth before and after treatment.",
-    "قبل وبعد": "Before & after", "قبل العلاج وبعده": "Before and after", "اسحب الخط على الصورة وشاهد الفرق.": "Drag the line across the photo to see the difference.",
+    "قبل وبعد": "Before & after", "قبل العلاج وبعده": "Before and after", "اختر العلاج وشاهد الفرق.": "Pick a treatment and see the difference.", "شاهد الفرق بعد العلاج.": "See the difference after treatment.",
     "فينير": "Veneers", "شكل ولون جديدان للأسنان الأمامية": "A new shape and color for your front teeth", "تبييض الأسنان": "Whitening", "لون أفتح لأسنانك الطبيعية": "A lighter shade for your natural teeth",
     "أسنان مرتبة بعد التزاحم": "Crowded teeth brought into line", "سن ثابت مكان السن المفقود": "A fixed tooth where one was missing",
     "تركيبات الأسنان": "Crowns", "سن مكسور يستعيد شكله": "A broken tooth gets its shape back", "تنظيف الأسنان": "Cleaning", "إزالة الجير والتصبغات": "Tartar and stains removed",
-    "صورة توضيحية بالذكاء الاصطناعي": "AI-generated illustration", "صور «قبل وبعد» توضيحية بالذكاء الاصطناعي.": "The before and after photos are AI-generated illustrations.",
+    "صورة توضيحية": "Illustrative photo", "صور «قبل وبعد» توضيحية.": "The before and after photos are illustrative.",
     "صور توضيحية وليست حالات من المركز. تختلف النتيجة من شخص لآخر، ويحددها الطبيب بعد الكشف.": "These are illustrations, not our patients. Results vary from person to person, and the dentist will tell you what to expect after your check-up.",
     "احجز كشفًا لحالتك": "Book a check-up",
     "اختر الحالة": "Choose a case", "اسحب للمقارنة بين قبل وبعد": "Drag to compare before and after",

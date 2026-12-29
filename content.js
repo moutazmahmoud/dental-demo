@@ -120,12 +120,12 @@
 
   /* حالات قبل وبعد (#results): حالات العيادة المرفوعة من اللوحة. وقبل أن ترفعها، صور أشخاص بالذكاء الاصطناعي من photos/cases
      ومكتوب على كل صورة إنها توضيحية: مصريون في العربي وأجانب في الإنجليزي، وعلاجات تعلن عنها العيادة فقط (services ثم needs).
-     at: مكان الخط أول ما تفتح الحالة، من عرض الصورة، حتى تظهر المشكلة في ناحية «قبل» */
+     الصورتان في كل حالة لقطتان مختلفتان، فتظهران جنب بعض وليس بخط يُسحب فوقهما */
   const sampleCases = () => {
     const info = {
-      veneer: ["فينير", "شكل ولون جديدان للأسنان الأمامية", 46, 55], shine: ["تبييض الأسنان", "لون أفتح لأسنانك الطبيعية", 47, 53],
-      ortho: ["تقويم الأسنان", "أسنان مرتبة بعد التزاحم", 46, 53], implant: ["زراعة الأسنان", "سن ثابت مكان السن المفقود", 52, 50],
-      crown: ["تركيبات الأسنان", "سن مكسور يستعيد شكله", 44, 54], clean: ["تنظيف الأسنان", "إزالة الجير والتصبغات", 47, 53]
+      veneer: ["فينير", "شكل ولون جديدان للأسنان الأمامية"], shine: ["تبييض الأسنان", "لون أفتح لأسنانك الطبيعية"],
+      ortho: ["تقويم الأسنان", "أسنان مرتبة بعد التزاحم"], implant: ["زراعة الأسنان", "سن ثابت مكان السن المفقود"],
+      crown: ["تركيبات الأسنان", "سن مكسور يستعيد شكله"], clean: ["تنظيف الأسنان", "إزالة الجير والتصبغات"]
     };
     const kinds = { veneer: "veneer", shine: "shine", brace: "ortho", aligner: "ortho", implant: "implant", crown: "crown", clean: "clean" };
     const more = { cosmetic: ["veneer", "تجميل الأسنان"], ortho: ["ortho", "تقويم الأسنان"], implant: ["implant", "زراعة الأسنان"] };
@@ -133,9 +133,9 @@
     base.services.forEach(([icon, name]) => add(kinds[icon] || (/تركيبات/.test(name) && "crown"), name));
     (base.needs || []).forEach(n => more[n] && add(...more[n]));
     return Object.entries(found).slice(0, 3).map(([k, svc]) => {
-      const [title, note, ar, ltr] = info[k], src = `photos/cases/${en ? "en" : "ar"}-${k}`;
+      const [title, note] = info[k], src = `photos/cases/${en ? "en" : "ar"}-${k}`;
       const name = k === "veneer" && !/فينير|عدسات|قشور/.test(svc) ? "تجميل الأسنان" : title;
-      return { ai: true, title: T(name), note: T(note), svc, at: en ? ltr : ar, thumb: src + ".webp", before: src + "-before.webp", after: src + "-after.webp" };
+      return { ai: true, title: T(name), note: T(note), svc, thumb: src + ".webp", before: src + "-before.webp", after: src + "-after.webp" };
     });
   };
   const own = (site.cases || []).filter(x => x.before && x.after);
@@ -216,9 +216,9 @@
         servicesTitle: c.servicesTitle || T("الخدمات"), servicesNav: T("العلاجات"), servicesNote: T("رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف."),
         gallery: "",
         reviews: "",
-        casesTitle: T("قبل العلاج وبعده"), casesHint: T("اسحب الخط على الصورة وشاهد الفرق."),
+        casesTitle: T("قبل العلاج وبعده"), casesHint: T(CASES.length > 1 ? "اختر العلاج وشاهد الفرق." : "شاهد الفرق بعد العلاج."),
         book: T("اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة."),
-        base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`) + (CASES.some(x => x.ai) ? " " + T("صور «قبل وبعد» توضيحية بالذكاء الاصطناعي.") : "")
+        base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`) + (CASES.some(x => x.ai) ? " " + T("صور «قبل وبعد» توضيحية.") : "")
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
       const f = document.getElementById("facts");
