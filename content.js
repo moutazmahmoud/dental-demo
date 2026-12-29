@@ -118,6 +118,29 @@
   }
   const site = Object.assign({}, DEFAULTS, saved || {});
 
+  /* حالات قبل وبعد (#results): حالات العيادة المرفوعة من اللوحة. وقبل أن ترفعها، صور أشخاص بالذكاء الاصطناعي من photos/cases
+     ومكتوب على كل صورة إنها توضيحية: مصريون في العربي وأجانب في الإنجليزي، وعلاجات تعلن عنها العيادة فقط (services ثم needs).
+     at: مكان الخط أول ما تفتح الحالة، من عرض الصورة، حتى تظهر المشكلة في ناحية «قبل» */
+  const sampleCases = () => {
+    const info = {
+      veneer: ["فينير", "شكل ولون جديدان للأسنان الأمامية", 46, 55], shine: ["تبييض الأسنان", "لون أفتح لأسنانك الطبيعية", 47, 53],
+      ortho: ["تقويم الأسنان", "أسنان مرتبة بعد التزاحم", 46, 53], implant: ["زراعة الأسنان", "سن ثابت مكان السن المفقود", 52, 50],
+      crown: ["تركيبات الأسنان", "سن مكسور يستعيد شكله", 44, 54], clean: ["تنظيف الأسنان", "إزالة الجير والتصبغات", 47, 53]
+    };
+    const kinds = { veneer: "veneer", shine: "shine", brace: "ortho", aligner: "ortho", implant: "implant", crown: "crown", clean: "clean" };
+    const more = { cosmetic: ["veneer", "تجميل الأسنان"], ortho: ["ortho", "تقويم الأسنان"], implant: ["implant", "زراعة الأسنان"] };
+    const found = {}, add = (k, svc) => { if (k) found[k] = found[k] || svc; };
+    base.services.forEach(([icon, name]) => add(kinds[icon] || (/تركيبات/.test(name) && "crown"), name));
+    (base.needs || []).forEach(n => more[n] && add(...more[n]));
+    return Object.entries(found).slice(0, 3).map(([k, svc]) => {
+      const [title, note, ar, ltr] = info[k], src = `photos/cases/${en ? "en" : "ar"}-${k}`;
+      const name = k === "veneer" && !/فينير|عدسات|قشور/.test(svc) ? "تجميل الأسنان" : title;
+      return { ai: true, title: T(name), note: T(note), svc, at: en ? ltr : ar, thumb: src + ".webp", before: src + "-before.webp", after: src + "-after.webp" };
+    });
+  };
+  const own = (site.cases || []).filter(x => x.before && x.after);
+  window.CASES = !REAL ? site.cases || [] : own.length ? own : sampleCases();
+
   window.CLINIC = CLINIC;
   window.REAL = REAL;
   window.SITE = site;
@@ -193,8 +216,9 @@
         servicesTitle: c.servicesTitle || T("الخدمات"), servicesNav: T("العلاجات"), servicesNote: T("رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف."),
         gallery: "",
         reviews: "",
+        casesTitle: T("قبل العلاج وبعده"), casesHint: T("اسحب الخط على الصورة وشاهد الفرق."),
         book: T("اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة."),
-        base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`)
+        base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`) + (CASES.some(x => x.ai) ? " " + T("صور «قبل وبعد» توضيحية بالذكاء الاصطناعي.") : "")
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
       const f = document.getElementById("facts");
@@ -203,14 +227,14 @@
         const main = [c.city, c.address || "", c.phone];
         f.querySelector(".brs").innerHTML = [main, ...(c.branches || [])].map(([n, a, p]) => `<li><b>${n}</b><span>${a}</span><a href="tel:+2${p}" dir="ltr">${p}</a></li>`).join("");
         document.querySelector(".book .side").append(f.querySelector(".brs"));
-        // ترتيب واحد لكل العيادات: الصور، من نحن، العلاجات، الحالات، المراجعات، ثم الحجز ومعه العنوان والخريطة
+        // ترتيب واحد لكل العيادات: الصور، من نحن، قبل وبعد، العلاجات، المراجعات، ثم الحجز ومعه العنوان والخريطة
         const end = document.getElementById("book");
-        ["gallery", "facts", "services", "results", "reviews"].forEach(id => end.before(document.getElementById(id)));
+        ["gallery", "facts", "results", "services", "reviews"].forEach(id => end.before(document.getElementById(id)));
         all('a[href="#where"]').forEach(a => { a.href = "#book"; });
         // قسم بلا محتوى حقيقي لا يظهر، ويعود وحده عندما تضيف العيادة محتواه من لوحة التحكم
         const real = {
           gallery: site.gallery.some(g => !g.sample),
-          results: (site.cases || []).some(x => x.before && x.after),
+          results: CASES.length,
           reviews: site.reviews.length || site.rating || c.score
         };
         for (const id in real) if (!real[id]) {

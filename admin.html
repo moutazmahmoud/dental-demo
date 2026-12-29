@@ -635,7 +635,7 @@ $("caseList").addEventListener("click", e => { const d = e.target.closest("[data
 $("addCase").addEventListener("click", () => { data.cases.push({ title: "", note: "", art: "whiten", before: "", after: "" }); drawCases(); mark(); });
 drawCases();
 
-if (REAL) document.querySelector("#caseList").previousElementSibling.textContent = "ارفع صورة قبل العلاج وصورة بعده لكل حالة، بعد موافقة المريض. يظهر القسم في الموقع عندما تكتمل صورتا أول حالة.";
+if (REAL) document.querySelector("#caseList").previousElementSibling.textContent = "ارفع صورة قبل العلاج وصورة بعده لكل حالة، بعد موافقة المريض. يعرض الموقع الآن صورًا توضيحية مكتوبًا عليها ذلك، وتحل حالاتكم مكانها عندما تكتمل صورتا أول حالة.";
 
 /* ---------- الحفظ ---------- */
 $("saveAll").addEventListener("click", () => {
