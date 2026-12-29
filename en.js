@@ -11,6 +11,8 @@ globalThis.EN = {
     // أعلى الصفحة
     "تصوّر مقترح، وليس الموقع الرسمي": "Proposed design, not the official site",
     "شاهد لوحة التحكم": "Dashboard",
+    "عايز الموقع ده لعيادتك؟": "Want this site for your clinic?", "عايز الموقع؟": "Want this site?",
+    "السلام عليكم، شفت نموذج موقع {0} وعايز أعرف التفاصيل.": "Hello, I saw the website you designed for {0} and I'd like to know more.",
     "أقسام الصفحة": "Page sections",
     "من نحن": "About us", "العلاجات": "Treatments", "التقييمات": "Reviews", "الموقع": "Location",
     "اتصل بالمركز": "Call the clinic", "اتصل الآن": "Call now", "احجز عبر واتساب": "Book on WhatsApp",
@@ -25,7 +27,7 @@ globalThis.EN = {
     "أهلًا بك،": "Welcome!", "كيف نساعدك؟": "How can we help?", "اختر ما يناسبك": "Pick one to start",
     "رسم الأسنان، اختر السن الذي يؤلمك": "Tooth chart, choose the tooth that hurts",
     "أي سن يؤلمك؟": "Which tooth hurts?", "اضغط على السن من الرسم، كأنك تنظر في المرآة": "Tap it on the chart, as if you were looking in a mirror",
-    "الأسنان العلوية": "Upper teeth", "الأسنان السفلية": "Lower teeth", "يمينك": "Right", "يسارك": "Left", "لم تختر سنًا بعد": "No tooth chosen yet", "التالي": "Next",
+    "الأسنان العلوية": "Upper teeth", "الأسنان السفلية": "Lower teeth", "يمينك": "Right", "يسارك": "Left", "لا أعرف أي سن": "Not sure which tooth", "التالي": "Next",
     // ماذا يحتاج المريض (goals في index.html): الأزرار، ثم الاختيارات، ثم الشرح والرسالة
     "ماذا تحتاج؟": "What do you need?", "ألم في سن": "Tooth pain", "ابتسامة أجمل": "Nicer smile", "لطفلي": "My child",
     "ما الذي تحب تغييره؟": "What would you like to change?", "كم سنًا تريد تعويضه؟": "How many teeth do you want to replace?", "ما الذي يحتاجه طفلك؟": "What does your child need?",
@@ -54,16 +56,22 @@ globalThis.EN = {
     "إلغاء الاختيار": "Clear selection", "ما الذي تشعر به في هذا السن؟": "What do you feel in this tooth?", "تغيير": "Change",
     "ألم": "Pain", "حساسية من الساخن والبارد": "Sensitive to hot and cold", "كسر": "Broken or chipped", "تغيّر في اللون": "Change in color",
     "سقوط الحشو": "Lost filling", "نزيف من اللثة": "Bleeding gums", "ألم أثناء ظهوره": "Pain as it comes in", "سن مفقود": "Missing tooth",
-    "قد يكون التسوس وصل إلى العصب أو اقترب منه. يحدد الكشف إن كان الحشو كافيًا أم تحتاج إلى علاج العصب.": "Decay may have reached the nerve or come close to it. The check-up shows whether a filling is enough or you need root canal treatment.",
-    "قد يكون السبب تآكلًا في المينا أو انحسارًا في اللثة، ويحدد الكشف العلاج الأنسب.": "The cause may be worn enamel or receding gums. The check-up shows which treatment suits you.",
-    "حسب حجم الكسر: ترميم بحشو تجميلي، أو تاج إذا كان الكسر كبيرًا.": "It depends on the size of the break: a tooth-colored filling, or a crown if the break is large.",
-    "قد يكون السبب تصبغًا أو تسوسًا أو حشوًا قديمًا، ولكل سبب علاج مختلف يحدده الكشف.": "The cause may be staining, decay or an old filling. Each has a different treatment, and the check-up shows which one.",
-    "نفحص أولًا وجود تسوس تحت الحشو القديم قبل وضع حشو جديد. يُفضّل ألا تتأخر حتى لا يصل التسوس إلى العصب.": "We first look for decay under the old filling before placing a new one. It is better not to wait, so decay does not reach the nerve.",
-    "كثيرًا ما يكون السبب تراكم الجير حول الأسنان، ويبدأ العلاج عادة بالتنظيف.": "The cause is often tartar build-up around the teeth, and treatment usually starts with a cleaning.",
-    "ضرس العقل المائل قد يضغط على الضرس المجاور. يفحصه الطبيب ويخبرك إن كان يحتاج إلى خلع.": "A tilted wisdom tooth can press on the tooth next to it. The dentist examines it and tells you if it needs to come out.",
+    "للألم أكثر من سبب، ويعرفه الطبيب بعد الكشف. احجز موعدك ولا تنتظر حتى يزيد.": "Pain has more than one cause, and the dentist finds it at the check-up. Book your visit and don't wait for it to get worse.",
+    "للحساسية أكثر من سبب، ويعرفه الطبيب بعد الكشف ويختار معك ما يناسبك.": "Sensitivity has more than one cause. The dentist finds it at the check-up and chooses with you what suits you.",
+    "يفحص الطبيب حجم الكسر ومكانه، ثم يوضح لك طرق ترميمه.": "The dentist checks the size and place of the break, then explains the ways to repair it.",
+    "لتغيّر اللون أكثر من سبب، ولكل سبب علاج مختلف يوضحه لك الطبيب بعد الكشف.": "A change in color has more than one cause. Each has a different treatment, and the dentist explains yours after the check-up.",
+    "يفحص الطبيب السن أولًا، ثم يختار الحشو المناسب. يُفضّل ألا تتأخر.": "The dentist checks the tooth first, then chooses the right filling. It is better not to wait.",
+    "لنزيف اللثة أكثر من سبب، ويعرفه الطبيب بعد الكشف ويوضح لك ما تحتاج إليه.": "Bleeding gums have more than one cause. The dentist finds it at the check-up and explains what you need.",
+    "يفحص الطبيب ضرس العقل، ويخبرك إن كان يحتاج إلى متابعة أو علاج.": "The dentist checks the wisdom tooth and tells you if it needs follow-up or treatment.",
+    "يحدد الطبيب السن في الكشف": "The dentist will find the tooth", "اختر ما تشعر به": "Pick what you feel",
+    "السلام عليكم، أعاني من ألم في أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.": "Hello, I have tooth pain but I'm not sure which tooth. I'd like to book a check-up at {0}.",
+    "السلام عليكم، أعاني من حساسية من الساخن والبارد ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.": "Hello, my teeth are sensitive to hot and cold but I'm not sure which tooth. I'd like to book a check-up at {0}.",
+    "السلام عليكم، لدي كسر في أحد أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.": "Hello, one of my teeth is broken or chipped but I'm not sure which one. I'd like to book a check-up at {0}.",
+    "السلام عليكم، سقط حشو من أحد أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.": "Hello, I lost a filling but I'm not sure which tooth it came from. I'd like to book a check-up at {0}.",
+    "السلام عليكم، أعاني من نزيف في اللثة ولا أعرف مكانه بالضبط. أرغب في حجز موعد كشف في {0}.": "Hello, my gums bleed but I'm not sure where exactly. I'd like to book a check-up at {0}.",
     "يمكن تعويض السن المفقود بالزراعة أو بالتركيبات، ويخبرك الطبيب بالأنسب لك بعد الكشف.": "A missing tooth can be replaced with an implant or a bridge. The dentist tells you which suits you after the check-up.",
     "اسمك": "Your name", "اليوم المناسب": "Preferred day", "أقرب موعد متاح": "First available",
-    "أرسل حالتك عبر واتساب": "Send your case on WhatsApp", "هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.": "This is not a diagnosis. The dentist confirms your case after the check-up.",
+    "أرسل حالتك عبر واتساب": "Send your case on WhatsApp",
     // رسالة السن المختار: جملة كاملة لكل مشكلة، و{0} السن و{1} رقمه و{2} العيادة
     "msg:ألم": "Hello, I have pain in my {0} (tooth {1}). I'd like to book a check-up at {2}.",
     "msg:حساسية من الساخن والبارد": "Hello, my {0} (tooth {1}) is sensitive to hot and cold. I'd like to book a check-up at {2}.",
@@ -81,7 +89,6 @@ globalThis.EN = {
     "أهلًا بك في {0}": "Welcome to {0}", "تابعنا على فيسبوك": "Follow us on Facebook", "أطباؤنا": "Our dentists",
     "الخدمات": "Services", "اختر العلاج وشاهد خطواته على الفك.": "Choose a treatment and watch its steps on the jaw.",
     "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.": "A simplified illustration. Your dentist sets your treatment steps after the check-up.",
-    "يحدد الطبيب خطوات علاجك بعد الكشف.": "Your dentist sets your treatment steps after the check-up.",
     "بعد الكشف": "After the check-up", "{0} جنيه": "EGP {0}", "احجز كشفًا": "Book a check-up", "اسألنا على واتساب": "Ask us on WhatsApp",
     "السلام عليكم، أرغب في الاستفسار عن {0} في {1}.": "Hello, I have a question about {0} at {1}.",
     "إعادة العرض": "Replay", "قبل": "Before", "بعد": "After", "خطوات العلاج، من قبل إلى بعد": "Treatment steps, from before to after",
@@ -122,7 +129,7 @@ globalThis.EN = {
     "مواعيد العمل": "Opening hours", "مواعيد فرع {0}": "{0} branch hours", "{0} إلى {1}": "{0} to {1}", "{0} و{1}": "{0} and {1}", "من {0} حتى {1}": "{0} to {1}", "مغلق": "Closed",
     "الأحد": "Sunday", "الاثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday",
     "طلب موعد": "Request a visit", "الاسم": "Name", "مثال: أحمد محمد": "Your name", "الخدمة": "Service",
-    "أرسل الطلب عبر واتساب": "Send on WhatsApp", "لا نشارك بياناتك مع أي جهة.": "We don't share your details with anyone.",
+    "أرسل الطلب عبر واتساب": "Send on WhatsApp", "يتأكد موعدك بعد ردنا عليك على واتساب.": "Your visit is confirmed once we reply on WhatsApp.",
     "كشف": "Check-up", "ألم في الأسنان": "Toothache", "غير متأكد، أحتاج استشارة": "Not sure, I need advice",
     "تقويم الأسنان": "Braces", "متابعة تقويم": "Braces follow-up", "زراعة الأسنان": "Dental implants", "تجميل الأسنان": "Cosmetic dentistry", "أسنان طفلي": "My child's teeth",
     "اكتب اسمك حتى نتمكن من تأكيد الموعد.": "Please write your name so we can confirm your visit.",
@@ -215,7 +222,7 @@ globalThis.EN = {
       ],
       said: [
         ["Clean and sterile", "Infection control is part of every visit."],
-        ["We respect your time", "We see you at the time you booked."],
+        ["We respect your time", "We do our best to see you on time."],
         ["Your comfort during treatment", "We work gently and check on you at every step."]
       ],
       shots: ["At Africa Health ExCon", "At the IDCO conference", "A lecture at Galala University"]
@@ -241,7 +248,7 @@ globalThis.EN = {
         ["Dental implants", "For a missing tooth, once we are sure the gum around it is healthy."]
       ],
       said: [
-        ["On-time appointments", "You go in at your time, without a long wait."],
+        ["On-time appointments", "We do our best to keep your wait short."],
         ["Clean in every detail", "A clean, sterile clinic at every visit."],
         ["A comfortable cleaning", "We work gently and look after your comfort until the end."]
       ],
@@ -357,7 +364,7 @@ globalThis.EN = {
         ["Repeat root canal treatment", "For a tooth that was treated before and hurts again, or has inflammation around it."]
       ],
       said: [
-        ["On-time appointments", "We see you at the time you booked."],
+        ["On-time appointments", "We do our best to see you at the time you booked."],
         ["Clean and sterile", "A clean clinic, and sterilized instruments for every patient."],
         ["Careful work", "We give every tooth the time and focus it needs."]
       ],
@@ -389,7 +396,7 @@ globalThis.EN = {
       said: [
         ["Experience with implants", "We plan your case carefully and follow it with you after the implant is fitted."],
         ["Clean and sterile", "Sterilized instruments and a tidy place."],
-        ["On-time appointments", "We see you at the time you booked."]
+        ["On-time appointments", "We do our best to see you at the time you booked."]
       ],
       shots: ["Reception", "Treatment room", ""],
       door: "The center's sign on Street 218"
@@ -417,7 +424,7 @@ globalThis.EN = {
       said: [
         ["Skilled hands", "Careful work and a kind manner."],
         ["Modern equipment", "We use it for check-ups and treatment."],
-        ["On time", "We keep to our appointments so you don't wait."]
+        ["On time", "We do our best to keep to our appointments, so you don't wait."]
       ],
       shots: ["", "At work", "Reception"]
     }

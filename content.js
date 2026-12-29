@@ -1,6 +1,7 @@
 /* بيانات الموقع: كل ما يعدّله صاحب العيادة من لوحة التحكم موجود هنا.
    لوحة التحكم تحفظ نسخة معدّلة، والصفحة تقرأها بدل القيم الافتراضية. */
 (function () {
+  const SELLER = "201060260204"; // واتساب مصمم الموقع، لصاحب العيادة اللي عجبه النموذج (بالصيغة الدولية من غير +). فاضي = الزرار مش بيظهر
   const DEFAULTS = {
     phone: "01000000000",          // رقم الاتصال كما يظهر للمرضى
     whatsapp: "201000000000",       // رقم واتساب بالصيغة الدولية بدون +
@@ -211,6 +212,7 @@
       if (en) texts.copyright = "© 2026 " + c.full;
       const real = {
         demo: T("تصوّر مقترح، وليس الموقع الرسمي"),
+        bookNote: T("يتأكد موعدك بعد ردنا عليك على واتساب."),
         kick: c.facts[0].join(" "), lede: c.intro,
         services: T("اختر العلاج وشاهد خطواته على الفك."),
         servicesTitle: c.servicesTitle || T("الخدمات"), servicesNav: T("العلاجات"), servicesNote: T("رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف."),
@@ -221,6 +223,8 @@
         base: T(`تصوّر مقترح للعرض وليس الموقع الرسمي. المعلومات والصور من ${c.fb ? "صفحة المركز على فيسبوك وخرائط جوجل" : "صفحة العيادة على خرائط جوجل"}.`) + (CASES.some(x => x.ai) ? " " + T("صور «قبل وبعد» توضيحية.") : "")
       };
       all("[data-real]").forEach(e => { e.textContent = real[e.dataset.real] ?? ""; });
+      const bar = document.querySelector(".demobar .wrap");
+      if (bar && SELLER) bar.insertAdjacentHTML("beforeend", `<a class="own" target="_blank" rel="noopener" href="https://wa.me/${SELLER}?text=${encodeURIComponent(T("السلام عليكم، شفت نموذج موقع {0} وعايز أعرف التفاصيل.", c.name))}"><span class="lg">${T("عايز الموقع ده لعيادتك؟")}</span><span class="sht">${T("عايز الموقع؟")}</span></a>`);
       const f = document.getElementById("facts");
       if (f) {
         f.hidden = false;

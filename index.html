@@ -249,7 +249,9 @@ html.real .foot ul{gap:0}html.real .foot li a{display:inline-flex;align-items:ce
 /* الهيرو: عنوان وزر واحد، وبجانبهما الشخصية */
 html.real :is(section,li,a)[hidden]{display:none}
 html.real .hero .acts .call,html.real .top .btn.call{display:none}
-html.real .demobar a{background:#fff}html.real .demobar .wrap{flex-wrap:nowrap}@media(max-width:380px){html.real .demobar .wrap{gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}html.real .demobar a{font-size:12px;padding-inline:10px}}
+html.real .demobar a{background:#fff}html.real .demobar .wrap{flex-wrap:nowrap}
+html.real .demobar a:has(~.own){background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}.demobar .sht{display:none}
+@media(max-width:600px){.demobar:has(.own) svg,.demobar .own .lg{display:none}.demobar .own .sht{display:inline}html.real .demobar:has(.own) .wrap{gap:8px;padding:5px 12px;font-size:12px;line-height:1.3;text-align:start}html.real .demobar:has(.own) span:first-child{flex:1;text-wrap:balance}html.real .demobar:has(.own) a{min-height:32px;padding:0 11px;font-size:12px;white-space:nowrap}}@media(max-width:380px){html.real .demobar .wrap{gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}html.real .demobar a{font-size:12px;padding-inline:10px}}
 html.real .hero h1{text-wrap:balance}html.s-deep.real .hero h1{line-height:1.36}
 @media(max-width:640px){
   html.real .top .btn.hcall{display:inline-flex}
@@ -315,7 +317,8 @@ html.real #arch{width:auto;max-width:100%;height:clamp(214px,calc(100svh - 566px
 html.real #arch .t{animation:none;opacity:1}html.real #arch .b{fill:#fff;stroke:color-mix(in srgb,var(--soft) 55%,#fff);stroke-width:1.5}
 html.real #arch .t:is(:hover,:focus-visible) .b{fill:color-mix(in srgb,var(--blue) 14%,#fff);stroke:var(--blue)}html.real #arch .t.on .b{fill:var(--blue);stroke:var(--blue)}
 html.real #arch .jaw{font-size:13px;fill:var(--soft)}html.real #arch .side{font-size:12px}
-.tgo{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}.tgo b{font-weight:600;font-size:16px;line-height:1.5}.tgo b.no{font-weight:400;color:var(--soft)}
+.tgo{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}.tgo b{font-weight:600;font-size:16px;line-height:1.5}.tgo b:empty,.tgo [hidden]{display:none}
+.tgo .dk{min-height:48px;padding:0 4px;border:0;background:none;color:var(--ink);font-family:inherit;font-weight:500;font-size:16px;line-height:1.5;text-align:start;text-decoration:underline;text-underline-offset:6px;cursor:pointer}
 .tgo .btn{flex:none;min-height:48px;padding-inline:28px;border:0;font-family:inherit;cursor:pointer}html.real .hero .tgo .btn{background:var(--blue);color:var(--blueink)}html.real .hero .tgo .btn:disabled{opacity:.42;cursor:default}
 /* اختيارات كل طريق: سطر لكل اختيار */
 .opts{display:grid;gap:8px}
@@ -429,7 +432,8 @@ html.real .menu{display:contents}.cl{grid-column:1}
 .cb .btn{background:#fff;color:#14242a}.cb .ac a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-underline-offset:6px}
 .cst{position:relative;grid-area:1/2/4/3;align-self:center}
 .cst canvas{display:block;width:100%;height:clamp(360px,calc(100svh - 270px),620px);touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(transparent,#000 8% 92%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 8% 92%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
-.cst canvas:active{cursor:grabbing}.cst.ready canvas{opacity:1}
+.cst canvas:active{cursor:grabbing}.cst.ready canvas{opacity:1}.cst.still::after{display:none}html.real .services:has(.still) .sh p{display:none}
+.cst img{display:block;width:100%;height:clamp(300px,calc(100svh - 270px),560px);object-fit:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
 .cst:not(.ready)::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:3px solid #ffffff38;border-top-color:#fff;animation:jspin .9s linear infinite}
 .ccap{min-height:1.6em;text-align:center;font:600 clamp(18px,1.7vw,22px)/1.6 Alexandria,sans-serif}
 .s-light .ccap{font-family:"Readex Pro",Alexandria,sans-serif}.s-luxe .ccap{font-family:"El Messiri",Alexandria,sans-serif}
@@ -444,7 +448,7 @@ html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,760px)}.menu
 @media(max-width:940px){
   html.real .services::before{background:radial-gradient(90% 34% at 50% 34%,var(--glow),transparent 74%)}
   html.real .services .wrap,html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,1fr)}html.real .services .sh{margin-bottom:6px}html.real .services .sh p{font-size:16.5px}
-  .cst{grid-area:2/1/3/2;margin:0 -20px 10px}.cl,html.real .services .note{grid-row:auto}.cst canvas{height:clamp(270px,40svh,380px)}.cbar{padding-inline:20px}
+  .cst{grid-area:2/1/3/2;margin:0 -20px 10px}.cl,html.real .services .note{grid-row:auto}.cst canvas,.cst img{height:clamp(270px,40svh,380px)}.cbar{padding-inline:20px}
   .ci button{min-height:54px;padding:8px 0}.cb p{font-size:16.5px}.cb .ac{padding:12px 3px 18px}
 }
 /* طلب من الهيرو: الاسم واليوم داخل الكارت نفسه */
@@ -874,7 +878,7 @@ form small{grid-column:1/-1;color:var(--soft);font-size:13px;text-align:center}
       <label class="full lonly">ملاحظات (اختياري)<textarea id="fNote" placeholder="مثال: ألم في ضرس العقل منذ يومين"></textarea></label>
       <p id="formErr" role="alert"></p>
       <button class="btn" type="submit">أرسل الطلب عبر واتساب</button>
-      <small>لا نشارك بياناتك مع أي جهة.</small>
+      <small data-real="bookNote">لا نشارك بياناتك مع أي جهة.</small>
     </form>
   </div>
 </section>
@@ -1052,7 +1056,11 @@ else { // العلاجات: قائمة، والفك بجانبها يعرض خط
     const t = T(care?.scenes[list[now][0]]?.steps.filter(s => s[0] <= p + .001).pop()?.[1] || "");
     if (cap.textContent !== t) { cap.textContent = t; range.setAttribute("aria-valuetext", t); }
   };
-  const run = () => { if (care && seen) box.classList.toggle("none", !care.treat(list[now][0])); };
+  let still = null; // صورة ثابتة للعلاج لو الجهاز لا يعرض الفك ثلاثي الأبعاد
+  const run = () => {
+    if (still) { still.src = `photos/jaw/${list[now][0]}.webp`; still.alt = list[now][1]; }
+    else if (care && seen) box.classList.toggle("none", !care.treat(list[now][0]));
+  };
   const open = i => {
     now = i;
     items.forEach((x, j) => { x.classList.toggle("on", j === i); x.querySelector("button").setAttribute("aria-expanded", j === i); });
@@ -1066,7 +1074,13 @@ else { // العلاجات: قائمة، والفك بجانبها يعرض خط
   });
   range.addEventListener("input", () => { care?.seek(range.value / 100); progress(range.value / 100); });
   if (list.length) open(0);
-  const flat = () => { care = null; menu.classList.add("flat"); };
+  const flat = () => {
+    care = null; if (!list.length) return menu.classList.add("flat");
+    if (still) return;
+    box.classList.add("still"); box.innerHTML = "<img>"; still = box.firstChild;
+    still.onload = () => menu.classList.remove("flat"); still.onerror = () => menu.classList.add("flat"); // علاج بلا صورة: القائمة وحدها
+    run();
+  };
   if (!list.length || !window.WebGL2RenderingContext) flat();
   else {
     const once = (margin, th, f) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); f(); } }, { rootMargin: margin, threshold: th }); io.observe(box); };
@@ -1404,11 +1418,13 @@ const problems = {
 // العيادة الحقيقية: من غير أشعة أو نتائج لم تعلن عنها العيادة
 const IMPLANT = REAL && ((CLINIC.needs || ["implant"]).includes("implant") || (CLINIC.services || []).some(x => /زراعة|implant/i.test(x[1])));
 if (REAL) Object.assign(problems, {
-  "ألم": ["قد يكون التسوس وصل إلى العصب أو اقترب منه. يحدد الكشف إن كان الحشو كافيًا أم تحتاج إلى علاج العصب.", ""],
-  "حساسية من الساخن والبارد": ["قد يكون السبب تآكلًا في المينا أو انحسارًا في اللثة، ويحدد الكشف العلاج الأنسب.", ""],
-  "نزيف من اللثة": ["كثيرًا ما يكون السبب تراكم الجير حول الأسنان، ويبدأ العلاج عادة بالتنظيف.", ""],
-  "ألم أثناء ظهوره": ["ضرس العقل المائل قد يضغط على الضرس المجاور. يفحصه الطبيب ويخبرك إن كان يحتاج إلى خلع.", ""],
-  "تغيّر في اللون": ["قد يكون السبب تصبغًا أو تسوسًا أو حشوًا قديمًا، ولكل سبب علاج مختلف يحدده الكشف.", ""],
+  "ألم": ["للألم أكثر من سبب، ويعرفه الطبيب بعد الكشف. احجز موعدك ولا تنتظر حتى يزيد.", ""],
+  "حساسية من الساخن والبارد": ["للحساسية أكثر من سبب، ويعرفه الطبيب بعد الكشف ويختار معك ما يناسبك.", ""],
+  "كسر": ["يفحص الطبيب حجم الكسر ومكانه، ثم يوضح لك طرق ترميمه.", ""],
+  "سقوط الحشو": ["يفحص الطبيب السن أولًا، ثم يختار الحشو المناسب. يُفضّل ألا تتأخر.", ""],
+  "نزيف من اللثة": ["لنزيف اللثة أكثر من سبب، ويعرفه الطبيب بعد الكشف ويوضح لك ما تحتاج إليه.", ""],
+  "ألم أثناء ظهوره": ["يفحص الطبيب ضرس العقل، ويخبرك إن كان يحتاج إلى متابعة أو علاج.", ""],
+  "تغيّر في اللون": ["لتغيّر اللون أكثر من سبب، ولكل سبب علاج مختلف يوضحه لك الطبيب بعد الكشف.", ""],
   "سن مفقود": ["يمكن تعويض السن المفقود بالزراعة أو بالتركيبات، ويخبرك الطبيب بالأنسب لك بعد الكشف.", ""]
 });
 /* ماذا يحتاج المريض: سن يؤلمه (الاختيار من رسم الأسنان)، أو ابتسامة أجمل، أو سن مفقود، أو طفله.
@@ -1437,11 +1453,18 @@ if (REAL) {
   ]);
 }
 let goal = null, opt = null, person = null;
-let ask = 0; // «ألم في سن» في العيادات الحقيقية: 1 يختار السن من الرسم، 2 يحدد ما يشعر به
+let ask = 0; // «ألم في سن» في العيادات الحقيقية: 1 يختار السن من الرسم، 2 يحدد ما يشعر به، 3 لا يعرف أي سن فيحدد ما يشعر به فقط
+const UNSURE = { // رسالة من لا يعرف أي سن يؤلمه
+  "ألم": "السلام عليكم، أعاني من ألم في أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.",
+  "حساسية من الساخن والبارد": "السلام عليكم، أعاني من حساسية من الساخن والبارد ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.",
+  "كسر": "السلام عليكم، لدي كسر في أحد أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.",
+  "سقوط الحشو": "السلام عليكم، سقط حشو من أحد أسناني ولا أعرف أي سن بالضبط. أرغب في حجز موعد كشف في {0}.",
+  "نزيف من اللثة": "السلام عليكم، أعاني من نزيف في اللثة ولا أعرف مكانه بالضبط. أرغب في حجز موعد كشف في {0}."
+};
 const panel = document.getElementById("panel"), stepEls = [...document.querySelectorAll("#psteps li")];
 let cur = null, prob = null, leadMsg = "";
 const lead = { name: "", day: "" }; // يبقى مكتوبًا لو اختار المريض سنًا آخر
-const leadForm = (txt, msg, send, note) => `<div class="advice"><p>${T(txt)}</p><div class="lead2"><input id="lName" autocomplete="name" placeholder="${T("اسمك")}" aria-label="${T("اسمك")}" value="${esc(lead.name)}"><select id="lDay" aria-label="${T("اليوم المناسب")}">${dayNames.map(d => option(d, T(d), d === lead.day ? " selected" : "")).join("")}</select></div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener" data-lead>${T(send)}</a><small>${T(note)}</small></div>`;
+const leadForm = (txt, msg, send) => `<div class="advice"><p>${T(txt)}</p><div class="lead2"><input id="lName" autocomplete="name" placeholder="${T("اسمك")}" aria-label="${T("اسمك")}" value="${esc(lead.name)}"><select id="lDay" aria-label="${T("اليوم المناسب")}">${dayNames.map(d => option(d, T(d), d === lead.day ? " selected" : "")).join("")}</select></div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener" data-lead>${T(send)}</a><small>${T("يتأكد موعدك بعد ردنا عليك على واتساب.")}</small></div>`;
 const setStep = n => stepEls.forEach((li, i) => li.classList.toggle("on", i <= n));
 function render() {
   let out;
@@ -1450,10 +1473,17 @@ function render() {
     if (!opt) out = `<p class="q"><span>${T(goal.name)}</span>${x}</p><p class="hint">${T(goal.ask)}</p><div class="opts">${goal.opts.map(([n, , k], i) => `<button type="button" data-opt="${i}">${icon(k)}${T(n)}</button>`).join("")}</div>`;
     else {
       leadMsg = T(opt[5], CLINIC.name);
-      out = `<p class="q"><span>${T(opt[0])}</span>${goal.opts.length > 1 ? `<button class="back" type="button" data-back>${T("تغيير")}</button>` : x}</p>` + leadForm(opt[4], leadMsg, "أرسل طلبك عبر واتساب", "يحدد الطبيب خطوات علاجك بعد الكشف.");
+      out = `<p class="q"><span>${T(opt[0])}</span>${goal.opts.length > 1 ? `<button class="back" type="button" data-back>${T("تغيير")}</button>` : x}</p>` + leadForm(opt[4], leadMsg, "أرسل طلبك عبر واتساب");
     }
   } else if (ask === 1) {
-    out = `<p class="q"><span>${T("أي سن يؤلمك؟")}</span><button class="back x" type="button" data-close aria-label="${T("إلغاء الاختيار")}">×</button></p><p class="hint">${T("اضغط على السن من الرسم، كأنك تنظر في المرآة")}</p><div class="tch"></div><div class="tgo"><b aria-live="polite"></b><button class="btn" type="button" data-next>${T("التالي")}</button></div>`;
+    out = `<p class="q"><span>${T("أي سن يؤلمك؟")}</span><button class="back x" type="button" data-close aria-label="${T("إلغاء الاختيار")}">×</button></p><p class="hint">${T("اضغط على السن من الرسم، كأنك تنظر في المرآة")}</p><div class="tch"></div><div class="tgo"><b aria-live="polite"></b><button class="dk" type="button" data-unsure>${T("لا أعرف أي سن")}</button><button class="btn" type="button" data-next>${T("التالي")}</button></div>`;
+  } else if (ask === 3) {
+    const back = to => `<button class="back" type="button" ${to}>${T("تغيير")}</button>`;
+    if (!prob) out = `<p class="q"><span>${T("يحدد الطبيب السن في الكشف")}</span>${back("data-map")}</p><p class="hint">${T("اختر ما تشعر به")}</p><div class="chips">${Object.keys(UNSURE).map(k => `<button type="button" data-prob="${k}">${T(k)}</button>`).join("")}</div>`;
+    else {
+      leadMsg = T(UNSURE[prob], CLINIC.name);
+      out = `<p class="q"><span>${T(prob)}</span>${back("data-back")}</p>` + leadForm(problems[prob][0], leadMsg, "أرسل حالتك عبر واتساب");
+    }
   } else if (!cur) {
     setStep(0);
     out = REAL ? "" : `<p class="q">اضغط على السن الذي يؤلمك</p><p class="hint">الصف العلوي أسنان الفك العلوي، والسفلي أسنان الفك السفلي.</p><div class="legend"><span><i></i>سن</span><span><i class="s"></i>السن المختار</span></div>`;
@@ -1471,7 +1501,7 @@ function render() {
     if (fee.includes("؟")) fee = "";
     const msg = LANG === "en" ? T("msg:" + prob, cur.dataset.show.toLowerCase(), cur.dataset.num, CLINIC.name) : `السلام عليكم، أعاني من "${prob}" في ${cur.dataset.label} (رقم ${cur.dataset.num}). أرغب في حجز موعد كشف${REAL ? " في " + CLINIC.name : ""}.`.replace('أعاني من "سن مفقود" في', "لدي سن مفقود، مكانه");
     leadMsg = msg;
-    if (REAL) out = `<p class="q"><span>${T("{0}، السن رقم {1}", T(prob), ar(+cur.dataset.num))}</span><button class="back" type="button" data-back>${T("تغيير")}</button></p>` + leadForm(txt, msg, "أرسل حالتك عبر واتساب", "هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.");
+    if (REAL) out = `<p class="q"><span>${T("{0}، السن رقم {1}", T(prob), ar(+cur.dataset.num))}</span><button class="back" type="button" data-back>${T("تغيير")}</button></p>` + leadForm(txt, msg, "أرسل حالتك عبر واتساب");
     else out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
   panel.innerHTML = out && `<div class="v${ask === 1 ? " tm" : ""}">${out}</div>`;
@@ -1481,7 +1511,8 @@ function render() {
   person?.fill(!!opt); person?.show(goal ? goal.pose : ask ? "pain" : "hi"); // السن المفقود يكتمل بعد الاختيار
 }
 function chosen() { // اسم السن المختار تحت الرسم
-  const b = panel.querySelector(".tgo b"); b.textContent = cur ? cur.dataset.show : T("لم تختر سنًا بعد"); b.classList.toggle("no", !cur);
+  const b = panel.querySelector(".tgo b"); b.textContent = cur ? cur.dataset.show : "";
+  panel.querySelector("[data-unsure]").hidden = !!cur;
   panel.querySelector("[data-next]").disabled = !cur;
 }
 function pick(g) {
@@ -1523,6 +1554,7 @@ panel.addEventListener("click", e => { // قبل فتح واتساب: نضيف �
   const rest = leadMsg.slice(T("السلام عليكم،").length + 1);
   a.href = wa((lead.name ? T("السلام عليكم، أنا {0}.", lead.name) + " " + rest[0].toUpperCase() + rest.slice(1) : leadMsg) + T("\nاليوم المناسب: {0}", T(lead.day || "أقرب موعد متاح")));
   if (opt) sent({ src: "goal", name: lead.name, day: lead.day || "أقرب موعد متاح", service: opt[3] });
+  else if (!cur) sent({ src: "goal", name: lead.name, day: lead.day || "أقرب موعد متاح", service: prob + "، ولا يعرف أي سن" });
   else sent({ src: "jaw", name: lead.name, day: lead.day || "أقرب موعد متاح", tooth: +cur.dataset.num, label: cur.dataset.label, problem: prob });
   if (goal?.pose !== "kid") person?.show("smile");
 }, true);
@@ -1538,7 +1570,8 @@ panel.addEventListener("click", e => {
   if (b) { prob = b.dataset.prob; render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); if (REAL) focus(".back"); }
   if (is("[data-back]")) { prob = null; render(); if (REAL) focus(".back"); }
   if (is("[data-next]") && cur) { ask = 2; render(); showPanel(); focus(".chips button"); }
-  if (is("[data-map]")) { ask = 1; render(); showPanel(); if (!e.detail) cur.focus({ preventScroll: true }); }
+  if (is("[data-unsure]")) { ask = 3; render(); showPanel(); focus(".chips button"); }
+  if (is("[data-map]")) { ask = 1; render(); showPanel(); if (!e.detail) (cur || panel.querySelector("[data-unsure]")).focus({ preventScroll: true }); }
   if (is("[data-close]")) { setGoal(null); showPanel(); if (!e.detail) goalBar.children[0].focus({ preventScroll: true }); }
 });
 
