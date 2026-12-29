@@ -21,9 +21,11 @@ globalThis.EN = {
     "{0} من ٥": "{0} out of 5", "{0} على جوجل": "{0} on Google", "مراجعة": "reviews", "مراجعات": "reviews",
     "مفتوح حتى {0}": "Open until {0}", "نفتح اليوم {0}": "Opens today at {0}", "نفتح غدًا {0}": "Opens tomorrow at {0}", "نفتح {0} {1}": "Opens {0} at {1}",
     "فريق {0}": "The {0} team",
-    // الفك
+    // الشخصية في أول الصفحة، ورسم اختيار السن
+    "أهلًا بك،": "Welcome!", "كيف نساعدك؟": "How can we help?", "اختر ما يناسبك": "Pick one to start",
     "رسم الأسنان، اختر السن الذي يؤلمك": "Tooth chart, choose the tooth that hurts",
-    "اضغط على السن الذي يضايقك": "Tap the tooth that bothers you", "، أو اسحب لتدوير الفك": ", or drag to turn",
+    "أي سن يؤلمك؟": "Which tooth hurts?", "اضغط على السن من الرسم، كأنك تنظر في المرآة": "Tap it on the chart, as if you were looking in a mirror",
+    "الأسنان العلوية": "Upper teeth", "الأسنان السفلية": "Lower teeth", "يمينك": "Right", "يسارك": "Left", "لم تختر سنًا بعد": "No tooth chosen yet", "التالي": "Next",
     // ماذا يحتاج المريض (goals في index.html): الأزرار، ثم الاختيارات، ثم الشرح والرسالة
     "ماذا تحتاج؟": "What do you need?", "ألم في سن": "Tooth pain", "ابتسامة أجمل": "Nicer smile", "لطفلي": "My child",
     "ما الذي تحب تغييره؟": "What would you like to change?", "كم سنًا تريد تعويضه؟": "How many teeth do you want to replace?", "ما الذي يحتاجه طفلك؟": "What does your child need?",
@@ -45,8 +47,6 @@ globalThis.EN = {
     "السلام عليكم، طفلي لديه ألم أو تسوس في أسنانه، وأريد حجز موعد كشف له في {0}.": "Hello, my child has tooth pain or decay. Can I book a check-up at {0}?",
     "تساعد المتابعة المبكرة على معرفة الوقت المناسب للتقويم. يفحص الطبيب أسنان طفلك ويخبرك إن كان يحتاج إليه الآن.": "Early visits help find the right time for braces. The dentist checks your child's teeth and tells you if they are needed now.",
     "السلام عليكم، أسنان طفلي غير منتظمة، وأريد حجز موعد كشف له في {0}.": "Hello, my child's teeth are crooked. Can I book a check-up at {0}?",
-    "زاوية العرض": "View", "الفك كاملًا": "Full jaw", "العلوي": "Upper", "السفلي": "Lower",
-    "الفك العلوي": "Upper jaw", "الفك السفلي": "Lower jaw",
     "قاطع أمامي": "front tooth", "قاطع جانبي": "side incisor", "ناب": "canine", "ضاحك": "premolar", "ضرس": "molar", "ضرس العقل": "wisdom tooth",
     "{0} في الفك العلوي، الجهة اليمنى": "Upper right {0}", "{0} في الفك العلوي، الجهة اليسرى": "Upper left {0}",
     "{0} في الفك السفلي، الجهة اليمنى": "Lower right {0}", "{0} في الفك السفلي، الجهة اليسرى": "Lower left {0}",
@@ -64,7 +64,7 @@ globalThis.EN = {
     "يمكن تعويض السن المفقود بالزراعة أو بالتركيبات، ويخبرك الطبيب بالأنسب لك بعد الكشف.": "A missing tooth can be replaced with an implant or a bridge. The dentist tells you which suits you after the check-up.",
     "اسمك": "Your name", "اليوم المناسب": "Preferred day", "أقرب موعد متاح": "First available",
     "أرسل حالتك عبر واتساب": "Send your case on WhatsApp", "هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.": "This is not a diagnosis. The dentist confirms your case after the check-up.",
-    // رسالة الفك: جملة كاملة لكل مشكلة، و{0} السن و{1} رقمه و{2} العيادة
+    // رسالة السن المختار: جملة كاملة لكل مشكلة، و{0} السن و{1} رقمه و{2} العيادة
     "msg:ألم": "Hello, I have pain in my {0} (tooth {1}). I'd like to book a check-up at {2}.",
     "msg:حساسية من الساخن والبارد": "Hello, my {0} (tooth {1}) is sensitive to hot and cold. I'd like to book a check-up at {2}.",
     "msg:كسر": "Hello, my {0} (tooth {1}) is broken or chipped. I'd like to book a check-up at {2}.",
@@ -81,6 +81,7 @@ globalThis.EN = {
     "أهلًا بك في {0}": "Welcome to {0}", "تابعنا على فيسبوك": "Follow us on Facebook", "أطباؤنا": "Our dentists",
     "الخدمات": "Services", "اختر العلاج وشاهد خطواته على الفك.": "Choose a treatment and watch its steps on the jaw.",
     "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.": "A simplified illustration. Your dentist sets your treatment steps after the check-up.",
+    "يحدد الطبيب خطوات علاجك بعد الكشف.": "Your dentist sets your treatment steps after the check-up.",
     "بعد الكشف": "After the check-up", "{0} جنيه": "EGP {0}", "احجز كشفًا": "Book a check-up", "اسألنا على واتساب": "Ask us on WhatsApp",
     "السلام عليكم، أرغب في الاستفسار عن {0} في {1}.": "Hello, I have a question about {0} at {1}.",
     "إعادة العرض": "Replay", "قبل": "Before", "بعد": "After", "خطوات العلاج، من قبل إلى بعد": "Treatment steps, from before to after",

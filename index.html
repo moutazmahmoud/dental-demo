@@ -246,7 +246,7 @@ html.real .note:empty{display:none}
 html.real .foot ul{gap:0}html.real .foot li a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:560px){html.real .util{display:none}}
 @media(max-width:640px){.brs li{grid-template-columns:minmax(0,1fr) auto}.brs span{grid-column:1/-1;grid-row:2}}
-/* الهيرو: عنوان وزر واحد، وبجانبهما الفك */
+/* الهيرو: عنوان وزر واحد، وبجانبهما الشخصية */
 html.real :is(section,li,a)[hidden]{display:none}
 html.real .hero .acts .call,html.real .top .btn.call{display:none}
 html.real .demobar a{background:#fff}html.real .demobar .wrap{flex-wrap:nowrap}@media(max-width:380px){html.real .demobar .wrap{gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}html.real .demobar a{font-size:12px;padding-inline:10px}}
@@ -276,37 +276,47 @@ html.real .hero h1{text-wrap:balance}html.s-deep.real .hero h1{line-height:1.36}
 .s-luxe .proof b{color:#d6b47f}
 .s-luxe .hero .kick{background:#0009}
 html.real :is(#where,.bookcall){display:none}
-/* هيرو العيادة الحقيقية: كله في أول شاشة. الفك ثلاثي الأبعاد (jaw3d.js)، ولو الجهاز لا يدعمه يبقى الرسم المسطح #arch */
+/* هيرو العيادة الحقيقية: كله في أول شاشة. الكلام، وبجانبه الشخصية (person.js) تتفاعل مع اختيار المريض */
 html.real .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px;padding-block:14px 26px}
 html.real .hero .kick{margin-bottom:20px}
 html.real .hero .lede{margin-top:20px;max-width:27em}
 html.s-luxe.real .hero h1{font-size:clamp(36px,4.4vw,56px)}
-html.real #arch .jaw{fill:currentColor}
 html.real .hero{overflow-anchor:none}html.real .hero .chart{display:block;padding:0;background:none;box-shadow:none;border-radius:0;color:inherit}
 html.real .chart :is(.cap,.psteps){display:none}
-html.real .stage{height:clamp(354px,calc(100svh - 302px),534px);display:grid;border-radius:0;background:radial-gradient(48% 46% at 50% 46%,color-mix(in srgb,var(--glow) 55%,transparent),transparent)}
-html.s-light.real .stage{background:radial-gradient(50% 48% at 50% 46%,light-dark(#fff,color-mix(in srgb,var(--glow) 60%,transparent)),transparent)}
-html.real .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent);mask:linear-gradient(transparent,#000 7% 93%,transparent)}
-html.real .stage canvas:active{cursor:grabbing}
-html.real .stage.ready canvas{opacity:1}
-.stage.j3 #arch{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
-.stage.j3:not(.ready)::after{content:"";place-self:center;width:44px;height:44px;border-radius:50%;border:3px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;animation:jspin .9s linear infinite}
-@keyframes jspin{to{transform:rotate(1turn)}}
-/* فوق الفك: ماذا يحتاج المريض، ثم سطر واحد: ماذا يفعل، أو خطوة العلاج المعروضة */
+html.real .stage{height:clamp(354px,calc(100svh - 302px),534px);display:grid;border-radius:0;background:none}
+/* الشخصية: الراس والإيد يخرجان عن الدائرة، والجسم مقصوص عليها */
+.guide{position:relative;height:100%;aspect-ratio:1;max-width:100%;place-self:end center;opacity:0;transition:opacity .4s}.guide.on{opacity:1}
+.guide::before{content:"";position:absolute;inset:14% 7% 0;border-radius:50%;background:linear-gradient(#fff,color-mix(in srgb,var(--blue) 26%,#fff))}
+.guide .cut{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 57%,transparent 0),radial-gradient(closest-side,#000 99.6%,transparent) 50% 100%/86% 86% no-repeat;mask:linear-gradient(#000 57%,transparent 0),radial-gradient(closest-side,#000 99.6%,transparent) 50% 100%/86% 86% no-repeat}
+.guide .poses{position:absolute;inset:0;scale:1.08;transform-origin:50% 100%;animation:breathe 4.6s ease-in-out infinite alternate}
+.pose{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transform:translateY(1.6%);transition:opacity .16s .12s,transform 0s .3s;pointer-events:none}
+.pose.on{z-index:1;opacity:1;transform:none;transition:opacity .2s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.pose .lid{opacity:0}.shut .lid{opacity:1}
+.pose .hand{transform-origin:208px 726px}.pose.on .hand{animation:wave 2.1s .5s ease-in-out}
+.pose .tooth{opacity:0;transform:translateY(-9px);transition:opacity .25s,transform .55s cubic-bezier(.2,1.6,.4,1)}.full .tooth{opacity:1;transform:none;transition-delay:.35s}
+.pose .glint{opacity:0;transform:scale(0)}.on[data-p=smile] .glint{animation:glint .95s .45s ease-in-out}.on.full .glint{animation:glint .95s .8s ease-in-out}
+.guide.off *{animation-play-state:paused!important}
+@keyframes breathe{from{transform:none}to{transform:scaleY(1.008)}}
+@keyframes wave{0%,100%{transform:none}18%,54%{transform:rotate(9deg)}36%,72%{transform:rotate(-8deg)}88%{transform:rotate(3deg)}}
+@keyframes glint{0%{opacity:0;transform:scale(0) rotate(-30deg)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0) rotate(40deg)}}
+.hello{position:absolute;z-index:2;top:8%;inset-inline-start:69%;margin:0;padding:10px 18px;border-radius:20px;border-end-start-radius:5px;background:#fff;color:#14242a;font-weight:600;font-size:17px;line-height:1.6;white-space:nowrap;box-shadow:0 14px 34px -14px #0b2b4a59;transition:opacity .2s}
+.picked .hello{opacity:0;visibility:hidden}
+@media(max-width:1140px){.hello span{display:block}}
+/* فوق الشخصية: ماذا يحتاج المريض */
 .goals{display:flex;gap:3px;width:fit-content;max-width:100%;margin-inline:auto;padding:4px;border-radius:17px;background:color-mix(in srgb,currentColor 12%,transparent)}
 .goals button{flex:1 1 auto;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:none;color:inherit;font:600 16px "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 .goals button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
 .goals button[aria-pressed=true]{background:#fff;color:#14242a;box-shadow:0 4px 14px -4px #0005}
 .tip{display:flex;align-items:center;justify-content:center;height:34px;margin:0;font-weight:600;font-size:16px;line-height:1.5;white-space:nowrap}
-.tip span{font-weight:400;opacity:.8}.tip:has(+.stage:not(.ready)) span{display:none}
-.tip button{display:grid;place-items:center;width:44px;height:44px;margin:-5px 0;margin-inline-end:-10px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.tip svg{width:19px;height:19px}
-/* زاوية العرض: على حافة الفك */
-.jview{position:absolute;z-index:1;inset-block:0;inset-inline-end:0;margin-block:auto;height:fit-content;display:none}.stage.ready .jview{display:grid}.picked .stage .jview{display:none}
-.jview button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:inherit;opacity:.62;cursor:pointer}
-.jview svg{width:26px;height:26px}.jview .dim{opacity:.32}
-.jview button:hover{opacity:1}
-.jview button[aria-pressed=true]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
-.goals button:focus-visible,.jview button:focus-visible,.tip button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.goals button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* رسم الأسنان داخل الكارت: أسنان فقط من غير لثة */
+.tm .tch{display:grid;justify-items:center}
+html.real #arch{width:auto;max-width:100%;height:clamp(214px,calc(100svh - 566px),300px);max-height:none;cursor:pointer}
+html.real #arch .t{animation:none;opacity:1}html.real #arch .b{fill:#fff;stroke:color-mix(in srgb,var(--soft) 55%,#fff);stroke-width:1.5}
+html.real #arch .t:is(:hover,:focus-visible) .b{fill:color-mix(in srgb,var(--blue) 14%,#fff);stroke:var(--blue)}html.real #arch .t.on .b{fill:var(--blue);stroke:var(--blue)}
+html.real #arch .jaw{font-size:13px;fill:var(--soft)}html.real #arch .side{font-size:12px}
+.tgo{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}.tgo b{font-weight:600;font-size:16px;line-height:1.5}.tgo b.no{font-weight:400;color:var(--soft)}
+.tgo .btn{flex:none;min-height:48px;padding-inline:28px;border:0;font-family:inherit;cursor:pointer}html.real .hero .tgo .btn{background:var(--blue);color:var(--blueink)}html.real .hero .tgo .btn:disabled{opacity:.42;cursor:default}
 /* اختيارات كل طريق: سطر لكل اختيار */
 .opts{display:grid;gap:8px}
 .opts button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:4px 14px;border:1.5px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:600 16.5px "IBM Plex Sans Arabic",sans-serif;text-align:start;cursor:pointer;transition:border-color .15s,background .15s}
@@ -324,27 +334,35 @@ html.real .panel .x{width:44px;padding:0;font-size:22px;line-height:1}
 html.real .advice .btn{width:100%}html.real .advice .fee:empty{display:none}
 @media(min-width:941px){
   html.real .hero .goals{margin-top:6px}
-  html.real .stage canvas{inset-inline:-56px;width:calc(100% + 112px);-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7% 93%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
-  /* الكارت مكان الكلام، فيبقى الفك ظاهرًا كاملًا بجانبه */
+  /* الكارت مكان الكلام، فتبقى الشخصية ظاهرة كاملة بجانبه */
   html.real .picked .txt{visibility:hidden}
   html.real .hero .panel{position:absolute;inset-block:14px 26px;inset-inline-start:20px;margin-block:auto;height:fit-content;width:calc((100% - 88px)/2.08);padding:24px 26px 26px;border-radius:24px}
   html.gal-on.real .hero .panel{bottom:104px}
   html.real .hero .panel .v{gap:14px}html.real .hero .panel .q{font-size:23px}html.real .hero .panel .hint{font-size:17.5px;margin-top:-10px}html.real .hero .advice p{font-size:17px;line-height:1.8}html.real .hero .panel small{font-size:14px}
+}
+/* شاشة لابتوب قصيرة: الشرح والزر بجانب الرسم بدل تصغيره */
+@media(min-width:941px) and (max-height:860px){
+  html.real .hero .tm{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) auto;gap:10px 22px}.tm .q{grid-column:1/-1}html.real .hero .tm .hint{margin:0;font-size:16.5px;line-height:1.7}
+  .tm .tch{grid-area:2/2/4/3}html.real #arch{height:clamp(250px,calc(100svh - 470px),300px)}
+  .tm .tgo{flex-direction:column;align-items:stretch;justify-content:flex-end}
 }
 @media(max-width:940px){
   html.real .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:16px 26px}
   html.real .hero .txt{display:contents}
   html.real .hero .kick{order:1;align-self:flex-start;margin-bottom:12px;padding-block:3px}html.real .hero h1{order:2}html.real .hero .chart{order:3}html.real .hero .acts{order:4;margin-top:8px}html.real .hero .lede{order:5;margin-top:18px;max-width:none}
   html.real .hero.picked .acts{display:none}
-  html.real .stage{height:clamp(236px,calc(100svh - 462px),374px);margin-inline:-20px}
-  html.real .panel:has(.advice){z-index:1;margin-top:-46px}html.real .panel .lead2{margin-block:2px}
-  @media(max-height:700px){html.real .panel:has(.advice){margin-top:-76px}} /* الكارت يغطي آخر المشهد، فيبقى الفك والزر معًا في الشاشة */
-  .goals{margin-top:12px}.tip{height:30px;font-size:clamp(13.5px,4vw,15.5px)}.jview{inset-inline-end:6px}
+  html.real .stage{height:clamp(204px,calc(100svh - 462px),374px);margin-inline:-20px}
+  html.real .panel:has(.advice,.tm){z-index:1;margin-top:-46px}html.real .panel:has(.tm){margin-top:-96px}html.real .panel .lead2{margin-block:2px}
+  @media(max-height:700px){html.real .panel:has(.advice,.tm){margin-top:-76px}} /* الكارت يغطي آخر الدائرة، فيبقى الوش والزر معًا في الشاشة */
+  .goals{margin-top:12px}.tip{height:30px;font-size:15.5px}
+  .hello{top:2%;padding:8px 14px;border-radius:18px;border-end-start-radius:5px;font-size:15px;line-height:1.5}.hello span{display:block}
+  html.real #arch{height:clamp(214px,38svh,293px)}
 }
 @media(max-width:640px){html.real .hero h1,html.s-luxe.real .hero h1{font-size:28px}html.real .hero .lede{font-size:16.5px;line-height:1.75}html.real .panel{padding:14px 16px 16px}html.real .panel .q{font-size:17px}html.real .hero .acts .btn{width:100%}.goals{width:auto}.goals button{padding:0 6px;font-size:clamp(13px,3.75vw,15px)}}
-/* النسخة الإنجليزي (en.js): الفك على اليمين، فالإضاءة والأسهم والشريط في الاتجاه الآخر */
+/* النسخة الإنجليزي (en.js): الشخصية على اليمين، فالإضاءة والأسهم والشريط في الاتجاه الآخر */
 [dir=ltr] .hero::before{background:radial-gradient(60% 80% at 85% 30%,var(--glow) 0,transparent 60%),radial-gradient(40% 50% at 0% 100%,var(--glow2) 0,transparent 70%)}
 [dir=ltr] .hero::after{-webkit-mask-image:linear-gradient(270deg,#000,transparent 55%);mask-image:linear-gradient(270deg,#000,transparent 55%)}
+[dir=ltr] .hello span{display:block}@media(max-width:640px){[dir=ltr] .hello{width:112px;white-space:normal;font-size:14px;line-height:1.4}}
 [dir=ltr] .lead2 select{padding-inline:10px 2px}[dir=ltr] .opts button::after{border-width:0 2px 2px 0;rotate:-45deg}@media(max-width:560px){[dir=ltr] .demobar .wrap{flex-wrap:nowrap;gap:8px;padding-inline:12px;font-size:12px;white-space:nowrap}[dir=ltr] .demobar a{padding-inline:10px}[dir=ltr] .hero .kick{gap:6px}[dir=ltr] .hero .kick b{font-size:14px}[dir=ltr] .hero .kick .stars svg{width:14px;height:14px}}[dir=ltr] .cbar input{--t:linear-gradient(to right,#fff calc(var(--p,0)*100%),#ffffff40 0) center/100% 4px no-repeat}
 [dir=ltr] .ci button::after{border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}[dir=ltr] .ci.on button::after{transform:rotate(45deg) translate(-2px,-2px)}
 @media(min-width:941px){html[dir=ltr].real .services::before{background:radial-gradient(46% 62% at 73% 56%,var(--glow),transparent 72%)}}
@@ -364,7 +382,7 @@ html.real .advice .btn{width:100%}html.real .advice .fee:empty{display:none}
 @media(min-width:941px){html.has-hf .hero .kick{margin-bottom:14px}html.has-hf .hero .lede{margin-top:16px}html.has-hf .hero .acts{margin-top:22px;gap:14px 20px;align-items:center}}
 @media(max-width:940px){
   .hf{display:contents}.hf figure{order:-1}
-  html.has-hf .stage{height:clamp(216px,calc(100svh - 468px),374px)}
+  html.has-hf .stage{height:clamp(182px,calc(100svh - 468px),374px)}
   html.has-hf .hero .acts{gap:8px 12px;align-items:center}html.has-hf .hero .acts .btn{flex:1;width:auto;padding-inline:12px}
   .hf img{height:56px;border-radius:14px}.hf .wide img{aspect-ratio:1.5}.hf .many img{height:46px}.hf .many img:nth-child(n+4){display:none}
   .hf div{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.hf b{font-size:15px}.hf p{font-size:14.5px}.hf b+span,.hf .same b:not(:last-child){display:none}
@@ -429,7 +447,7 @@ html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,760px)}.menu
   .cst{grid-area:2/1/3/2;margin:0 -20px 10px}.cl,html.real .services .note{grid-row:auto}.cst canvas{height:clamp(270px,40svh,380px)}.cbar{padding-inline:20px}
   .ci button{min-height:54px;padding:8px 0}.cb p{font-size:16.5px}.cb .ac{padding:12px 3px 18px}
 }
-/* طلب من الفك: الاسم واليوم داخل الكارت نفسه */
+/* طلب من الهيرو: الاسم واليوم داخل الكارت نفسه */
 .lead2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .lead2 :is(input,select){min-height:46px;padding:6px 12px}
 /* بعد إرسال طلب: شريط نسخة العرض يدل صاحب العيادة على اللوحة */
@@ -438,7 +456,7 @@ html.real .services .wrap:has(.flat){grid-template-columns:minmax(0,760px)}.menu
 .sent a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#14242a;font-weight:600;text-decoration:none}
 .sent button{flex:none;width:44px;height:44px;margin-inline-end:-8px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
 @keyframes sent{from{opacity:0;transform:translateY(-16px)}}
-@media(prefers-reduced-motion:reduce){.sent{animation:none}.cb,.cst canvas,.ci button::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.guide *,.guide .poses{animation:none!important;transition-duration:.01s!important}.sent{animation:none}.cb,.cst canvas,.ci button::after{transition:none}}
 /* الصور: شريط بعد الهيرو مباشرة، كل صورة بمقاسها، وعلى الموبايل بالسحب */
 html.gal-on .hero .wrap{padding-bottom:104px}
 html.gal-on.real .gallery{position:relative;z-index:2;margin-top:-78px;padding:0;background:none}
@@ -1337,7 +1355,8 @@ document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summar
 /* ---------- رسم الأسنان ---------- */
 const svg = document.getElementById("arch");
 const kinds = [[22, 28, "قاطع أمامي"], [19, 26, "قاطع جانبي"], [22, 30, "ناب"], [24, 31, "ضاحك"], [24, 31, "ضاحك"], [33, 36, "ضرس"], [31, 35, "ضرس"], [29, 33, "ضرس العقل"]];
-const cx = 200, rx = 150, ry = 158, gap = 3.5;
+const [cx, rx, ry, gap, K] = REAL ? [150, 104, 92, 1.4, .64] : [200, 150, 158, 3.5, 1]; // في العيادات الحقيقية الرسم أصغر، من غير لثة، وداخل الكارت
+if (K !== 1) kinds.forEach(k => { k[0] *= K; k[1] *= K; });
 const pt = (cy, dir, t) => [cx + rx * Math.sin(t), cy + dir * -ry * Math.cos(t)];
 function arcPositions(cy, dir) {
   const step = 0.002, table = []; let len = 0, [px, py] = pt(cy, dir, 0);
@@ -1346,19 +1365,19 @@ function arcPositions(cy, dir) {
   let L = gap / 2; return kinds.map(([w]) => { const t = tAt(L + w / 2); L += w + gap; return t; });
 }
 const toothShape = (i, w, d) => {
-  const r = i < 2 ? Math.min(w, d) * .42 : i === 2 ? Math.min(w, d) * .5 : i < 5 ? Math.min(w, d) * .48 : 11;
+  const r = i < 2 ? Math.min(w, d) * .42 : i === 2 ? Math.min(w, d) * .5 : i < 5 ? Math.min(w, d) * .48 : 11 * K;
   const ring = `<rect class="ring" x="${-w / 2 - 3.5}" y="${-d / 2 - 3.5}" width="${w + 7}" height="${d + 7}" rx="${r + 3}"/>`;
   const body = `<rect class="b" x="${-w / 2}" y="${-d / 2}" width="${w}" height="${d}" rx="${r}"/>`;
-  const g = i < 3 ? "" : i < 5 ? `<path class="g" d="M${(-w * .26).toFixed(1)} 0Q0 ${(d * .08).toFixed(1)} ${(w * .26).toFixed(1)} 0"/>`
+  const g = REAL || i < 3 ? "" : i < 5 ? `<path class="g" d="M${(-w * .26).toFixed(1)} 0Q0 ${(d * .08).toFixed(1)} ${(w * .26).toFixed(1)} 0"/>`
     : `<path class="g" d="M${(-w * .3).toFixed(1)} 0Q0 -2 ${(w * .3).toFixed(1)} 0M0 ${(-d * .3).toFixed(1)}Q2 0 0 ${(d * .3).toFixed(1)}"/>`;
   return ring + body + g;
 };
-const jaws = [{ cy: 196, dir: 1, name: "العلوي", q: [1, 2] }, { cy: 236, dir: -1, name: "السفلي", q: [4, 3] }];
+const jaws = [{ cy: REAL ? 112 : 196, dir: 1, name: "العلوي", q: [1, 2] }, { cy: REAL ? 138 : 236, dir: -1, name: "السفلي", q: [4, 3] }];
 let html = `<defs><radialGradient id="enG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9eb"/></radialGradient><linearGradient id="onG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--on1)"/><stop offset="1" stop-color="var(--on2)"/></linearGradient><linearGradient id="gumG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d6d2"/><stop offset="1" stop-color="#f0c2bc"/></linearGradient></defs>`, delay = 0;
 jaws.forEach(j => {
   const ts = arcPositions(j.cy, j.dir), tEnd = ts[7] + 0.06, pts = [];
   for (let t = -tEnd; t <= tEnd; t += 0.02) pts.push(pt(j.cy, j.dir, t).map(v => v.toFixed(1)).join(","));
-  html += `<polyline class="gum" points="${pts.join(" ")}" stroke-width="50"/>`;
+  if (!REAL) html += `<polyline class="gum" points="${pts.join(" ")}" stroke-width="50"/>`;
   [1, -1].forEach(side => ts.forEach((t, i) => {
     const tt = t * side, [x, y] = pt(j.cy, j.dir, tt);
     const ang = Math.atan2(j.dir * ry * Math.sin(tt), rx * Math.cos(tt)) * 180 / Math.PI;
@@ -1368,7 +1387,9 @@ jaws.forEach(j => {
     html += `<g class="t" tabindex="0" role="button" aria-label="${REAL ? T("{0}، رقم {1}", show, num) : `${label}، رقم ${num}`}" data-num="${num}" data-label="${label}" data-show="${show}" data-kind="${kind}" data-i="${i}" style="animation-delay:${delay++ * 18}ms" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">${toothShape(i, w, d)}</g>`;
   }));
 });
-html += `<text class="jaw" x="200" y="122" text-anchor="middle">${T("الفك العلوي")}</text><text class="jaw" x="200" y="320" text-anchor="middle">${T("الفك السفلي")}</text>`;
+const word = (x, y, t, c = "") => `<text class="jaw${c}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+html += REAL ? word(150, 84, T("الأسنان العلوية")) + word(150, 176, T("الأسنان السفلية")) + word(228, 129, T("يمينك"), " side") + word(72, 129, T("يسارك"), " side")
+  : word(200, 122, "الفك العلوي") + word(200, 320, "الفك السفلي");
 svg.innerHTML = html;
 
 const problems = {
@@ -1390,21 +1411,21 @@ if (REAL) Object.assign(problems, {
   "تغيّر في اللون": ["قد يكون السبب تصبغًا أو تسوسًا أو حشوًا قديمًا، ولكل سبب علاج مختلف يحدده الكشف.", ""],
   "سن مفقود": ["يمكن تعويض السن المفقود بالزراعة أو بالتركيبات، ويخبرك الطبيب بالأنسب لك بعد الكشف.", ""]
 });
-/* ماذا يحتاج المريض: سن يؤلمه (الاختيار على الفك)، أو ابتسامة أجمل، أو سن مفقود، أو طفله.
+/* ماذا يحتاج المريض: سن يؤلمه (الاختيار من رسم الأسنان)، أو ابتسامة أجمل، أو سن مفقود، أو طفله.
    كل اختيار يظهر فقط لو العيادة تعلن عن علاجه (services) أو تستقبله (needs):
-   [الاسم، المشهد على الفك (jaw3d-care.js)، الأيقونة، ما تقرأه العيادة في اللوحة، الشرح، الرسالة] */
+   [الاسم، العلاج الذي تعلن عنه العيادة، الأيقونة، ما تقرأه العيادة في اللوحة، الشرح، الرسالة]. الحرف الأول في add: حركة الشخصية (person.js) */
 const goals = [];
 if (REAL) {
   const needs = CLINIC.needs || ["ortho", "implant", "cosmetic", "kids"], has = (...k) => k.find(x => CLINIC.services.some(s => s[0] === x));
   const cosmetic = needs.includes("cosmetic"), ortho = has("brace", "aligner") || (needs.includes("ortho") ? "brace" : null), veneer = has("veneer") || (cosmetic ? "veneer" : null);
-  const add = (name, ask, still, opts) => { opts = opts.filter(o => o[1]); if (opts.length) goals.push({ name, ask, still, opts }); };
-  add("ابتسامة أجمل", "ما الذي تحب تغييره؟", null, [
+  const add = (name, ask, pose, opts) => { opts = opts.filter(o => o[1]); if (opts.length) goals.push({ name, ask, pose, opts }); };
+  add("ابتسامة أجمل", "ما الذي تحب تغييره؟", "smile", [
     ["لون الأسنان", has("shine") || (cosmetic ? "shine" : veneer), "shine", "تفتيح لون الأسنان", "يتغيّر اللون بسبب التصبغات أو مع الوقت أو بعد علاج قديم. يعرف الطبيب السبب في الكشف، ويختار معك الطريقة المناسبة.", "السلام عليكم، أرغب في تفتيح لون أسناني، وأريد حجز موعد كشف في {0}."],
     ["شكل الأسنان الأمامية", veneer, "veneer", "تحسين شكل الأسنان الأمامية", "احكِ لنا ما الذي لا يعجبك: الطول أو المسافات أو كسر قديم. يفحص الطبيب أسنانك ويوضح لك ما يناسبك قبل أن تبدأ.", "السلام عليكم، أرغب في تحسين شكل أسناني الأمامية، وأريد حجز موعد كشف في {0}."],
     ["أسنان غير منتظمة", ortho, "brace", "ترتيب الأسنان", "نبدأ بكشف يوضح إن كنت تحتاج إلى تقويم، وأي نوع يناسب أسنانك وعمرك.", "السلام عليكم، أسناني غير منتظمة وأرغب في ترتيبها، وأريد حجز موعد كشف في {0}."]
   ]);
   const implant = IMPLANT && "implant";
-  add("سن مفقود", "كم سنًا تريد تعويضه؟", "implant", [
+  add("سن مفقود", "كم سنًا تريد تعويضه؟", "gap", [
     ["سن واحد", implant, "implant", "تعويض سن مفقود", "يمكن تعويض السن المفقود بالزراعة أو بالتركيبات، ويخبرك الطبيب بالأنسب لك بعد الكشف.", "السلام عليكم، لدي سن مفقود وأرغب في تعويضه، وأريد حجز موعد كشف في {0}."],
     ["أكثر من سن", implant, "smile", "تعويض أكثر من سن", "يمكن تعويضها بالزراعة أو بالتركيبات. يختلف عدد الزرعات من حالة إلى أخرى، ويحدده الطبيب بعد الكشف.", "السلام عليكم، لدي أكثر من سن مفقود وأرغب في تعويضها، وأريد حجز موعد كشف في {0}."]
   ]);
@@ -1415,8 +1436,8 @@ if (REAL) {
     ["أسنان غير منتظمة", kid && ortho, "brace", "ترتيب أسنان طفل", "تساعد المتابعة المبكرة على معرفة الوقت المناسب للتقويم. يفحص الطبيب أسنان طفلك ويخبرك إن كان يحتاج إليه الآن.", "السلام عليكم، أسنان طفلي غير منتظمة، وأريد حجز موعد كشف له في {0}."]
   ]);
 }
-let goal = null, opt = null, staging = null;
-let jaw = null;
+let goal = null, opt = null, person = null;
+let ask = 0; // «ألم في سن» في العيادات الحقيقية: 1 يختار السن من الرسم، 2 يحدد ما يشعر به
 const panel = document.getElementById("panel"), stepEls = [...document.querySelectorAll("#psteps li")];
 let cur = null, prob = null, leadMsg = "";
 const lead = { name: "", day: "" }; // يبقى مكتوبًا لو اختار المريض سنًا آخر
@@ -1429,15 +1450,17 @@ function render() {
     if (!opt) out = `<p class="q"><span>${T(goal.name)}</span>${x}</p><p class="hint">${T(goal.ask)}</p><div class="opts">${goal.opts.map(([n, , k], i) => `<button type="button" data-opt="${i}">${icon(k)}${T(n)}</button>`).join("")}</div>`;
     else {
       leadMsg = T(opt[5], CLINIC.name);
-      out = `<p class="q"><span>${T(opt[0])}</span>${goal.opts.length > 1 ? `<button class="back" type="button" data-back>${T("تغيير")}</button>` : x}</p>` + leadForm(opt[4], leadMsg, "أرسل طلبك عبر واتساب", "رسم مبسّط للتوضيح، ويحدد الطبيب خطوات علاجك بعد الكشف.");
+      out = `<p class="q"><span>${T(opt[0])}</span>${goal.opts.length > 1 ? `<button class="back" type="button" data-back>${T("تغيير")}</button>` : x}</p>` + leadForm(opt[4], leadMsg, "أرسل طلبك عبر واتساب", "يحدد الطبيب خطوات علاجك بعد الكشف.");
     }
+  } else if (ask === 1) {
+    out = `<p class="q"><span>${T("أي سن يؤلمك؟")}</span><button class="back x" type="button" data-close aria-label="${T("إلغاء الاختيار")}">×</button></p><p class="hint">${T("اضغط على السن من الرسم، كأنك تنظر في المرآة")}</p><div class="tch"></div><div class="tgo"><b aria-live="polite"></b><button class="btn" type="button" data-next>${T("التالي")}</button></div>`;
   } else if (!cur) {
     setStep(0);
     out = REAL ? "" : `<p class="q">اضغط على السن الذي يؤلمك</p><p class="hint">الصف العلوي أسنان الفك العلوي، والسفلي أسنان الفك السفلي.</p><div class="legend"><span><i></i>سن</span><span><i class="s"></i>السن المختار</span></div>`;
   } else if (!prob) {
     setStep(1);
     const list = cur.dataset.kind === "ضرس العقل" ? ["ألم", "ألم أثناء ظهوره", "كسر", "نزيف من اللثة"] : ["ألم", "حساسية من الساخن والبارد", "كسر", "تغيّر في اللون", "سقوط الحشو", "نزيف من اللثة"].concat(IMPLANT ? "سن مفقود" : []);
-    out = `<p class="q"><span>${cur.dataset.show}</span>${REAL ? `<button class="back x" type="button" data-close aria-label="${T("إلغاء الاختيار")}">×</button>` : ""}</p><p class="hint">${T("ما الذي تشعر به في هذا السن؟")}</p><div class="chips">` + list.map(n => `<button type="button" data-prob="${n}">${T(n)}</button>`).join("") + `</div>`;
+    out = `<p class="q"><span>${cur.dataset.show}</span>${REAL ? `<button class="back" type="button" data-map>${T("تغيير")}</button>` : ""}</p><p class="hint">${T("ما الذي تشعر به في هذا السن؟")}</p><div class="chips">` + list.map(n => `<button type="button" data-prob="${n}">${T(n)}</button>`).join("") + `</div>`;
   } else {
     setStep(2);
     const front = +cur.dataset.i < 3;
@@ -1451,59 +1474,49 @@ function render() {
     if (REAL) out = `<p class="q"><span>${T("{0}، السن رقم {1}", T(prob), ar(+cur.dataset.num))}</span><button class="back" type="button" data-back>${T("تغيير")}</button></p>` + leadForm(txt, msg, "أرسل حالتك عبر واتساب", "هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.");
     else out = `<p class="q"><span>${prob}، السن رقم ${ar(+cur.dataset.num)}</span><button class="back" type="button" data-back>تغيير</button></p><div class="advice"><p>${txt}</p><div class="frow"><span class="fee">${fee}</span><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">أرسل حالتك عبر واتساب</a></div><small>هذا ليس تشخيصًا، ويؤكد الطبيب الحالة بعد الكشف.</small></div>`;
   }
-  panel.innerHTML = out && `<div class="v">${out}</div>`;
-  if (REAL) { const h = document.querySelector(".hero").classList; h.toggle("picked", !!(cur || goal)); h.toggle("goal", !!goal); }
+  panel.innerHTML = out && `<div class="v${ask === 1 ? " tm" : ""}">${out}</div>`;
+  if (!REAL) return;
+  if (ask === 1) { panel.querySelector(".tch").append(svg); chosen(); }
+  document.querySelector(".hero").classList.toggle("picked", !!(ask || goal));
+  person?.fill(!!opt); person?.show(goal ? goal.pose : ask ? "pain" : "hi"); // السن المفقود يكتمل بعد الاختيار
+}
+function chosen() { // اسم السن المختار تحت الرسم
+  const b = panel.querySelector(".tgo b"); b.textContent = cur ? cur.dataset.show : T("لم تختر سنًا بعد"); b.classList.toggle("no", !cur);
+  panel.querySelector("[data-next]").disabled = !cur;
 }
 function pick(g) {
-  if (goal) setGoal(null);
   svg.querySelectorAll(".t.on").forEach(x => x.classList.remove("on"));
   g.classList.add("on"); cur = g; prob = null;
-  jaw?.select(+g.dataset.num);
-  press("");
-  render();
-  showPanel();
+  if (REAL) chosen(); else render();
 }
 function showPanel() { // على الموبايل: يتحرك حتى يظهر الكارت كله ومعه شرح المشهد، وشريط الاختيارات يظهر كله أو يختفي كله
   if (!REAL) return;
   const g = goalBar.getBoundingClientRect(), h = document.querySelector(".top").offsetHeight, bar = g.top - h - 8, line = g.bottom - h;
   let y = panel.getBoundingClientRect().bottom + 12 - innerHeight;
-  if (y <= 0 && (g.top >= h || !goal && line <= 0)) return;
-  if (goal || line > 0) y = y > line + 24 ? y : y > bar ? line : Math.max(y, g.top < h ? bar : 0);
+  if (y <= 0 && g.top >= h) return;
+  y = y > bar ? Math.max(y, line) : Math.max(y, g.top < h ? bar : 0);
   scrollBy({ top: y, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
-const press = v => document.querySelectorAll(".jview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforebegin", `<div class="goals" role="group" aria-label="${T("ماذا تحتاج؟")}">${[{ name: "ألم في سن" }, ...goals].map((g, i) => `<button type="button" aria-pressed="${!i}">${T(g.name)}</button>`).join("")}</div><p class="tip" aria-live="polite"></p>`);
+if (REAL) document.querySelector(".stage").insertAdjacentHTML("beforebegin", `<div class="goals" role="group" aria-label="${T("ماذا تحتاج؟")}">${[{ name: "ألم في سن" }, ...goals].map(g => `<button type="button" aria-pressed="false">${T(g.name)}</button>`).join("")}</div><p class="tip"></p>`);
 const tip = document.querySelector(".tip"), goalBar = document.querySelector(".goals");
-const say = html => { if (tip && tip.innerHTML !== html) tip.innerHTML = html; };
-const tapTip = `${T("اضغط على السن الذي يضايقك")}<span>${T("، أو اسحب لتدوير الفك")}</span>`;
-const again = `<button type="button" aria-label="${T("إعادة العرض")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>`;
-// خطوة العلاج المعروضة على الفك
-function caption(p) {
-  const s = goal && jaw?.scenes?.[opt ? opt[1] : goal.still];
-  if (s) say(`<b>${T(s.steps.filter(x => x[0] <= p + .001).pop()[1])}</b>${p === 1 ? again : ""}`);
-}
-const loadCare = () => staging ||= import("./jaw3d-care.js").then(m => jaw.care(m.default)); // مشاهد العلاج: بعد ظهور الفك بثوانٍ، أو عند أول اختيار
-async function act() { // حتى تجهز المشاهد يقترب الفك من الابتسامة
-  if (!jaw) return;
-  const g = goal, o = opt, k = o ? o[1] : g.still;
-  jaw.treat(null); jaw.view("smile");
-  try { await loadCare(); } catch (e) { console.warn("jaw3d-care:", e); return; }
-  if (k && goal === g && opt === o) jaw.treat(k, !o);
-}
-function setGoal(g) {
+function setGoal(g, pain) { // g: اختيار من goals، أو pain لطريق السن، أو لا شيء للبداية
   svg.querySelectorAll(".t.on").forEach(x => x.classList.remove("on"));
-  cur = prob = null; goal = g; opt = g?.opts.length === 1 ? g.opts[0] : null;
-  [...goalBar.children].forEach((b, i) => b.setAttribute("aria-pressed", (goals[i - 1] || null) === g));
-  say(g ? "" : tapTip); press(g ? "" : "all"); render();
-  if (g) { act(); showPanel(); } else jaw?.select(null);
+  cur = prob = null; goal = g; opt = g?.opts.length === 1 ? g.opts[0] : null; ask = pain ? 1 : 0;
+  [...goalBar.children].forEach((b, i) => b.setAttribute("aria-pressed", i ? goals[i - 1] === g : !!pain));
+  tip.textContent = g || pain ? "" : T("اختر ما يناسبك"); render();
+  if (g || pain) showPanel();
 }
 if (REAL) {
-  say(tapTip);
-  goalBar.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setGoal(goals[[...goalBar.children].indexOf(b) - 1] || null); });
-  tip.addEventListener("click", e => { if (e.target.closest("button")) jaw.treat(opt[1]); });
+  svg.setAttribute("viewBox", "30 4 240 242"); svg.remove(); // يظهر داخل الكارت عند اختيار «ألم في سن»
+  tip.textContent = T("اختر ما يناسبك");
+  goalBar.addEventListener("click", e => { const b = e.target.closest("button"), i = [...goalBar.children].indexOf(b); if (b) setGoal(goals[i - 1] || null, !i); });
 }
 render();
-svg.addEventListener("click", e => { const g = e.target.closest(".t"); if (g) pick(g); });
+svg.addEventListener("click", e => {
+  let g = e.target.closest(".t"), far = 26;
+  if (!g && REAL) svg.querySelectorAll(".t").forEach(t => { const r = t.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < far) { far = d; g = t; } }); // الإصبع بين سنين: الأقرب
+  if (g) pick(g);
+});
 panel.addEventListener("input", e => { if (e.target.id === "lName") lead.name = e.target.value.trim(); if (e.target.id === "lDay") lead.day = e.target.value; });
 panel.addEventListener("click", e => { // قبل فتح واتساب: نضيف الاسم واليوم للرسالة، ونحفظ الطلب
   const a = e.target.closest("[data-lead]"); if (!a) return;
@@ -1511,32 +1524,30 @@ panel.addEventListener("click", e => { // قبل فتح واتساب: نضيف �
   a.href = wa((lead.name ? T("السلام عليكم، أنا {0}.", lead.name) + " " + rest[0].toUpperCase() + rest.slice(1) : leadMsg) + T("\nاليوم المناسب: {0}", T(lead.day || "أقرب موعد متاح")));
   if (opt) sent({ src: "goal", name: lead.name, day: lead.day || "أقرب موعد متاح", service: opt[3] });
   else sent({ src: "jaw", name: lead.name, day: lead.day || "أقرب موعد متاح", tooth: +cur.dataset.num, label: cur.dataset.label, problem: prob });
+  if (goal?.pose !== "kid") person?.show("smile");
 }, true);
 svg.addEventListener("keydown", e => { const g = e.target.closest(".t"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); } });
 function goalClick(e) { // خطوات الابتسامة والسن المفقود والطفل
   const b = e.target.closest("[data-opt]");
   if (e.target.closest("[data-close]")) { const i = goals.indexOf(goal) + 1; setGoal(null); showPanel(); if (!e.detail) goalBar.children[i].focus({ preventScroll: true }); }
-  else if (b || e.target.closest("[data-back]")) { opt = b ? goal.opts[b.dataset.opt] : null; say(""); render(); act(); showPanel(); if (!e.detail) panel.querySelector(".back").focus({ preventScroll: true }); }
+  else if (b || e.target.closest("[data-back]")) { opt = b ? goal.opts[b.dataset.opt] : null; render(); showPanel(); if (!e.detail) panel.querySelector(".back").focus({ preventScroll: true }); }
 }
-panel.addEventListener("click", e => { if (goal) return goalClick(e); const b = e.target.closest(".chips button"); if (b) { prob = b.dataset.prob; jaw?.effect(prob); render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); } if (e.target.closest("[data-back]")) { prob = null; jaw?.effect(null); render(); } if (e.target.closest("[data-close]")) { const g = cur; g.classList.remove("on"); cur = prob = null; jaw?.select(null); press("all"); render(); showPanel(); if (!e.detail) g.focus({ preventScroll: true }); } }); // من لوحة المفاتيح يرجع التركيز للسن
+panel.addEventListener("click", e => {
+  if (goal) return goalClick(e);
+  const is = q => e.target.closest(q), b = is(".chips button"), focus = q => { if (!e.detail) panel.querySelector(q)?.focus({ preventScroll: true }); }; // من لوحة المفاتيح ينتقل التركيز مع الخطوة
+  if (b) { prob = b.dataset.prob; render(); REAL ? showPanel() : panel.querySelector(".advice a")?.focus({ preventScroll: true }); if (REAL) focus(".back"); }
+  if (is("[data-back]")) { prob = null; render(); if (REAL) focus(".back"); }
+  if (is("[data-next]") && cur) { ask = 2; render(); showPanel(); focus(".chips button"); }
+  if (is("[data-map]")) { ask = 1; render(); showPanel(); if (!e.detail) cur.focus({ preventScroll: true }); }
+  if (is("[data-close]")) { setGoal(null); showPanel(); if (!e.detail) goalBar.children[0].focus({ preventScroll: true }); }
+});
 
-/* ---------- الفك ثلاثي الأبعاد: للعيادات الحقيقية، ويحمّل بعد ظهور الصفحة ---------- */
-if (REAL && window.WebGL2RenderingContext) {
-  const stage = document.querySelector(".stage"), cv = document.createElement("canvas"), bar = document.createElement("div");
-  const flat = () => { jaw = null; if (goal) say(""); stage.classList.remove("j3", "ready"); cv.remove(); bar.remove(); render(); }; // رجوع للرسم المسطح
-  stage.classList.add("j3"); cv.setAttribute("aria-hidden", "true");
-  bar.className = "jview"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", T("زاوية العرض"));
-  const arcs = v => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path${v === "low" ? ' class="dim"' : ""} d="M4 10.5C4 1.8 20 1.8 20 10.5"/><path${v === "up" ? ' class="dim"' : ""} d="M4 13.5C4 22.2 20 22.2 20 13.5"/></svg>`;
-  bar.innerHTML = [["all", "الفك كاملًا"], ["up", "العلوي"], ["low", "السفلي"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === "all"}" aria-label="${T(t)}" title="${T(t)}">${arcs(v)}</button>`).join("");
-  bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !jaw) return; jaw.view(b.dataset.v); press(b.dataset.v); });
-  stage.prepend(cv); stage.append(bar);
-  const go = () => import("./jaw3d.js").then(m => m.mountJaw(cv, {
-    accent: m.accentOf(stage), onLost: flat, onProgress: caption,
-    onPick: n => { pick(svg.querySelector(`[data-num="${n}"]`)); }
-  })).then(j => { jaw = j; stage.classList.add("ready"); if (cur) jaw.select(+cur.dataset.num); else if (goal) act(); else render(); if (goals.length) setTimeout(() => jaw && loadCare().catch(() => {}), 3500); }).catch(e => { console.warn("jaw3d:", e); flat(); });
-  setTimeout(go, 50); // بعد أول ظهور للصفحة، ومن غير انتظار الصور
-  svg.addEventListener("focusin", e => { const g = e.target.closest(".t"); if (g) jaw?.hover(+g.dataset.num); });
-  svg.addEventListener("focusout", () => jaw?.hover(null));
+/* ---------- الشخصية في الهيرو: للعيادات الحقيقية (person.js) ---------- */
+if (REAL) {
+  const stage = document.querySelector(".stage"), who = document.createElement("div");
+  who.className = "guide"; who.innerHTML = `<div class="cut" aria-hidden="true"><div class="poses"></div></div><p class="hello">${T("أهلًا بك،")} <span>${T("كيف نساعدك؟")}</span></p>`;
+  stage.append(who);
+  import("./person.js").then(m => m.mountPerson(who.querySelector(".poses"))).then(p => { person = p; p.fill(!!opt); p.show(goal ? goal.pose : ask ? "pain" : "hi"); }).catch(e => console.warn("person:", e)).finally(() => who.classList.add("on")); // من غير صورة تبقى الجملة، وكل الاختيارات تعمل
 }
 }
 </script>

@@ -193,7 +193,7 @@ const mp = (m, p) => [0, 1, 2].map(i => m[i] * p[0] + m[i + 4] * p[1] + m[i + 8]
 const norm = v => { const l = hypot(...v); return v.map(x => x / l); };
 
 /* ---------- الخامات ---------- */
-// تأثيرات مشاهد العلاج (jaw3d-care.js). تُضاف فقط للفك الثاني، فلا تُبطئ فك الهيرو. uT موضع أو تقدم من 0 إلى 1
+// تأثيرات مشاهد العلاج (jaw3d-care.js). تُضاف فقط لفك قسم العلاجات، فلا تُبطئ فك لوحة التحكم. uT موضع أو تقدم من 0 إلى 1
 const CARE_TOOTH = `
   if(uFx==10){float w=smoothstep(-1.4,1.4,vW.x-uT);alb=mix(mix(alb,vec3(.95,.94,.915),.75*uK),alb*vec3(.93,.70,.36)*mix(1.,.86+.2*ns(vO*.8+7.),.8),w*uK);em+=vec3(.40,.66,1.)*uK*exp(-sq((vW.x-uT)/1.7))*.55;}
   if(uFx==11){float w=smoothstep(-1.2,1.2,vW.x-uT),b=ns(vO*vec3(1.,1.3,1.)+3.)*.65+ns(vO*2.7)*.35;float c=smoothstep(.44,.20,h-.42*(b-.42))*w*uK;alb=mix(alb,alb*vec3(.97,.84,.58),.6*w*uK);alb=mix(alb,mix(vec3(.68,.52,.24),vec3(.36,.23,.09),smoothstep(.45,.75,b)),c*.94);n=normalize(n+c*.5*(vec3(ns(vO*3.1),ns(vO*3.1+7.),ns(vO*3.1+17.))-.5));gl*=1.-c*.8;em+=vec3(.55,.75,1.)*uK*exp(-sq((vW.x-uT)/1.3))*.35;}

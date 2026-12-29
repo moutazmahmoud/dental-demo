@@ -390,7 +390,7 @@ function leads() {
   }
   function drawView() {
     const r = cur(), a = appt(r), k = reply || fits[r.st];
-    $("ldBody").innerHTML = `<div class="lh"><h2>${esc(title(r))}</h2><p class="sub">${r.sample ? "بيانات للتوضيح، وتختفي عند وصول أول طلب." : `${r.src === "jaw" ? "اختار السن على الفك" : r.src === "goal" ? "اختار ما يحتاجه من أول الصفحة" : "من نموذج الحجز"}، ${ago(r.t)}`}</p>
+    $("ldBody").innerHTML = `<div class="lh"><h2>${esc(title(r))}</h2><p class="sub">${r.sample ? "بيانات للتوضيح، وتختفي عند وصول أول طلب." : `${r.src === "jaw" ? "اختار السن من رسم الأسنان" : r.src === "goal" ? "اختار ما يحتاجه من أول الصفحة" : "من نموذج الحجز"}، ${ago(r.t)}`}</p>
       <dl class="lf">${(r.tooth ? [["المشكلة", r.problem], ["السن", `رقم ${ar(r.tooth)}، ${r.label}`]] : [[r.src === "goal" ? "يحتاج إلى" : "الخدمة", r.service]]).concat([["اليوم المناسب", r.day]]).map(([n, v]) => `<div><dt>${n}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
       <div class="lw"><h3>أين وصل الطلب؟</h3><div class="ls" role="group" aria-label="حالة الطلب">${ST.map(([s, n]) => `<button type="button" data-st="${s}" aria-pressed="${s === r.st}">${n}</button>`).join("")}</div>
       <h3>رد جاهز للمريض</h3><div class="lr" role="group" aria-label="نوع الرد">${Object.entries(REPLIES).map(([x, [n]]) => `<button type="button" data-re="${x}" aria-pressed="${x === k}">${n}</button>`).join("")}</div>
