@@ -126,7 +126,7 @@ globalThis.EN = {
     "اكتب اسمك وما تحتاجه واليوم الذي يناسبك، وأرسلها لنا على واتساب. أو اتصل بنا مباشرة.": "Write your name, what you need and the day that suits you, and send it to us on WhatsApp. Or call us directly.",
     "لديك ألم الآن؟": "In pain now?", "اتصل بنا على {0} واسأل عن أقرب موعد متاح.": "Call us on {0} and ask for the first available time.",
     "كم تكلفة العلاج؟": "How much is treatment?", "تختلف حسب الحالة، ويحددها الطبيب بعد الكشف.": "It depends on your case. The dentist tells you after the check-up.",
-    "مواعيد العمل": "Opening hours", "مواعيد فرع {0}": "{0} branch hours", "{0} إلى {1}": "{0} to {1}", "{0} و{1}": "{0} and {1}", "من {0} حتى {1}": "{0} to {1}", "مغلق": "Closed",
+    "مواعيد العمل": "Opening hours", "مواعيد فرع {0}": "{0} branch hours", "{0} إلى {1}": "{0} to {1}", "{0} و{1}": "{0} and {1}", "من {0} حتى {1}": "{0} to {1}", "مغلق": "Closed", "كل يوم": "Every day",
     "الأحد": "Sunday", "الاثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday",
     "طلب موعد": "Request a visit", "الاسم": "Name", "مثال: أحمد محمد": "Your name", "الخدمة": "Service",
     "أرسل الطلب عبر واتساب": "Send on WhatsApp", "يتأكد موعدك بعد ردنا عليك على واتساب.": "Your visit is confirmed once we reply on WhatsApp.",
@@ -400,6 +400,99 @@ globalThis.EN = {
       ],
       shots: ["Reception", "Treatment room", ""],
       door: "The center's sign on Street 218"
+    },
+    "omarfarouk": {
+      name: "Dr Omar Farouk's Dental Clinic", tagline: "Dental clinic in Dahab",
+      full: "Dr Omar Farouk's Dental Clinic, Dahab",
+      city: "Dahab", address: "Mashraba, next to the Sphinx Hotel",
+      hero: "Enjoy Dahab. Leave your teeth to us.",
+      intro: "Dental care for visitors and residents of Dahab. Message us on WhatsApp and tell us when you travel.",
+      servicesTitle: "Treatment that fits your days in Dahab",
+      doctors: [["Dr. Omar Farouk", "Dentistry, Cairo University"]],
+      about: {
+        lead: "Visiting or living here, we start with what your tooth needs today",
+        text: "We check the tooth, explain what we see and what can be done, and then you choose what suits you.",
+        points: [
+          ["Leaving soon?", "Tell us your travel date when you book, so we know what can be done before it."],
+          ["German certificate in implants", "Dr. Omar is a member of the German implant association, DGZI."],
+          ["Dental laser", "We use it in treatment when it suits your case."]
+        ]
+      },
+      services: [
+        ["Dental implants", "For a missing tooth you want to replace with a fixed one."],
+        ["Veneers", "For teeth that changed color or shape. We explain the difference between composite and ceramic."],
+        ["Root canal treatment", "For nerve pain or deep decay, so you can keep your tooth."],
+        ["Cleaning and gum care", "For tartar build-up, or gums that bleed when you brush."]
+      ],
+      said: [
+        ["Seen quickly", "We do our best to fit you in soon, especially if you are travelling."],
+        ["A relaxed visit", "We talk things through calmly and look after your comfort."],
+        ["Clear answers", "We take our time with you and answer your questions."]
+      ],
+      shots: ["Clinic entrance", "Treatment chair", "Certificates at the clinic"],
+      door: "The clinic sign from the street"
+    },
+    "hident": {
+      name: "Hi Dent", tagline: "Dr. Ashraf Kamel Refaat clinics",
+      city: "Cairo", address: "Gateway Mall, Clinic D1, Al Rehab, New Cairo",
+      hero: "More than 35 years in dental implants",
+      intro: "Implants, cosmetic and general dentistry with Dr. Ashraf Kamel and his team, in Roxy and Al Rehab.",
+      servicesTitle: "From a single tooth to a full smile",
+      face: "The Hi Dent team", hoursOf: "Al Rehab",
+      doctors: [
+        ["Dr. Ashraf Kamel Refaat", "Consultant in implants, cosmetic dentistry and oral surgery", "Member of the American Academy of Implant Dentistry."],
+        ["Dr. Tony Ashraf", "Dental and oral surgeon"]
+      ],
+      about: {
+        lead: "In Egypt for a short time? We plan your treatment around your travel dates",
+        text: "Tell us when you travel when you book. After the check-up we explain what can be done in your time, and what needs another visit.",
+        points: [
+          ["Old implants no longer firm?", "We check them and the bone around them, then suggest a clear plan."],
+          ["Omega Dental Lab", "Our own lab makes your restorations, so we follow their shape and color closely."]
+        ]
+      },
+      services: [
+        ["Dental implants", "For one or more missing teeth, or old implants that need a solution."],
+        ["Veneers", "For teeth that changed color or shape, and a smile that suits you."],
+        ["Crowns and bridges", "For a weak or broken tooth that needs protection."],
+        ["Root canal treatment", "For nerve pain or deep decay, so you can keep your tooth."]
+      ],
+      said: [
+        ["Clean, and you will notice", "We look after it from reception to the treatment room."],
+        ["Patient and caring", "We listen first, then answer all your questions."],
+        ["Comfortable throughout", "We work carefully and make sure you are at ease."]
+      ],
+      shots: ["Treatment room", "Reception", "Roxy branch door"],
+      door: "Al Rehab branch entrance",
+      branches: [["Roxy branch", "80 El Khalifa El Maamoun St, Heliopolis"]]
+    },
+    "manar": {
+      name: "Dr. Manar Hassan Dental Care", tagline: "Dental clinic in Hurghada",
+      city: "Hurghada", address: "El Nasr St, Police Buildings, beside Abou Hetta Cars",
+      hero: "Dental care in Hurghada, explained in clear English",
+      intro: "For visitors, residents and families, on El Nasr Street, with a play area for children.",
+      servicesTitle: "Care for everyone in the family",
+      doctors: [["Dr. Manar Hassan", "Dentistry, Alexandria University"]],
+      about: {
+        lead: "We take our time to examine you, then give you our honest advice",
+        text: "We examine your teeth carefully and explain what you need now and what can wait.",
+        points: [
+          ["Visiting Hurghada?", "We speak clear English. Tell us your travel date when you book."],
+          ["A play area for children", "Your child plays until it is their turn, so the visit starts calmly."]
+        ]
+      },
+      services: [
+        ["Children's dentistry", "For your child's first check-up, regular follow-up or a fluoride session."],
+        ["Dental implants", "For a missing tooth you want to replace with a fixed one."],
+        ["Root canal treatment", "For nerve pain or deep decay, so you can keep your tooth."],
+        ["Fillings", "For early decay, or an old filling that needs changing."]
+      ],
+      said: [
+        ["Clear English", "We explain every step to our visitors in words they understand."],
+        ["A thorough check-up", "We examine carefully before we suggest any treatment."],
+        ["A kind team", "We welcome you with a smile and look after you until you leave."]
+      ],
+      shots: ["Reception", "Children's play area", "Waiting area", "The doctor's office"]
     },
     "teethology": {
       name: "Teethology Clinics", tagline: "Dr. Mahmoud Moussa",

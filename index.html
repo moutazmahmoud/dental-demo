@@ -1121,10 +1121,12 @@ function cairo() {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
   return [["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), +p.hour + p.minute / 60];
 }
+// فترات اليوم: من وحتى، ولو فيه راحة في النص فترة تانية بعدهم
+const spans = t => t ? [[t[1], t[2]], ...(t[3] ? [[t[3], t[4]]] : [])] : [];
 function openNow() {
-  const [d, h] = cairo(), t = wk[d];
-  if (t && h >= t[1] && h < t[2]) return [true, T("مفتوح حتى {0}", clock(t[2]))];
-  if (t && h < t[1]) return [false, T("نفتح اليوم {0}", clock(t[1]))];
+  const [d, h] = cairo(), now = spans(wk[d]).find(([a, b]) => h >= a && h < b), next = spans(wk[d]).find(([a]) => h < a);
+  if (now) return [true, T("مفتوح حتى {0}", clock(now[1]))];
+  if (next) return [false, T("نفتح اليوم {0}", clock(next[0]))];
   let i = 1; while (!wk[(d + i) % 7]) i++;
   const at = clock(wk[(d + i) % 7][1]);
   return [false, i === 1 ? T("نفتح غدًا {0}", at) : T("نفتح {0} {1}", T(DAYS[(d + i) % 7]), at)];
@@ -1148,9 +1150,9 @@ document.getElementById("hours").innerHTML = days.map(([d, n]) => `<tr${n === to
   `<tr${today === 5 ? ' class="today"' : ""}><td>الجمعة${today === 5 ? " (اليوم)" : ""}</td><td>حالات الطوارئ بموعد مسبق</td></tr>`;
 if (wk) { // الأيام المتتالية بنفس المواعيد في سطر واحد
   const rows = [], now = cairo()[0];
-  [6, 0, 1, 2, 3, 4, 5].forEach(d => { const h = wk[d], k = h ? `${h[1]}-${h[2]}` : "", l = rows.at(-1); l && l.k === k ? l.d.push(d) : rows.push({ k, h, d: [d] }); });
+  [6, 0, 1, 2, 3, 4, 5].forEach(d => { const h = wk[d], k = h ? h.slice(1).join("-") : "", l = rows.at(-1); l && l.k === k ? l.d.push(d) : rows.push({ k, h, d: [d] }); });
   const el = document.getElementById("hours"); el.classList.add("wk");
-  el.innerHTML = (CLINIC.hoursOf ? `<caption>${T("مواعيد فرع {0}", esc(CLINIC.hoursOf))}</caption>` : "") + rows.map(({ h, d }) => `<tr${d.includes(now) ? ' class="today"' : ""}><td>${d.length > 1 ? T(d.length > 2 ? "{0} إلى {1}" : "{0} و{1}", T(DAYS[d[0]]), T(DAYS[d.at(-1)])) : T(DAYS[d[0]])}</td><td>${h ? T("من {0} حتى {1}", clock(h[1]), clock(h[2])) : T("مغلق")}</td></tr>`).join("");
+  el.innerHTML = (CLINIC.hoursOf ? `<caption>${T("مواعيد فرع {0}", esc(CLINIC.hoursOf))}</caption>` : "") + rows.map(({ h, d }) => `<tr${d.includes(now) ? ' class="today"' : ""}><td>${d.length === 7 ? T("كل يوم") : d.length > 1 ? T(d.length > 2 ? "{0} إلى {1}" : "{0} و{1}", T(DAYS[d[0]]), T(DAYS[d.at(-1)])) : T(DAYS[d[0]])}</td><td>${h ? spans(h).map(([a, b]) => T("من {0} حتى {1}", clock(a), clock(b))).join("<br>") : T("مغلق")}</td></tr>`).join("");
 }
 // أيام الحجز: أيام فتح العيادة فقط
 const dayNames = ["أقرب موعد متاح", ...(wk ? [6, 0, 1, 2, 3, 4, 5].filter(d => wk[d]).map(d => DAYS[d]) : days.map(d => d[0]))];
